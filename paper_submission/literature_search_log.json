@@ -1,0 +1,1176 @@
+{
+ "date_run": "2026-12-20",
+ "top_n_per_query": 20,
+ "searches": [
+  {
+   "database": "crossref",
+   "query": "federated learning phishing email detection",
+   "total_hits": 1816779,
+   "screened": [
+    {
+     "title": "Heterogeneous federated learning for imbalanced phishing email detection",
+     "year": 2026,
+     "venue": "Cybersecurity",
+     "doi": "10.1186/s42400-025-00420-2"
+    },
+    {
+     "title": "Evaluation of Federated Learning in Phishing Email Detection",
+     "year": 2023,
+     "venue": "Sensors",
+     "doi": "10.3390/s23094346"
+    },
+    {
+     "title": "Machine Learning Algorithms for Phishing Email Detection",
+     "year": 2023,
+     "venue": "Journal of Logistics, Informatics and Service Science",
+     "doi": "10.33168/jliss.2023.0217"
+    },
+    {
+     "title": "Phishing Email Detection Model Using Deep Learning",
+     "year": 2023,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics12204261"
+    },
+    {
+     "title": "Building a Cloud-Based Machine Learning System for Automated Phishing Detection and Email Security in Cloud-Based Email Platforms.",
+     "year": 2024,
+     "venue": "International Journal For Multidisciplinary Research",
+     "doi": "10.36948/ijfmr.2024.v06i06.30774"
+    },
+    {
+     "title": "A Novel Dual-Layer Deep Learning Architecture for Phishing and Spam Email Detection",
+     "year": 2026,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics15030630"
+    },
+    {
+     "title": "DeepEPhishNet: a deep learning framework for email phishing detection using word embedding algorithms",
+     "year": 2024,
+     "venue": "Sādhanā",
+     "doi": "10.1007/s12046-024-02538-4"
+    },
+    {
+     "title": "Machine Learning with IoT Based Email Phishing Detection",
+     "year": 2024,
+     "venue": "Communications on Applied Nonlinear Analysis",
+     "doi": "10.52783/cana.v32.2686"
+    },
+    {
+     "title": "Business Email Compromise Phishing Detection Based on Machine Learning: A Systematic Literature Review",
+     "year": 2022,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics12010042"
+    },
+    {
+     "title": "A Systematic Review of Deep Learning Techniques for Phishing Email Detection",
+     "year": 2024,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics13193823"
+    },
+    {
+     "title": "A Systematic Review on Deep-Learning-Based Phishing Email Detection",
+     "year": 2023,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics12214545"
+    },
+    {
+     "title": "Comparative Investigation of Traditional Machine-Learning Models and Transformer Models for Phishing Email Detection",
+     "year": 2024,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics13244877"
+    },
+    {
+     "title": "Anti-phishing Email Detection Framework for New-Age Phishing Attacks",
+     "year": 2023,
+     "venue": "Journal of Applied Technology and Innovation",
+     "doi": "10.65136/jati.v7i1.105"
+    },
+    {
+     "title": "An AI-based optimization pipeline with stacking ensemble learning for robust and generalizable phishing email detection",
+     "year": 2026,
+     "venue": "Array",
+     "doi": "10.1016/j.array.2026.101386"
+    },
+    {
+     "title": "Advancing Phishing Email Detection: A Comparative Study of Deep Learning Models",
+     "year": 2024,
+     "venue": "Sensors",
+     "doi": "10.3390/s24072077"
+    },
+    {
+     "title": "Phishing email detection using MBFT-Lite : A multi-branch federated transformer framework",
+     "year": 2026,
+     "venue": "Journal of Discrete Mathematical Sciences &amp; Cryptography",
+     "doi": "10.47974/jdmsc-2606"
+    },
+    {
+     "title": "Privacy-Preserving and Explainable Phishing Website Detection Using Federated Continual Learning",
+     "year": 2026,
+     "venue": "International Journal of Innovative Research in Technology",
+     "doi": "10.64643/ijirt.208519-459"
+    },
+    {
+     "title": "Enhancing Phishing Email Detection through Ensemble Learning and Undersampling",
+     "year": 2023,
+     "venue": "Applied Sciences",
+     "doi": "10.3390/app13158756"
+    },
+    {
+     "title": "HELPHED: Hybrid Ensemble Learning PHishing Email Detection",
+     "year": 2023,
+     "venue": "Journal of Network and Computer Applications",
+     "doi": "10.1016/j.jnca.2022.103545"
+    },
+    {
+     "title": "A Comprehensive Review of Machine and Deep Learning Approaches for Cyber Security Phishing Email Detection",
+     "year": 2025,
+     "venue": "Al-Iraqia Journal of Scientific Engineering Research",
+     "doi": "10.58564/ijser.3.3.2024.219"
+    }
+   ]
+  },
+  {
+   "database": "arxiv",
+   "query": "federated learning phishing email detection",
+   "total_hits": 763082,
+   "screened": [
+    {
+     "title": "Novel Interpretable and Robust Web-based AI Platform for Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2405.11619v2",
+     "year": "2024"
+    },
+    {
+     "title": "Analyzing Social and Stylometric Features to Identify Spear phishing Emails",
+     "id": "http://arxiv.org/abs/1406.3692v1",
+     "year": "2014"
+    },
+    {
+     "title": "Federated and Transfer Learning: A Survey on Adversaries and Defense Mechanisms",
+     "id": "http://arxiv.org/abs/2207.02337v1",
+     "year": "2022"
+    },
+    {
+     "title": "Evaluation of Federated Learning in Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2007.13300v3",
+     "year": "2020"
+    },
+    {
+     "title": "VAFL: a Method of Vertical Asynchronous Federated Learning",
+     "id": "http://arxiv.org/abs/2007.06081v1",
+     "year": "2020"
+    },
+    {
+     "title": "Federated Phish Bowl: LSTM-Based Decentralized Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2110.06025v2",
+     "year": "2021"
+    },
+    {
+     "title": "Learning From Static Context in Federated Time Series Forecasting",
+     "id": "http://arxiv.org/abs/2611.06064v1",
+     "year": "2026"
+    },
+    {
+     "title": "Phishsense-1B: A Technical Perspective on an AI-Powered Phishing Detection Model",
+     "id": "http://arxiv.org/abs/2503.10944v1",
+     "year": "2025"
+    },
+    {
+     "title": "PhishAri: Automatic Realtime Phishing Detection on Twitter",
+     "id": "http://arxiv.org/abs/1301.6899v1",
+     "year": "2013"
+    },
+    {
+     "title": "Federated Attention Autoencoders with a Stochastic Aggregation Scheme for Anomaly Detection",
+     "id": "http://arxiv.org/abs/2608.08906v1",
+     "year": "2026"
+    },
+    {
+     "title": "Nebulon Enterprise Simulated Threats for Phishing Research (NEST-Phish): A Synthetic Enterprise Phishing Email Dataset for Behavioral and Machine-Learning Research",
+     "id": "http://arxiv.org/abs/2609.04474v1",
+     "year": "2026"
+    },
+    {
+     "title": "A Framework for Predicting Phishing Websites using Neural Networks",
+     "id": "http://arxiv.org/abs/1109.1074v1",
+     "year": "2011"
+    },
+    {
+     "title": "Phishing Detection through Email Embeddings",
+     "id": "http://arxiv.org/abs/2012.14488v1",
+     "year": "2020"
+    },
+    {
+     "title": "Central Server Free Federated Learning over Single-sided Trust Social Networks",
+     "id": "http://arxiv.org/abs/1910.04956v2",
+     "year": "2019"
+    },
+    {
+     "title": "Phishing Email Detection Using Large Language Models",
+     "id": "http://arxiv.org/abs/2512.10104v2",
+     "year": "2025"
+    },
+    {
+     "title": "Profiler: Profile-Based Model to Detect Phishing Emails",
+     "id": "http://arxiv.org/abs/2208.08745v1",
+     "year": "2022"
+    },
+    {
+     "title": "Eyes on the Phish(er): Towards Understanding Users' Email Processing Pattern and Mental Models in Phishing Detection",
+     "id": "http://arxiv.org/abs/2409.07717v1",
+     "year": "2024"
+    },
+    {
+     "title": "Decentralized Federated Learning: A Segmented Gossip Approach",
+     "id": "http://arxiv.org/abs/1908.07782v1",
+     "year": "2019"
+    },
+    {
+     "title": "Overcoming Forgetting in Federated Learning on Non-IID Data",
+     "id": "http://arxiv.org/abs/1910.07796v1",
+     "year": "2019"
+    },
+    {
+     "title": "Towards Interpretable Federated Learning",
+     "id": "http://arxiv.org/abs/2302.13473v2",
+     "year": "2023"
+    }
+   ]
+  },
+  {
+   "database": "crossref",
+   "query": "AI-generated phishing email detection large language model",
+   "total_hits": 2847222,
+   "screened": [
+    {
+     "title": "ChatSpamDetector: Large Language Model-Based Phishing Email Detection",
+     "year": 2026,
+     "venue": "IEEE Access",
+     "doi": "10.1109/access.2026.3704566"
+    },
+    {
+     "title": "An explainable transformer-based model for phishing email detection: A large language model approach",
+     "year": 2026,
+     "venue": "Computer Networks",
+     "doi": "10.1016/j.comnet.2026.112061"
+    },
+    {
+     "title": "TEMPORAL AND CROSS-MODEL ROBUSTNESS OF AI-GENERATED PHISHING EMAIL DETECTION: A LEAKAGE-CONTROLLED EVALUATION USING STYLOMETRIC AND SEMANTIC FEATURES",
+     "year": 2026,
+     "venue": "International Journal of Advanced Research",
+     "doi": "10.84066/ijarv3i82026236"
+    },
+    {
+     "title": "Detection Of AI: Generated Phishing Emails Using Cross Model Generalization",
+     "year": 2026,
+     "venue": "International Journal of Innovative Research in Technology",
+     "doi": "10.64643/ijirt.208482-459"
+    },
+    {
+     "title": "Synthesizing Deception: Countering Large Language Model-Generated Phishing Campaigns through Adaptive Semantic Anomaly Detection",
+     "year": 2025,
+     "venue": "Mesopotamian Journal of Computer Science",
+     "doi": "10.58496/mjcsc/2025/015"
+    },
+    {
+     "title": "AI POWERED PHISHING EMAIL DETECTION TOOL",
+     "year": 2026,
+     "venue": "International Research Journal of Modernization in Engineering Technology &amp; Science",
+     "doi": "10.56726/irjmets86559"
+    },
+    {
+     "title": "Phishing Email Detection Model Using Deep Learning",
+     "year": 2023,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics12204261"
+    },
+    {
+     "title": "EXPLAINABLE AI-BASED EMAIL SPAM AND PHISHING DETECTION SYSTEM",
+     "year": 2026,
+     "venue": "International Research Journal of Modernization in Engineering Technology &amp; Science",
+     "doi": "10.56726/irjmets93276"
+    },
+    {
+     "title": "Phishing Email Detection using AI",
+     "year": 2025,
+     "venue": "International Journal For Multidisciplinary Research",
+     "doi": "10.36948/ijfmr.2025.v07i03.44170"
+    },
+    {
+     "title": "Phish-Master: Leveraging Large Language Models for Advanced Phishing Email Generation and Detection",
+     "year": 2025,
+     "venue": "Applied Sciences",
+     "doi": "10.3390/app152212203"
+    },
+    {
+     "title": "Email Phishing Detection Model using CNN Model",
+     "year": 2024,
+     "venue": "Journal of Innovation and Technology",
+     "doi": "10.61453/joit.v2024no43"
+    },
+    {
+     "title": "Trustworthy Phishing Detection: Leveraging BERT and Explainable AI for Secure Email Communication",
+     "year": 2026,
+     "venue": "International Research Journal of Modernization in Engineering Technology &amp; Science",
+     "doi": "10.56726/irjmets80313"
+    },
+    {
+     "title": "Assessing the Detectability of AI-Generated Phishing Emails by Modern Email Filters",
+     "year": 2026,
+     "venue": "Journal of Artificial Intelligence and AI Ethics",
+     "doi": "10.64978/jaiae.2026.0130004"
+    },
+    {
+     "title": "AI-Powered Strategies for Enhanced Email Security and Phishing Defense",
+     "year": 2024,
+     "venue": "International Journal of Science and Research (IJSR)",
+     "doi": "10.21275/sr241220090939"
+    },
+    {
+     "title": "Cacography based Ransomware Email Phishing Attack Prevention using Language Pack Tuned Transformer Language Model",
+     "year": 2025,
+     "venue": "Scientific Reports",
+     "doi": "10.1038/s41598-025-06530-8"
+    },
+    {
+     "title": "Hybrid AI-Based Detection of LLM-Generated Phishing Emails",
+     "year": 2026,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics15153383"
+    },
+    {
+     "title": "AI-Integrated Phishing Detection and Automated Incident Response System Using n8n, VirusTotal, urlscan.io, and Large Language Models",
+     "year": 2026,
+     "venue": "Iconic Research and Engineering Journals",
+     "doi": "10.64388/irev9i11-1718132"
+    },
+    {
+     "title": "AI-Powered Threat Hunting for Email Phishing Attack Detection Using Natural Language Processing (NLP)",
+     "year": 2026,
+     "venue": "Journal of Informatics and Web Engineering",
+     "doi": "10.33093/jiwe.2026.5.2.10"
+    },
+    {
+     "title": "An intelligent phishing email detection system using ensemble methods and explainable AI",
+     "year": 2026,
+     "venue": "Knowledge-Based Systems",
+     "doi": "10.1016/j.knosys.2026.115388"
+    },
+    {
+     "title": "AI-powered phishing detection: Integrating natural language processing and deep learning for email security",
+     "year": 2023,
+     "venue": "World Journal of Advanced Engineering Technology and Sciences",
+     "doi": "10.30574/wjaets.2023.10.2.0284"
+    }
+   ]
+  },
+  {
+   "database": "arxiv",
+   "query": "AI-generated phishing email detection large language model",
+   "total_hits": 1729444,
+   "screened": [
+    {
+     "title": "Novel Interpretable and Robust Web-based AI Platform for Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2405.11619v2",
+     "year": "2024"
+    },
+    {
+     "title": "Analyzing Social and Stylometric Features to Identify Spear phishing Emails",
+     "id": "http://arxiv.org/abs/1406.3692v1",
+     "year": "2014"
+    },
+    {
+     "title": "Phishsense-1B: A Technical Perspective on an AI-Powered Phishing Detection Model",
+     "id": "http://arxiv.org/abs/2503.10944v1",
+     "year": "2025"
+    },
+    {
+     "title": "Improving Phishing Email Detection Performance of Small Large Language Models",
+     "id": "http://arxiv.org/abs/2505.00034v2",
+     "year": "2025"
+    },
+    {
+     "title": "Phishing Email Detection Using Large Language Models",
+     "id": "http://arxiv.org/abs/2512.10104v2",
+     "year": "2025"
+    },
+    {
+     "title": "ChatSpamDetector: Leveraging Large Language Models for Effective Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2402.18093v2",
+     "year": "2024"
+    },
+    {
+     "title": "An Explainable Transformer-based Model for Phishing Email Detection: A Large Language Model Approach",
+     "id": "http://arxiv.org/abs/2402.13871v2",
+     "year": "2024"
+    },
+    {
+     "title": "Analysis and prevention of AI-based phishing email attacks",
+     "id": "http://arxiv.org/abs/2405.05435v1",
+     "year": "2024"
+    },
+    {
+     "title": "PhishAri: Automatic Realtime Phishing Detection on Twitter",
+     "id": "http://arxiv.org/abs/1301.6899v1",
+     "year": "2013"
+    },
+    {
+     "title": "Nebulon Enterprise Simulated Threats for Phishing Research (NEST-Phish): A Synthetic Enterprise Phishing Email Dataset for Behavioral and Machine-Learning Research",
+     "id": "http://arxiv.org/abs/2609.04474v1",
+     "year": "2026"
+    },
+    {
+     "title": "A Framework for Predicting Phishing Websites using Neural Networks",
+     "id": "http://arxiv.org/abs/1109.1074v1",
+     "year": "2011"
+    },
+    {
+     "title": "Enhancing Phishing Email Identification with Large Language Models",
+     "id": "http://arxiv.org/abs/2502.04759v1",
+     "year": "2025"
+    },
+    {
+     "title": "SpearBot: Leveraging Large Language Models in a Generative-Critique Framework for Spear-Phishing Email Generation",
+     "id": "http://arxiv.org/abs/2412.11109v1",
+     "year": "2024"
+    },
+    {
+     "title": "Sarang at DEFACTIFY 4.0: Detecting AI-Generated Text Using Noised Data and an Ensemble of DeBERTa Models",
+     "id": "http://arxiv.org/abs/2502.16857v1",
+     "year": "2025"
+    },
+    {
+     "title": "Profiler: Profile-Based Model to Detect Phishing Emails",
+     "id": "http://arxiv.org/abs/2208.08745v1",
+     "year": "2022"
+    },
+    {
+     "title": "Trustworthiness Calibration Framework for Phishing Email Detection Using Large Language Models",
+     "id": "http://arxiv.org/abs/2511.04728v1",
+     "year": "2025"
+    },
+    {
+     "title": "Phishing Detection through Email Embeddings",
+     "id": "http://arxiv.org/abs/2012.14488v1",
+     "year": "2020"
+    },
+    {
+     "title": "Debate-Driven Multi-Agent LLMs for Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2503.22038v1",
+     "year": "2025"
+    },
+    {
+     "title": "Eyes on the Phish(er): Towards Understanding Users' Email Processing Pattern and Mental Models in Phishing Detection",
+     "id": "http://arxiv.org/abs/2409.07717v1",
+     "year": "2024"
+    },
+    {
+     "title": "Robust ML-based Detection of Conventional, LLM-Generated, and Adversarial Phishing Emails Using Advanced Text Preprocessing",
+     "id": "http://arxiv.org/abs/2510.11915v1",
+     "year": "2025"
+    }
+   ]
+  },
+  {
+   "database": "crossref",
+   "query": "multimodal phishing email detection URL HTML header text",
+   "total_hits": 759434,
+   "screened": [
+    {
+     "title": "Phishing Webpage Detection using URL and HTML Graphs based on a Multimodal AutoEncoder Ensemble",
+     "year": 2025,
+     "venue": "Journal of KIISE",
+     "doi": "10.5626/jok.2025.52.6.461"
+    },
+    {
+     "title": "An Integrated Framework for Phishing Threat Mitigation via Simulation-Driven Analysis, Email Header Forensics, and URL Intelligence",
+     "year": 2026,
+     "venue": "Journal of Computing and Data Technology",
+     "doi": "10.71426/jcdt.v2.i1.pp121-130"
+    },
+    {
+     "title": "PHISHING AND SPAM DETECTION:  BASED ON URL HEURISTICS AND EMAIL TEXT ANALYSIS",
+     "year": 2025,
+     "venue": "International Journal of Computer Applications",
+     "doi": "10.5120/ijca2025925157"
+    },
+    {
+     "title": "Evaluating the Impact of Feature Engineering in Phishing URL Detection: A Comparative Study of URL, HTML, and Derived Features",
+     "year": 2025,
+     "venue": "IEEE Access",
+     "doi": "10.1109/access.2025.3579223"
+    },
+    {
+     "title": "Phishing Attack Simulation, Email Header Analysis, and URL Scrutiny: A Comprehensive Approach to Cyber Threat Mitigation",
+     "year": 2025,
+     "venue": "Computer Networks and Communications",
+     "doi": "10.37256/cnc.3220256797"
+    },
+    {
+     "title": "A Survey of Intelligent Detection Designs of HTML URL Phishing Attacks",
+     "year": 2023,
+     "venue": "IEEE Access",
+     "doi": "10.1109/access.2023.3237798"
+    },
+    {
+     "title": "Real-Time Phishing URL Detection Using Reinforcement Learning",
+     "year": 2025,
+     "venue": "International Journal of Science and Research (IJSR)",
+     "doi": "10.21275/sr25805192420"
+    },
+    {
+     "title": "An effective detection approach for phishing websites using URL and HTML features",
+     "year": 2022,
+     "venue": "Scientific Reports",
+     "doi": "10.1038/s41598-022-10841-5"
+    },
+    {
+     "title": "Enhancing Email Phishing Detection Using a Hybrid Model of Content and URL Analysis",
+     "year": 2026,
+     "venue": "Procedia Computer Science",
+     "doi": "10.1016/j.procs.2026.10.452"
+    },
+    {
+     "title": "A stacking model using URL and HTML features for phishing webpage detection",
+     "year": 2019,
+     "venue": "Future Generation Computer Systems",
+     "doi": "10.1016/j.future.2018.11.004"
+    },
+    {
+     "title": "Phishing Webpage Detection via Multi-Modal Integration of HTML DOM Graphs and URL Features Based on Graph Convolutional and Transformer Networks",
+     "year": 2024,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics13163344"
+    },
+    {
+     "title": "DPMLF: A Novel Phishing Detection Model Integrating URL Character and HTML Semantic Deep Features",
+     "year": 2026,
+     "venue": "Journal of Computers",
+     "doi": "10.63367/199115992026023701006"
+    },
+    {
+     "title": "D-PhishNet: A dual-branch network for URL and HTML feature fusion in phishing webpage detection",
+     "year": 2025,
+     "venue": "Computer Networks",
+     "doi": "10.1016/j.comnet.2025.111648"
+    },
+    {
+     "title": "IntelliPhish: An Explainable DistilBERT-Based Phishing Email Detection System with URL Deep Analysis and Live Threat Analytics",
+     "year": 2026,
+     "venue": "International Journal of Scientific Research in Engineering and Management",
+     "doi": "10.55041/ijsrem66497"
+    },
+    {
+     "title": "Enhancing Generalization in Phishing URL Detection via a Fine-Tuned BERT-Based Multimodal Approach",
+     "year": 2025,
+     "venue": "IEEE Access",
+     "doi": "10.1109/access.2025.3591843"
+    },
+    {
+     "title": "LLM-Based Multimodal Feature Extraction and Hierarchical Fusion for Phishing Email Detection",
+     "year": 2026,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics15020368"
+    },
+    {
+     "title": "A dual-layer deep learning model for parallel analysis of URL and HTML features in phishing website detection",
+     "year": 2025,
+     "venue": "Knowledge and Information Systems",
+     "doi": "10.1007/s10115-025-02617-w"
+    },
+    {
+     "title": "Comprehensive phishing detection: A multi-channel approach with variants TCN fusion leveraging URL and HTML features",
+     "year": 2025,
+     "venue": "Journal of Network and Computer Applications",
+     "doi": "10.1016/j.jnca.2025.104170"
+    },
+    {
+     "title": "Phishing URL Detection Using Machine Learning",
+     "year": 2023,
+     "venue": "Journal of Advanced Research in Production and Industrial Engineering",
+     "doi": "10.24321/2456.429x.202301"
+    },
+    {
+     "title": "Combining Long-Term Recurrent Convolutional and Graph Convolutional Networks to Detect Phishing Sites Using URL and HTML",
+     "year": 2022,
+     "venue": "IEEE Access",
+     "doi": "10.1109/access.2022.3196018"
+    }
+   ]
+  },
+  {
+   "database": "arxiv",
+   "query": "multimodal phishing email detection URL HTML header text",
+   "total_hits": 477353,
+   "screened": [
+    {
+     "title": "Novel Interpretable and Robust Web-based AI Platform for Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2405.11619v2",
+     "year": "2024"
+    },
+    {
+     "title": "Analyzing Social and Stylometric Features to Identify Spear phishing Emails",
+     "id": "http://arxiv.org/abs/1406.3692v1",
+     "year": "2014"
+    },
+    {
+     "title": "Look Before You Leap: Detecting Phishing Web Pages by Exploiting Raw URL And HTML Characteristics",
+     "id": "http://arxiv.org/abs/2011.04412v2",
+     "year": "2020"
+    },
+    {
+     "title": "PhishAri: Automatic Realtime Phishing Detection on Twitter",
+     "id": "http://arxiv.org/abs/1301.6899v1",
+     "year": "2013"
+    },
+    {
+     "title": "PhishChain: A Decentralized and Transparent System to Blacklist Phishing URLs",
+     "id": "http://arxiv.org/abs/2202.07882v1",
+     "year": "2022"
+    },
+    {
+     "title": "A Hybrid, Multi-Layered Pipeline for Phishing and Threat Classification: Independently Validated URL and NLP Engines with a Calibrated Multi-Channel Fusion Stage",
+     "id": "http://arxiv.org/abs/2606.21690v2",
+     "year": "2026"
+    },
+    {
+     "title": "Phishsense-1B: A Technical Perspective on an AI-Powered Phishing Detection Model",
+     "id": "http://arxiv.org/abs/2503.10944v1",
+     "year": "2025"
+    },
+    {
+     "title": "Nebulon Enterprise Simulated Threats for Phishing Research (NEST-Phish): A Synthetic Enterprise Phishing Email Dataset for Behavioral and Machine-Learning Research",
+     "id": "http://arxiv.org/abs/2609.04474v1",
+     "year": "2026"
+    },
+    {
+     "title": "Anomaly Detection in Emails using Machine Learning and Header Information",
+     "id": "http://arxiv.org/abs/2203.10408v1",
+     "year": "2022"
+    },
+    {
+     "title": "URL Inspection Tasks: Helping Users Detect Phishing Links in Emails",
+     "id": "http://arxiv.org/abs/2502.20234v1",
+     "year": "2025"
+    },
+    {
+     "title": "A Framework for Predicting Phishing Websites using Neural Networks",
+     "id": "http://arxiv.org/abs/1109.1074v1",
+     "year": "2011"
+    },
+    {
+     "title": "Eyes on the Phish(er): Towards Understanding Users' Email Processing Pattern and Mental Models in Phishing Detection",
+     "id": "http://arxiv.org/abs/2409.07717v1",
+     "year": "2024"
+    },
+    {
+     "title": "PhishDebate: An LLM-Based Multi-Agent Framework for Phishing Website Detection",
+     "id": "http://arxiv.org/abs/2506.15656v2",
+     "year": "2025"
+    },
+    {
+     "title": "Phishing Email Detection Using Large Language Models",
+     "id": "http://arxiv.org/abs/2512.10104v2",
+     "year": "2025"
+    },
+    {
+     "title": "Phishing Detection through Email Embeddings",
+     "id": "http://arxiv.org/abs/2012.14488v1",
+     "year": "2020"
+    },
+    {
+     "title": "Dual-Path Phishing Detection: Integrating Transformer-Based NLP with Structural URL Analysis",
+     "id": "http://arxiv.org/abs/2509.20972v1",
+     "year": "2025"
+    },
+    {
+     "title": "Federated Phish Bowl: LSTM-Based Decentralized Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2110.06025v2",
+     "year": "2021"
+    },
+    {
+     "title": "URLTran: Improving Phishing URL Detection Using Transformers",
+     "id": "http://arxiv.org/abs/2106.05256v3",
+     "year": "2021"
+    },
+    {
+     "title": "Phishing URL Detection using Bi-LSTM",
+     "id": "http://arxiv.org/abs/2504.21049v1",
+     "year": "2025"
+    },
+    {
+     "title": "Robust ML-based Detection of Conventional, LLM-Generated, and Adversarial Phishing Emails Using Advanced Text Preprocessing",
+     "id": "http://arxiv.org/abs/2510.11915v1",
+     "year": "2025"
+    }
+   ]
+  },
+  {
+   "database": "crossref",
+   "query": "phishing email dataset source bias leakage evaluation",
+   "total_hits": 1132991,
+   "screened": [
+    {
+     "title": "Reassessing Machine Learning for Phishing Email Detection: Data Leakage, Cross-Dataset Performance, and False Positives",
+     "year": 2026,
+     "venue": "Future Internet",
+     "doi": "10.3390/fi18120653"
+    },
+    {
+     "title": "Comparative Analysis of Transformer-Based and Classical Machine Learning Models for Phishing Email Detection: A Multi-Source Dataset Evaluation with Explainability",
+     "year": 2026,
+     "venue": "Enfoque UTE",
+     "doi": "10.29019/enfoqueute.1284"
+    },
+    {
+     "title": "TEMPORAL AND CROSS-MODEL ROBUSTNESS OF AI-GENERATED PHISHING EMAIL DETECTION: A LEAKAGE-CONTROLLED EVALUATION USING STYLOMETRIC AND SEMANTIC FEATURES",
+     "year": 2026,
+     "venue": "International Journal of Advanced Research",
+     "doi": "10.84066/ijarv3i82026236"
+    },
+    {
+     "title": "TrustPhish-AI: Safety-Gated Source-Aware Evaluation of Three-Class Phishing Detection Under Email-to-SMS Shift",
+     "year": 2026,
+     "venue": "The Indonesian Journal of Computer Science",
+     "doi": "10.33022/ijcs.v15i4.5223"
+    },
+    {
+     "title": "Cross-Dataset Reliability Evaluation of Spanish Phishing-Email Detectors Under Distribution Shift",
+     "year": 2026,
+     "venue": "Journal of Cybersecurity and Privacy",
+     "doi": "10.3390/jcp6060213"
+    },
+    {
+     "title": "Performance of Various Naïve Bayes Using GridSearch Approach In Phishing Email Dataset",
+     "year": 2023,
+     "venue": "sinkron",
+     "doi": "10.33395/sinkron.v8i4.12958"
+    },
+    {
+     "title": "Comparative Evaluation of Prompt Engineering Configurations and Open-Source Large Language Models for Phishing Email Detection",
+     "year": 2026,
+     "venue": "International Journal of Research and Innovation in Social Science",
+     "doi": "10.47772/ijriss.2026.100800666"
+    },
+    {
+     "title": "Cross-Corpus Evaluation of Lightweight Phishing-Email Classifiers Under Synthetic Distribution Shift",
+     "year": 2026,
+     "venue": "Luminis Applied Science and Engineering",
+     "doi": "10.69760/lumin.2026003001"
+    },
+    {
+     "title": "AN INTELLIGENT DEEP LEARNING FRAMEWORK FOR DETECTING PHISHING ATTACKS THROUGH EMAIL ANALYSIS ON THE CEAS_08 DATASET",
+     "year": 2025,
+     "venue": "International Journal of Applied Mathematics",
+     "doi": "10.12732/ijam.v38i9s.823"
+    },
+    {
+     "title": "Evaluation of Deep Learning Algorithms in Comparison for Phishing Email Identification",
+     "year": 2024,
+     "venue": "Applied Mathematics on Science and Engineering",
+     "doi": "10.65036/amse113"
+    },
+    {
+     "title": "AI-Powered Strategies for Enhanced Email Security and Phishing Defense",
+     "year": 2024,
+     "venue": "International Journal of Science and Research (IJSR)",
+     "doi": "10.21275/sr241220090939"
+    },
+    {
+     "title": "Anti-phishing Email Detection Framework for New-Age Phishing Attacks",
+     "year": 2023,
+     "venue": "Journal of Applied Technology and Innovation",
+     "doi": "10.65136/jati.v7i1.105"
+    },
+    {
+     "title": "TERA: A Trade-Off Evaluation and Resource-Aware Framework for Spam and Phishing Email Detection",
+     "year": 2026,
+     "venue": "Informatics",
+     "doi": "10.3390/informatics13050072"
+    },
+    {
+     "title": "Ai Email Phishing",
+     "year": 2026,
+     "venue": "International Research Journal of Modernization in Engineering Technology &amp; Science",
+     "doi": "10.56726/irjmets84886"
+    },
+    {
+     "title": "Machine Learning Algorithms for Phishing Email Detection",
+     "year": 2023,
+     "venue": "Journal of Logistics, Informatics and Service Science",
+     "doi": "10.33168/jliss.2023.0217"
+    },
+    {
+     "title": "PHISHING EMAIL DETECTION USING TEMPORAL BEHAVIORAL MODELING AND TRANSFORMER ARCHITECTURES",
+     "year": 2026,
+     "venue": "Vinh University Journal of Science",
+     "doi": "10.56824/vujs.2026011a"
+    },
+    {
+     "title": "How persuasive is a phishing email? A phishing game for phishing awareness",
+     "year": 2019,
+     "venue": "Journal of Computer Security",
+     "doi": "10.3233/jcs-181253"
+    },
+    {
+     "title": "Evaluation of Federated Learning in Phishing Email Detection",
+     "year": 2023,
+     "venue": "Sensors",
+     "doi": "10.3390/s23094346"
+    },
+    {
+     "title": "Analisis Komparatif Support Vector Machine dan Random Forest untuk Deteksi Email Phishing",
+     "year": 2025,
+     "venue": "Applied Information Technology and Computer Science (AICOMS)",
+     "doi": "10.58466/aicoms.v4i2.1806"
+    },
+    {
+     "title": "Phishing Email Detection Model Using Deep Learning",
+     "year": 2023,
+     "venue": "Electronics",
+     "doi": "10.3390/electronics12204261"
+    }
+   ]
+  },
+  {
+   "database": "arxiv",
+   "query": "phishing email dataset source bias leakage evaluation",
+   "total_hits": 765003,
+   "screened": [
+    {
+     "title": "Novel Interpretable and Robust Web-based AI Platform for Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2405.11619v2",
+     "year": "2024"
+    },
+    {
+     "title": "Nebulon Enterprise Simulated Threats for Phishing Research (NEST-Phish): A Synthetic Enterprise Phishing Email Dataset for Behavioral and Machine-Learning Research",
+     "id": "http://arxiv.org/abs/2609.04474v1",
+     "year": "2026"
+    },
+    {
+     "title": "Analyzing Social and Stylometric Features to Identify Spear phishing Emails",
+     "id": "http://arxiv.org/abs/1406.3692v1",
+     "year": "2014"
+    },
+    {
+     "title": "MeAJOR Corpus: A Multi-Source Dataset for Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2507.17978v2",
+     "year": "2025"
+    },
+    {
+     "title": "The RSNA Abdominal Traumatic Injury CT (RATIC) Dataset",
+     "id": "http://arxiv.org/abs/2405.19595v1",
+     "year": "2024"
+    },
+    {
+     "title": "A Framework for Predicting Phishing Websites using Neural Networks",
+     "id": "http://arxiv.org/abs/1109.1074v1",
+     "year": "2011"
+    },
+    {
+     "title": "Evaluation of Federated Learning in Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2007.13300v3",
+     "year": "2020"
+    },
+    {
+     "title": "Characterizing the Networks Sending Enterprise Phishing Emails",
+     "id": "http://arxiv.org/abs/2412.12403v1",
+     "year": "2024"
+    },
+    {
+     "title": "The RSNA Intracranial Aneurysm (RSNA-ICA) Dataset",
+     "id": "http://arxiv.org/abs/2610.01135v2",
+     "year": "2026"
+    },
+    {
+     "title": "Phishing Detection through Email Embeddings",
+     "id": "http://arxiv.org/abs/2012.14488v1",
+     "year": "2020"
+    },
+    {
+     "title": "ChatSpamDetector: Leveraging Large Language Models for Effective Phishing Email Detection",
+     "id": "http://arxiv.org/abs/2402.18093v2",
+     "year": "2024"
+    },
+    {
+     "title": "Phishsense-1B: A Technical Perspective on an AI-Powered Phishing Detection Model",
+     "id": "http://arxiv.org/abs/2503.10944v1",
+     "year": "2025"
+    },
+    {
+     "title": "PhishChain: A Decentralized and Transparent System to Blacklist Phishing URLs",
+     "id": "http://arxiv.org/abs/2202.07882v1",
+     "year": "2022"
+    },
+    {
+     "title": "Analysis and prevention of AI-based phishing email attacks",
+     "id": "http://arxiv.org/abs/2405.05435v1",
+     "year": "2024"
+    },
+    {
+     "title": "Phishing Email Detection Using Large Language Models",
+     "id": "http://arxiv.org/abs/2512.10104v2",
+     "year": "2025"
+    },
+    {
+     "title": "Eyes on the Phish(er): Towards Understanding Users' Email Processing Pattern and Mental Models in Phishing Detection",
+     "id": "http://arxiv.org/abs/2409.07717v1",
+     "year": "2024"
+    },
+    {
+     "title": "A dataset of phishing and legitimate emails with human classification judgments and psychometric profiles",
+     "id": "http://arxiv.org/abs/2612.13187v1",
+     "year": "2026"
+    },
+    {
+     "title": "PhishAri: Automatic Realtime Phishing Detection on Twitter",
+     "id": "http://arxiv.org/abs/1301.6899v1",
+     "year": "2013"
+    },
+    {
+     "title": "Phishing Codebook: A Structured Framework for the Characterization of Phishing Emails",
+     "id": "http://arxiv.org/abs/2408.08967v1",
+     "year": "2024"
+    },
+    {
+     "title": "Breaching the Human Firewall: Social engineering in Phishing and Spear-Phishing Emails",
+     "id": "http://arxiv.org/abs/1606.00887v1",
+     "year": "2016"
+    }
+   ]
+  },
+  {
+   "database": "crossref",
+   "query": "Byzantine-robust secure aggregation federated learning differential privacy",
+   "total_hits": 1636545,
+   "screened": [
+    {
+     "title": "FedShield: Privacy-Preserving Federated Learning with Differential Privacy and Byzantine-Robust Aggregation for Intrusion Detection in Heterogeneous IoT Networks",
+     "year": 2025,
+     "venue": "Journal of Computer Science Innovations and Research",
+     "doi": "10.69055/jcsir.v1i1.2"
+    },
+    {
+     "title": "Rare Attack Detection Under Differential Privacy and Byzantine-Robust Aggregation in Federated Intrusion Detection",
+     "year": 2026,
+     "venue": "Wasit Journal of Engineering Sciences",
+     "doi": "10.31185/wjes.v14.i4.1055"
+    },
+    {
+     "title": "Byzantine-Robust Federated Learning with Verifiable Secure Aggregation for Multi-Party Healthcare Collaborations",
+     "year": 2025,
+     "venue": "Communications on Applied Nonlinear Analysis",
+     "doi": "10.52783/cana.v32.6507"
+    },
+    {
+     "title": "FedCCW: a privacy-preserving Byzantine-robust federated learning with local differential privacy for healthcare",
+     "year": 2025,
+     "venue": "Cluster Computing",
+     "doi": "10.1007/s10586-024-04894-6"
+    },
+    {
+     "title": "Privacy-Preserving Federated Learning for Healthcare Analytics: Integrating Differential Privacy and Secure Aggregation for Predictive Modeling",
+     "year": 2026,
+     "venue": "Journal of Machine Learning Innovations and Artificial Intelligence Horizons",
+     "doi": "10.70903/jmliaih.2026.1303"
+    },
+    {
+     "title": "VDBFL: Verifiable privacy-preserving federated learning with decentralized Byzantine-robust aggregation in edge computing",
+     "year": 2026,
+     "venue": "Computer Communications",
+     "doi": "10.1016/j.comcom.2026.108575"
+    },
+    {
+     "title": "Secure group aggregation for privacy-protection federated learning",
+     "year": 2026,
+     "venue": "Cybersecurity",
+     "doi": "10.1186/s42400-025-00443-9"
+    },
+    {
+     "title": "SEAR: Secure and Efficient Aggregation for Byzantine-Robust Federated Learning",
+     "year": 2022,
+     "venue": "IEEE Transactions on Dependable and Secure Computing",
+     "doi": "10.1109/tdsc.2021.3093711"
+    },
+    {
+     "title": "Anonymous and Byzantine-Robust Federated Learning With Secure and Efficient Aggregation",
+     "year": 2026,
+     "venue": "IEEE Transactions on Dependable and Secure Computing",
+     "doi": "10.1109/tdsc.2026.3651776"
+    },
+    {
+     "title": "rFedFW: Secure and trustable aggregation scheme for Byzantine-robust federated learning in Internet of Things",
+     "year": 2024,
+     "venue": "Information Sciences",
+     "doi": "10.1016/j.ins.2023.119784"
+    },
+    {
+     "title": "BPFLH: Byzantine-Robust Privacy-Preserving Federated Learning for Heterogeneous Data",
+     "year": 2026,
+     "venue": "IEEE Transactions on Dependable and Secure Computing",
+     "doi": "10.1109/tdsc.2026.3661522"
+    },
+    {
+     "title": "IMAP-FL: an intelligent multi-agent privacy-preserving framework for federated learning combining client-side differential privacy and secure aggregation",
+     "year": 2026,
+     "venue": "Frontiers in Computer Science",
+     "doi": "10.3389/fcomp.2026.1927143"
+    },
+    {
+     "title": "PPBRFL: Privacy-Preserving Byzantine-Robust Federated Learning",
+     "year": 2024,
+     "venue": "Frontiers in Computing and Intelligent Systems",
+     "doi": "10.54097/6jamgy43"
+    },
+    {
+     "title": "RedPO-BRNNet: Federated Anomaly Detection with Differential Privacy and Secure Aggregation for Edge IoT",
+     "year": 2025,
+     "venue": "Informatica",
+     "doi": "10.31449/inf.v49i35.11175"
+    },
+    {
+     "title": "A novel secure federated learning scheme with CKKS encryption and Byzantine-robust aggregation for short-term load forecasting",
+     "year": 2026,
+     "venue": "Engineering Research Express",
+     "doi": "10.1088/2631-8695/aec8fb"
+    },
+    {
+     "title": "TriSAFE: Transcript-Bound Verifiable Secure Aggregation With Differential Privacy and Timing Defenses for Gateway-Assisted IoT Federated Learning",
+     "year": 2026,
+     "venue": "IEEE Access",
+     "doi": "10.1109/access.2026.3700048"
+    },
+    {
+     "title": "Trust-Aware Byzantine-Resilient Federated Learning with Adaptive Differential Privacy for Secure Big Data Analytics",
+     "year": 2026,
+     "venue": "Journal of Academic Trends and Innovative Research",
+     "doi": "10.64643/jatir.141309"
+    },
+    {
+     "title": "Privacy-Preserving and Byzantine-Robust Federated Learning",
+     "year": 2024,
+     "venue": "IEEE Transactions on Dependable and Secure Computing",
+     "doi": "10.1109/tdsc.2023.3264697"
+    },
+    {
+     "title": "PEAR: privacy-preserving and effective aggregation for byzantine-robust federated learning in real-world scenarios",
+     "year": 2025,
+     "venue": "The Computer Journal",
+     "doi": "10.1093/comjnl/bxae086"
+    },
+    {
+     "title": "Privacy-Preserving Federated Learning Secure Aggregation Strategy Based on Permissioned Blockchain",
+     "year": 2025,
+     "venue": "Advances in Computer, Signals and Systems",
+     "doi": "10.23977/acss.2025.090113"
+    }
+   ]
+  },
+  {
+   "database": "arxiv",
+   "query": "Byzantine-robust secure aggregation federated learning differential privacy",
+   "total_hits": 769356,
+   "screened": [
+    {
+     "title": "VAFL: a Method of Vertical Asynchronous Federated Learning",
+     "id": "http://arxiv.org/abs/2007.06081v1",
+     "year": "2020"
+    },
+    {
+     "title": "FastSecAgg: Scalable Secure Aggregation for Privacy-Preserving Federated Learning",
+     "id": "http://arxiv.org/abs/2009.11248v1",
+     "year": "2020"
+    },
+    {
+     "title": "Federated and Transfer Learning: A Survey on Adversaries and Defense Mechanisms",
+     "id": "http://arxiv.org/abs/2207.02337v1",
+     "year": "2022"
+    },
+    {
+     "title": "Coded Robust Aggregation for Distributed Learning under Byzantine Attacks",
+     "id": "http://arxiv.org/abs/2506.01989v2",
+     "year": "2025"
+    },
+    {
+     "title": "Efficient Vertical Federated Learning with Secure Aggregation",
+     "id": "http://arxiv.org/abs/2305.11236v1",
+     "year": "2023"
+    },
+    {
+     "title": "Beyond Trade-offs: A Unified Framework for Privacy, Robustness, and Communication Efficiency in Federated Learning",
+     "id": "http://arxiv.org/abs/2508.12978v2",
+     "year": "2025"
+    },
+    {
+     "title": "Momentum Gradient Descent Federated Learning with Local Differential Privacy",
+     "id": "http://arxiv.org/abs/2209.14086v2",
+     "year": "2022"
+    },
+    {
+     "title": "Scalable and Private Federated Learning Using Distributed Differential Privacy and Secure Aggregation",
+     "id": "http://arxiv.org/abs/2604.07125v2",
+     "year": "2026"
+    },
+    {
+     "title": "Byzantine-Robust Aggregation for Securing Decentralized Federated Learning",
+     "id": "http://arxiv.org/abs/2409.17754v2",
+     "year": "2024"
+    },
+    {
+     "title": "SRFed: Mitigating Poisoning Attacks in Privacy-Preserving Federated Learning with Heterogeneous Data",
+     "id": "http://arxiv.org/abs/2602.16480v1",
+     "year": "2026"
+    },
+    {
+     "title": "Enhancing Privacy in Federated Learning: Secure Aggregation for Real-World Healthcare Applications",
+     "id": "http://arxiv.org/abs/2409.00974v1",
+     "year": "2024"
+    },
+    {
+     "title": "Federated Learning with Differential Privacy",
+     "id": "http://arxiv.org/abs/2402.02230v1",
+     "year": "2024"
+    },
+    {
+     "title": "Federated Attention Autoencoders with a Stochastic Aggregation Scheme for Anomaly Detection",
+     "id": "http://arxiv.org/abs/2608.08906v1",
+     "year": "2026"
+    },
+    {
+     "title": "Benchmarking Secure Sampling Protocols for Differential Privacy",
+     "id": "http://arxiv.org/abs/2409.10667v2",
+     "year": "2024"
+    },
+    {
+     "title": "TAPFed: Threshold Secure Aggregation for Privacy-Preserving Federated Learning",
+     "id": "http://arxiv.org/abs/2501.05053v1",
+     "year": "2025"
+    },
+    {
+     "title": "Learning From Static Context in Federated Time Series Forecasting",
+     "id": "http://arxiv.org/abs/2611.06064v1",
+     "year": "2026"
+    },
+    {
+     "title": "Byzantine-Robust Federated Learning Framework with Post-Quantum Secure Aggregation for Real-Time Threat Intelligence Sharing in Critical IoT Infrastructure",
+     "id": "http://arxiv.org/abs/2601.01053v1",
+     "year": "2026"
+    },
+    {
+     "title": "Privacy Preserving Machine Learning Workflow: from Anonymization to Personalized Differential Privacy Budgets in Federated Learning",
+     "id": "http://arxiv.org/abs/2605.02372v1",
+     "year": "2026"
+    },
+    {
+     "title": "Byzantine-Robust Federated Learning with Variance Reduction and Differential Privacy",
+     "id": "http://arxiv.org/abs/2309.03437v1",
+     "year": "2023"
+    },
+    {
+     "title": "CQSA: Byzantine-robust Clustered Quantum Secure Aggregation in Federated Learning",
+     "id": "http://arxiv.org/abs/2602.22269v1",
+     "year": "2026"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+source_family,sources,train_sources,test_sources,source_overlap,content_group_overlap_count,exact_row_overlap_count,test_rows,test_label_counts,test_sender_available,test_reply_to_available,test_html_available
+current,"{""0"": [""CEAS_08.csv""], ""1"": [""Enron.csv"", ""Ling.csv"", ""Nigerian_Fraud.csv"", ""SpamAssasin.csv"", ""phishing_email.csv""], ""2"": [""Nazario.csv""]}","[""Enron.csv"", ""Ling.csv"", ""Nazario.csv"", ""Nigerian_Fraud.csv"", ""SpamAssasin.csv"", ""phishing_email.csv""]","[""CEAS_08.csv""]",[],0,0,39154,"{""1"": 21842, ""0"": 17312}",39154,0,7

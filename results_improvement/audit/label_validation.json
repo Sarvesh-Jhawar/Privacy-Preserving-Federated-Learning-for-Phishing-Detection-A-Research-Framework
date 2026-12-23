@@ -1,0 +1,52 @@
+{
+  "labels_changed": false,
+  "current_mapping_sha256": "027b432db0faf8bb8bedcf0aced3af6be282fd6b1083153df452cac81e8522f2",
+  "sources": {
+    "CEAS_08.csv": {
+      "status": "pending_original_documentation",
+      "current_raw_1_mapping": "phishing",
+      "evidence": "Secondary Kaggle release description only.",
+      "action": "Do not claim phishing-specific semantics until original CEAS label documentation is verified."
+    },
+    "Enron.csv": {
+      "status": "original_corpus_not_phishing_labelled",
+      "current_raw_1_mapping": "phishing",
+      "evidence_url": "https://www.cs.cmu.edu/~enron/",
+      "action": "Keep label 0 as a legitimate candidate only after exact transformed-file provenance is documented; do not use label 1 as phishing without source-specific documentation."
+    },
+    "Ling.csv": {
+      "status": "pending_original_documentation",
+      "current_raw_1_mapping": "phishing",
+      "action": "Verify original Ling-Spam documentation before using raw label 1 as phishing."
+    },
+    "Nazario.csv": {
+      "status": "phishing_positive_candidate",
+      "current_raw_1_mapping": "phishing",
+      "evidence_url": "https://monkey.org/~jose/phishing/README.txt",
+      "action": "Use only as a historical human-phishing positive source; it is a personal-inbox corpus and not exhaustive."
+    },
+    "Nigerian_Fraud.csv": {
+      "status": "fraud_candidate_pending",
+      "current_raw_1_mapping": "phishing",
+      "action": "Verify original source documentation; raw examples appear fraud-like, but this is not proof of phishing semantics."
+    },
+    "SpamAssasin.csv": {
+      "status": "generic_spam_ham",
+      "current_raw_1_mapping": "phishing",
+      "evidence_url": "https://spamassassin.apache.org/old/publiccorpus/readme.html",
+      "action": "Use as generic spam/ham only. Do not use raw label 1 as phishing-specific."
+    },
+    "phishing_email.csv": {
+      "status": "derived_combined",
+      "current_raw_1_mapping": "phishing",
+      "evidence_url": "https://www.kaggle.com/api/v1/datasets/view/naserabdullahalam/phishing-email-dataset",
+      "action": "Do not use this derived file to establish source-specific label semantics."
+    }
+  },
+  "recommended_policy": [
+    "Keep generic spam/ham and phishing-specific tasks separate.",
+    "Use only source-specific original documentation to promote a raw label to phishing.",
+    "Do not use derived combined files to verify source semantics.",
+    "Require an additional verified phishing-positive source before a robust phishing-specific binary dataset can be trained."
+  ]
+}

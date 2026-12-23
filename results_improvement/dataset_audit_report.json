@@ -1,0 +1,931 @@
+{
+  "report_version": 1,
+  "audit_date": "2026-12-16",
+  "scope": "Read-only audit of current raw/processed/validated dataset paths, label semantics, split generation, validation artifacts, duplicate/leakage checks, and model input paths.",
+  "training_or_retraining_performed": false,
+  "source_datasets_modified": false,
+  "overall_status": "NOT_READY_FOR_PHISHING_SPECIFIC_TRAINING_OR_CLAIMS",
+  "executive_summary": [
+    "The current data/validated splits have zero exact-content, 200-character-fingerprint, or SimHash-distance<=3 overlap across train/test and validation/test for real_phishing and generic_spam.",
+    "The real_phishing test is source-disjoint from train/validation, but its 1,975 positive rows all come from heuristic-labeled PhishingPot and its 17,312 negative rows all come from CEAS ham. Source and class are therefore perfectly confounded; the existing 'sufficient_for_single_source_held_out_test' flag only checks minimum row counts and source-family overlap.",
+    "The 1,975 PhishingPot positives are deterministic evidence-rule candidates, not human-adjudicated phishing. The sampled AI worklist has 40 PHISHING, 46 SPAM, 13 UNCERTAIN, and 1 LEGITIMATE assessments, but all 100 human-review records remain PENDING. AI labels are not ground truth and none of these records is human-confirmed.",
+    "The active centralized and federated runner scripts still load data/processed and data/label_mapping.json, not data/validated. That mapping promotes raw label 1 to phishing for generic spam, fraud, and uncertain-source data; existing phishing-specific metrics using that path are not scientifically defensible.",
+    "The test-only exact duplicate group containing PhishingPot samples 48 and 74 also contains sample-4543.eml: three rows share one normalized content group and one SimHash component. The pair is within-test duplication, not train/test leakage."
+  ],
+  "preparation_and_training_paths": {
+    "validated_preparation": [
+      "scripts/prepare_validated_datasets.py",
+      "ml/preprocessing/validated_datasets.py"
+    ],
+    "legacy_preparation": [
+      "ml/preprocessing/prepare_datasets.py"
+    ],
+    "validation_and_review": [
+      "scripts/review_validated_datasets.py",
+      "scripts/dataset_audit.py",
+      "scripts/analyze_research_improvement.py"
+    ],
+    "current_model_runner_inputs": {
+      "scripts/run_centralized_seed_sweep.py": [
+        "data/processed/train.csv",
+        "data/processed/test.csv",
+        "data/label_mapping.json"
+      ],
+      "scripts/run_improved_centralized.py": [
+        "data/processed/train.csv",
+        "data/processed/test.csv",
+        "data/label_mapping.json"
+      ],
+      "scripts/run_federated_seed_sweep.py": [
+        "data/processed/train.csv",
+        "data/processed/test.csv",
+        "data/label_mapping.json"
+      ],
+      "ml/models/baseline.py defaults": [
+        "data/processed/train.csv",
+        "data/processed/test.csv",
+        "data/label_mapping.json"
+      ]
+    },
+    "finding": "The carefully prepared data/validated datasets are not the default input to the existing model runners."
+  },
+  "label_semantics": {
+    "sources": [
+      {
+        "source": "CEAS_08.csv",
+        "raw_label_meaning": {
+          "0": "ham / non-spam",
+          "1": "generic spam"
+        },
+        "validated_usage": "raw 0 is legitimate/ham in real_phishing test; raw 0/1 are legitimate/generic_spam in generic_spam",
+        "evidence": "CEAS 2008 rules specify spam-versus-ham filtering, not phishing labels."
+      },
+      {
+        "source": "Ling.csv",
+        "raw_label_meaning": {
+          "0": "legitimate",
+          "1": "generic spam"
+        },
+        "validated_usage": "raw 0 is legitimate; raw 1 is generic_spam"
+      },
+      {
+        "source": "SpamAssasin.csv",
+        "raw_label_meaning": {
+          "0": "ham / non-spam",
+          "1": "generic spam"
+        },
+        "validated_usage": "raw 0 is legitimate; raw 1 is generic_spam"
+      },
+      {
+        "source": "Nazario.csv",
+        "raw_label_meaning": {
+          "1": "hand-classified phishing corpus"
+        },
+        "validated_usage": "source-documented historical phishing-positive candidate; positive-only source"
+      },
+      {
+        "source": "PhishingPot",
+        "raw_label_meaning": "No binary raw label; original .eml samples receive deterministic heuristic categories.",
+        "validated_usage": "1,975 rows have validated_label=phishing and verification_status=verified_phishing, but this status is rule-based and is not human review."
+      },
+      {
+        "source": "E-PhishLLM",
+        "raw_label_meaning": {
+          "0": "legitimate",
+          "1": "phishing"
+        },
+        "validated_usage": "Original type labels are preserved in a separate generated-data test set; no human-review status is recorded."
+      },
+      {
+        "source": "Enron.csv",
+        "raw_label_meaning": "Current local raw 0/1 semantics are not established by the original corpus documentation cited in the workspace.",
+        "validated_usage": "Excluded from data/validated; still included in legacy data/processed train."
+      },
+      {
+        "source": "Nigerian_Fraud.csv",
+        "raw_label_meaning": {
+          "1": "fraud / 419 email candidate, not established phishing"
+        },
+        "validated_usage": "Excluded from data/validated; still included in legacy data/processed train."
+      },
+      {
+        "source": "phishing_email.csv",
+        "raw_label_meaning": "Derived combined file; its local file identity does not establish constituent-source label semantics.",
+        "validated_usage": "Excluded from data/validated; still included in legacy data/processed train."
+      }
+    ],
+    "current_mapping_conflict": {
+      "path": "data/label_mapping.json",
+      "confirm_label_semantics": true,
+      "problem": "The file maps raw label 1 to phishing for CEAS, Enron, Ling, Nigerian_Fraud, SpamAssasin, and phishing_email. This conflicts with source-specific spam/ham documentation and with the newer validated pipeline, which separates generic_spam and excludes uncertain/fraud sources.",
+      "training_guard_problem": "ml/evaluation/labels.py checks that confirm_label_semantics is true and mappings are complete, but does not check the evidence or source-specific correctness. scripts/dataset_audit.py similarly treats the boolean and non-null mappings as sufficient to clear the training blocker."
+    },
+    "phishing_pot_ai_review_sample": {
+      "sampled_rows": 100,
+      "candidate_population": 1975,
+      "ai_assessment_label_counts": {
+        "PHISHING": 40,
+        "SPAM": 46,
+        "UNCERTAIN": 13,
+        "LEGITIMATE": 1
+      },
+      "ai_assessment_confidence_counts": {
+        "High": 76,
+        "Medium": 16,
+        "Low": 8
+      },
+      "ai_assessment_status": "AI_REVIEWED_NOT_HUMAN_VERIFIED",
+      "human_review_status_counts": {
+        "PENDING": 100,
+        "COMPLETED": 0,
+        "SKIPPED": 0
+      },
+      "interpretation": "AI-assessed SPAM, UNCERTAIN, and LEGITIMATE rows are excluded from any confirmed-phishing count. The 40 AI-assessed PHISHING rows are also not human-confirmed. The sample is only 100/1,975 candidates and must not be extrapolated to the full population. No human-confirmed PhishingPot rows are currently present."
+    }
+  },
+  "validated_split_totals": {
+    "real_phishing": {
+      "train": {
+        "rows": 6443,
+        "class_counts": {
+          "legitimate": 5196,
+          "phishing": 1247
+        }
+      },
+      "validation": {
+        "rows": 1614,
+        "class_counts": {
+          "legitimate": 1296,
+          "phishing": 318
+        }
+      },
+      "test": {
+        "rows": 19287,
+        "class_counts": {
+          "legitimate": 17312,
+          "phishing": 1975
+        }
+      }
+    },
+    "generic_spam": {
+      "train": {
+        "rows": 6934,
+        "class_counts": {
+          "legitimate": 5197,
+          "generic_spam": 1737
+        }
+      },
+      "validation": {
+        "rows": 1734,
+        "class_counts": {
+          "legitimate": 1295,
+          "generic_spam": 439
+        }
+      },
+      "test": {
+        "rows": 39154,
+        "class_counts": {
+          "legitimate": 17312,
+          "generic_spam": 21842
+        }
+      }
+    },
+    "ai_generated": {
+      "train": {
+        "rows": 0,
+        "class_counts": {}
+      },
+      "validation": {
+        "rows": 0,
+        "class_counts": {}
+      },
+      "test": {
+        "rows": 16616,
+        "class_counts": {
+          "legitimate": 8398,
+          "phishing": 8218
+        }
+      }
+    }
+  },
+  "source_label_counts_by_split": [
+    {
+      "dataset": "real_phishing",
+      "split": "train",
+      "source": "Ling.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 1927
+    },
+    {
+      "dataset": "real_phishing",
+      "split": "train",
+      "source": "Nazario.csv",
+      "source_label": "1",
+      "validated_label": "phishing",
+      "verification_status": "source_documented",
+      "rows": 1247
+    },
+    {
+      "dataset": "real_phishing",
+      "split": "train",
+      "source": "SpamAssasin.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 3269
+    },
+    {
+      "dataset": "real_phishing",
+      "split": "validation",
+      "source": "Ling.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 474
+    },
+    {
+      "dataset": "real_phishing",
+      "split": "validation",
+      "source": "Nazario.csv",
+      "source_label": "1",
+      "validated_label": "phishing",
+      "verification_status": "source_documented",
+      "rows": 318
+    },
+    {
+      "dataset": "real_phishing",
+      "split": "validation",
+      "source": "SpamAssasin.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 822
+    },
+    {
+      "dataset": "real_phishing",
+      "split": "test",
+      "source": "CEAS_08.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 17312
+    },
+    {
+      "dataset": "real_phishing",
+      "split": "test",
+      "source": "PhishingPot",
+      "source_label": "",
+      "validated_label": "phishing",
+      "verification_status": "verified_phishing",
+      "rows": 1975
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "train",
+      "source": "Ling.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 1912
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "train",
+      "source": "Ling.csv",
+      "source_label": "1",
+      "validated_label": "generic_spam",
+      "verification_status": "source_documented",
+      "rows": 370
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "train",
+      "source": "SpamAssasin.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 3285
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "train",
+      "source": "SpamAssasin.csv",
+      "source_label": "1",
+      "validated_label": "generic_spam",
+      "verification_status": "source_documented",
+      "rows": 1367
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "validation",
+      "source": "Ling.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 489
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "validation",
+      "source": "Ling.csv",
+      "source_label": "1",
+      "validated_label": "generic_spam",
+      "verification_status": "source_documented",
+      "rows": 88
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "validation",
+      "source": "SpamAssasin.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 806
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "validation",
+      "source": "SpamAssasin.csv",
+      "source_label": "1",
+      "validated_label": "generic_spam",
+      "verification_status": "source_documented",
+      "rows": 351
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "test",
+      "source": "CEAS_08.csv",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "source_documented",
+      "rows": 17312
+    },
+    {
+      "dataset": "generic_spam",
+      "split": "test",
+      "source": "CEAS_08.csv",
+      "source_label": "1",
+      "validated_label": "generic_spam",
+      "verification_status": "source_documented",
+      "rows": 21842
+    },
+    {
+      "dataset": "ai_generated",
+      "split": "test",
+      "source": "E-PhishLLM",
+      "source_label": "0",
+      "validated_label": "legitimate",
+      "verification_status": "original_type_preserved",
+      "rows": 8398
+    },
+    {
+      "dataset": "ai_generated",
+      "split": "test",
+      "source": "E-PhishLLM",
+      "source_label": "1",
+      "validated_label": "phishing",
+      "verification_status": "original_type_preserved",
+      "rows": 8218
+    }
+  ],
+  "legacy_processed_dataset": {
+    "input_rows_kept": 164971,
+    "input_rows_rejected": 1,
+    "train_rows": 125817,
+    "test_rows": 39154,
+    "source_label_counts_by_source": {
+      "CEAS_08.csv": {
+        "0": 17312,
+        "1": 21842
+      },
+      "Enron.csv": {
+        "0": 15791,
+        "1": 13976
+      },
+      "Ling.csv": {
+        "0": 2401,
+        "1": 458
+      },
+      "Nazario.csv": {
+        "1": 1565
+      },
+      "Nigerian_Fraud.csv": {
+        "1": 3332
+      },
+      "SpamAssasin.csv": {
+        "0": 4091,
+        "1": 1718
+      },
+      "phishing_email.csv": {
+        "0": 39595,
+        "1": 42890
+      }
+    },
+    "train_source_counts": {
+      "Enron.csv": 29767,
+      "Ling.csv": 2859,
+      "Nazario.csv": 1565,
+      "Nigerian_Fraud.csv": 3332,
+      "SpamAssasin.csv": 5809,
+      "phishing_email.csv": 82485
+    },
+    "test_source_counts": {
+      "CEAS_08.csv": 39154
+    },
+    "effective_mapped_train_counts_under_current_label_mapping": {
+      "legitimate_raw_0": 61878,
+      "phishing_raw_1": 63939
+    },
+    "effective_mapped_test_counts_under_current_label_mapping": {
+      "legitimate_raw_0": 17312,
+      "phishing_raw_1_generic_spam": 21842
+    }
+  },
+  "source_held_out_real_phishing_test": {
+    "train_validation_sources": [
+      "Ling.csv",
+      "Nazario.csv",
+      "SpamAssasin.csv"
+    ],
+    "test_positive_sources": {
+      "PhishingPot": {
+        "rows": 1975,
+        "label_status": "deterministic heuristic, not human review"
+      }
+    },
+    "test_negative_sources": {
+      "CEAS_08.csv": {
+        "rows": 17312,
+        "source_label": "0",
+        "meaning": "ham/non-spam"
+      }
+    },
+    "source_disjoint_from_train_validation": true,
+    "one_source_per_test_class": true,
+    "class_source_confounding": true,
+    "assessment": "Source-disjoint in the narrow partition sense, but not a robust class-independent source-held-out evaluation. The existing sufficiency flag checks row minima and source-family overlap, not whether classes are crossed across multiple sources or whether positive labels are independent."
+  },
+  "leakage_checks": {
+    "cross_split": {
+      "real_phishing": {
+        "train_vs_validation": {
+          "source_overlap": [
+            "Ling.csv",
+            "Nazario.csv",
+            "SpamAssasin.csv"
+          ],
+          "exact_content_group_overlap": 0,
+          "fingerprint_200_overlap": 32,
+          "simhash_exact_signature_row_pairs": 3,
+          "simhash_distinct_signature_near_row_pairs_hamming_le_3": 2,
+          "simhash_candidate_row_pairs_total": 5
+        },
+        "train_vs_test": {
+          "source_overlap": [],
+          "exact_content_group_overlap": 0,
+          "fingerprint_200_overlap": 0,
+          "simhash_candidate_row_pairs_total": 0
+        },
+        "validation_vs_test": {
+          "source_overlap": [],
+          "exact_content_group_overlap": 0,
+          "fingerprint_200_overlap": 0,
+          "simhash_candidate_row_pairs_total": 0
+        }
+      },
+      "generic_spam": {
+        "train_vs_validation": {
+          "source_overlap": [
+            "Ling.csv",
+            "SpamAssasin.csv"
+          ],
+          "exact_content_group_overlap": 0,
+          "fingerprint_200_overlap": 33,
+          "simhash_exact_signature_row_pairs": 16,
+          "simhash_distinct_signature_near_row_pairs_hamming_le_3": 6,
+          "simhash_candidate_row_pairs_total": 22
+        },
+        "train_vs_test": {
+          "source_overlap": [],
+          "exact_content_group_overlap": 0,
+          "fingerprint_200_overlap": 0,
+          "simhash_candidate_row_pairs_total": 0
+        },
+        "validation_vs_test": {
+          "source_overlap": [],
+          "exact_content_group_overlap": 0,
+          "fingerprint_200_overlap": 0,
+          "simhash_candidate_row_pairs_total": 0
+        }
+      }
+    },
+    "ai_generated_test_vs_all_validated_train_validation": {
+      "exact_full_content_group_overlaps": 0,
+      "fingerprint_200_overlaps": 0,
+      "simhash_candidate_row_pairs_hamming_le_3": 0,
+      "scope": "E-PhishLLM test against real_phishing and generic_spam train and validation."
+    },
+    "ai_generated_test_vs_legacy_processed_train_test": {
+      "exact_full_content_group_overlaps": 0,
+      "fingerprint_200_overlaps": 0,
+      "simhash_candidate_row_pairs_hamming_le_3": 0
+    },
+    "interpretation": "No cross-split exact, fingerprint, or SimHash<=3 overlap was found between either validated phishing/spam test and their train/validation partitions. Train-validation weak-similarity candidates remain. SimHash counts are candidate pairs, not adjudicated semantic duplicates."
+  },
+  "within_split_duplicates": {
+    "real_phishing": {
+      "train": {
+        "exact_raw_row_extra": 0,
+        "exact_normalized_content_extra": 15,
+        "fingerprint_200_extra": 59,
+        "simhash_candidate_pairs": 26
+      },
+      "validation": {
+        "exact_raw_row_extra": 1,
+        "exact_normalized_content_extra": 6,
+        "fingerprint_200_extra": 7,
+        "simhash_candidate_pairs": 6
+      },
+      "test": {
+        "exact_raw_row_extra": 4,
+        "exact_normalized_content_extra": 215,
+        "exact_normalized_content_groups": 117,
+        "fingerprint_200_extra": 1232,
+        "simhash_exact_signature_pairs": 997,
+        "simhash_distinct_signature_near_pairs_hamming_le_3": 192,
+        "simhash_candidate_pairs_total": 1189,
+        "exact_deduplicated_rows": 19072
+      }
+    },
+    "generic_spam": {
+      "train": {
+        "exact_raw_row_extra": 2,
+        "exact_normalized_content_extra": 10,
+        "fingerprint_200_extra": 82,
+        "simhash_candidate_pairs": 75
+      },
+      "validation": {
+        "exact_raw_row_extra": 0,
+        "exact_normalized_content_extra": 2,
+        "fingerprint_200_extra": 8,
+        "simhash_candidate_pairs": 5
+      },
+      "test": {
+        "exact_raw_row_extra": 5,
+        "exact_normalized_content_extra": 396,
+        "fingerprint_200_extra": 4867,
+        "simhash_exact_signature_pairs": 1433982,
+        "simhash_distinct_signature_near_pairs_hamming_le_3": 1530,
+        "simhash_candidate_pairs_total": 1435512
+      }
+    },
+    "ai_generated": {
+      "test": {
+        "exact_raw_row_extra": 0,
+        "exact_normalized_content_extra": 0,
+        "fingerprint_200_extra": 0,
+        "simhash_candidate_pairs": 0
+      }
+    },
+    "simhash_limitation": "Validated SimHash uses only the first 200 normalized tokens and 5-token shingles sampled at 5-token intervals. Repeated prefixes/templates can generate huge same-signature pair counts without full-message equality; do not describe these counts as confirmed duplicate emails."
+  },
+  "flagged_samples_48_74": {
+    "sample_48": {
+      "review_sample_index": "48",
+      "source_file": "sample-4524.eml",
+      "source_sha256": "02316eb5a17315e7b5a803d048fc23dc5d3759ee593796529d7017fa2424ca4c"
+    },
+    "sample_74": {
+      "review_sample_index": "74",
+      "source_file": "sample-4523.eml",
+      "source_sha256": "ddeaa18b853570b5d63c0af9e0047ffdb3dd8d816cd3fcd9a1359de2b651c7ab"
+    },
+    "validated_test_members": [
+      {
+        "source_file": "sample-4523.eml",
+        "source_sha256": "ddeaa18b853570b5d63c0af9e0047ffdb3dd8d816cd3fcd9a1359de2b651c7ab"
+      },
+      {
+        "source_file": "sample-4524.eml",
+        "source_sha256": "02316eb5a17315e7b5a803d048fc23dc5d3759ee593796529d7017fa2424ca4c"
+      },
+      {
+        "source_file": "sample-4543.eml",
+        "source_sha256": "5c087d1e0350d7e3da604852132e20007f8d660be46f981e8bcc2ea2bd7a9e18"
+      }
+    ],
+    "all_three_in_real_phishing_test": true,
+    "validated_label": "phishing",
+    "verification_status": "verified_phishing (deterministic evidence rules, not human review)",
+    "exact_content_group_id": "4ad23279d52e3efc631a30341fd5b00879f17b202d0c059c96ca25d8f95016dc",
+    "exact_group_rows": 3,
+    "exact_group_removed_rows_in_deduplicated_copy": 2,
+    "simhash_component_id": "simhash3-0eb8023a8a1e3499",
+    "simhash_component_rows": 3,
+    "interpretation": "All three files have the same normalized subject/body content group and SimHash signature, while raw source SHA-256 values differ. They are duplicate-content variants within test, not cross-split leakage."
+  },
+  "feature_and_preprocessing_audit": {
+    "direct_target_or_metadata_feature_leakage": {
+      "found": false,
+      "evidence": "The inspected baseline featurizer constructs EmailRecord from subject, body, sender, reply_to, and html_content. It does not pass validated_label, source_label, verification_reason/status, source_file, source, or AI assessment fields to transform_email."
+    },
+    "features_overlap_phishingpot_heuristic": {
+      "found": true,
+      "evidence": "classify_phishing_pot labels phishing using credential terms, urgency, links, sender/link mismatch, suspicious URL tokens, external forms, and IP URLs. Numeric model features include credential_phrase_count, urgency_phrase_count, sender_link_domain_mismatch_count, url_suspicious_token_count, html_form_external_action_count, and url_ip_host_count.",
+      "impact": "Evaluation against these labels measures agreement with the deterministic rule system, not independent human-verified phishing detection."
+    },
+    "source_and_modality_proxy_risk": {
+      "found": true,
+      "real_phishing_train": {
+        "positive_source": "Nazario.csv only",
+        "negative_sources": [
+          "Ling.csv",
+          "SpamAssasin.csv"
+        ],
+        "html_nonempty": {
+          "Ling legitimate": 4,
+          "Nazario phishing": 0,
+          "SpamAssasin legitimate": 0
+        },
+        "reply_to_nonempty": 0
+      },
+      "real_phishing_validation": {
+        "html_nonempty": {
+          "Ling legitimate": 2,
+          "Nazario phishing": 0,
+          "SpamAssasin legitimate": 0
+        },
+        "reply_to_nonempty": 0
+      },
+      "real_phishing_test": {
+        "positive_source_phishingpot": 1975,
+        "negative_source_ceas": 17312,
+        "html_nonempty": {
+          "PhishingPot phishing": 1945,
+          "CEAS_08.csv legitimate": 6
+        },
+        "reply_to_nonempty": {
+          "PhishingPot phishing": 392,
+          "CEAS_08.csv legitimate": 0
+        }
+      },
+      "impact": "HTML availability and reply-to availability are strong source/class proxies and have little or no positive-class support in training. Source identity is not an explicit feature, but source-specific content and modality distributions can drive predictions."
+    },
+    "feature_transform_fit": {
+      "direct_held_out_fit_leakage": "Not found in inspected code: fixed TF-IDF vocabulary is corpus-independent and StandardScaler in the improved diagnostic is inside a training pipeline.",
+      "methodological_limitation": "The fixed-vocabulary vectorizer is fitted to one synthetic string containing the vocabulary, not to the training corpus; its IDF is not corpus-estimated. Treat it as a fixed term representation or fit a vectorizer on training only."
+    },
+    "split_grouping": "Validated train/validation uses GroupShuffleSplit by full normalized content_group; test sources are separately assigned. The older data/processed splitter uses a first-200-character fingerprint to form cross-source groups. These are useful leakage screens, but weak similarities remain in train/validation."
+  },
+  "ai_generated_test_isolation": {
+    "source": "E-PhishLLM",
+    "train_rows": 0,
+    "validation_rows": 0,
+    "test_rows": 16616,
+    "labels": {
+      "legitimate": 8398,
+      "phishing": 8218
+    },
+    "overlap_with_validated_train_validation": {
+      "exact_content_groups": 0,
+      "fingerprint_200": 0,
+      "simhash_distance_le_3_row_pairs": 0
+    },
+    "overlap_with_legacy_processed_train_test": {
+      "exact_content_groups": 0,
+      "fingerprint_200": 0,
+      "simhash_distance_le_3_row_pairs": 0
+    },
+    "modalities": {
+      "sender_nonempty": 0,
+      "reply_to_nonempty": 0,
+      "html_content_nonempty": 0,
+      "rows_with_url_regex_match": 358
+    },
+    "limitations": [
+      "The AI dataset has no internal training or validation partition; it is an external test-only set.",
+      "It is one source/commit and has no per-generator holdout identifier, so no unseen-LLM generalization claim is supported.",
+      "The repository README describes English and Italian, while the local Language field contains ten language codes; confirm this discrepancy before language-specific claims."
+    ]
+  },
+  "provenance_and_licenses": {
+    "recorded_sources": [
+      {
+        "source": "Nazario.csv",
+        "recorded_license": "CC BY 4.0"
+      },
+      {
+        "source": "PhishingPot",
+        "recorded_license": "CC BY-NC 4.0"
+      },
+      {
+        "source": "E-PhishLLM",
+        "recorded_license": "CC BY 4.0 for dataset"
+      },
+      {
+        "source": "CEAS_08.csv",
+        "recorded_license": "No explicit dataset license found"
+      },
+      {
+        "source": "Ling.csv",
+        "recorded_license": "No clear reusable redistribution license; attribution/use agreement"
+      },
+      {
+        "source": "SpamAssasin.csv",
+        "recorded_license": "Copyright remains with original senders; no clear reusable license"
+      }
+    ],
+    "limitation": "The combined Kaggle release license does not by itself establish rights for every constituent upstream corpus. PhishingPot is explicitly non-commercial; review research and redistribution terms before publication or downstream product use."
+  },
+  "existing_report_consistency": [
+    {
+      "path": "results/dataset_statistics/dataset_audit_report.md",
+      "finding": "Claims READY_FOR_TRAINING_WITH_LIMITATIONS and treats raw label 1 as phishing based on a combined secondary release description. This conflicts with CEAS, Ling, and SpamAssassin source semantics and with later source-specific validation."
+    },
+    {
+      "path": "data/README.md",
+      "finding": "Repeats that the secondary combined release mapping is confirmed, despite source-specific generic spam and upstream-license limitations."
+    },
+    {
+      "path": "results_improvement/audit/label_validation_report.md",
+      "finding": "Correctly says current mapping is insufficient for a phishing-specific claim and recommends separating generic spam."
+    },
+    {
+      "path": "results_improvement/validated_dataset_report.md",
+      "finding": "Uses the status sufficient_for_single_source_held_out_test. The source-disjoint fact is true, but the status overstates validity because each test class comes from exactly one different source and positives are heuristic."
+    },
+    {
+      "path": "results_improvement/dataset_validation_review/updated_dataset_validation_report.md",
+      "finding": "Contains the latest duplicate and composition review; its counts were directly recounted and agree with the current validated CSVs."
+    },
+    {
+      "path": "results/generalization/generalization_report.md",
+      "finding": "Correctly leaves human-written, AI-generated, and human-edited generalization pending and makes no unseen-LLM claim."
+    }
+  ],
+  "issues": [
+    {
+      "id": "AUDIT-001",
+      "severity": "BLOCKER",
+      "category": "active_label_mapping",
+      "title": "Active model runners use the legacy all-raw-1-is-phishing mapping",
+      "evidence": [
+        "run_centralized_seed_sweep.py, run_improved_centralized.py, run_federated_seed_sweep.py, and ml/models/baseline.py default to data/processed and data/label_mapping.json.",
+        "data/label_mapping.json maps CEAS, Ling, SpamAssasin, Enron, Nigerian_Fraud, and phishing_email raw label 1 to phishing.",
+        "The legacy processed test is CEAS only: 17,312 raw-0 ham and 21,842 raw-1 generic spam. The legacy train includes 3,332 Nigerian_Fraud raw-1 examples and 13,976 Enron raw-1 examples with unresolved phishing semantics."
+      ],
+      "impact": "Existing and default future phishing metrics from these runners measure a mixed spam/fraud/source task; the positive class is not verified phishing.",
+      "recommended_correction": "Block phishing-specific training from the legacy path. Use an evidence-backed source mapping and validated splits, and make the training entry points explicitly require those inputs. Do not use a confirmation boolean as a substitute for source evidence."
+    },
+    {
+      "id": "AUDIT-002",
+      "severity": "BLOCKER",
+      "category": "phishingpot_label_validity",
+      "title": "PhishingPot positive labels are heuristic, not human-confirmed",
+      "evidence": [
+        "The validated test has 1,975 PhishingPot rows marked validated_label=phishing and verification_status=verified_phishing.",
+        "classify_phishing_pot uses deterministic wording, URL, sender mismatch, external form, and IP-host rules.",
+        "The 100-row AI-reviewed worklist has 46 SPAM, 13 UNCERTAIN, 1 LEGITIMATE, and 40 PHISHING AI assessments; all 100 human-review statuses remain PENDING."
+      ],
+      "impact": "There are zero human-reviewed PhishingPot decisions. The 'verified_phishing' name overstates evidence; model evaluation against this target would learn a heuristic label. AI SPAM/UNCERTAIN/LEGITIMATE must not be counted as confirmed phishing, and AI PHISHING is not human confirmation either.",
+      "recommended_correction": "Keep heuristic, AI, and human labels in separate fields. Obtain independent human adjudication before describing PhishingPot positives as confirmed; report uncertain and excluded samples explicitly. Do not modify the source labels based on AI assessment alone."
+    },
+    {
+      "id": "AUDIT-003",
+      "severity": "BLOCKER",
+      "category": "source_class_confounding",
+      "title": "The real-phishing benchmark perfectly confounds source and class",
+      "evidence": [
+        "Train/validation positives are all Nazario; negatives are Ling and SpamAssasin.",
+        "Test positives are all PhishingPot (1,975 heuristic candidates); negatives are all CEAS_08.csv (17,312 ham).",
+        "Test sources are disjoint from training, but there is only one held-out source per class."
+      ],
+      "impact": "Source style, time period, formatting, collection process, and class are inseparable. The test can reward source recognition rather than phishing detection.",
+      "recommended_correction": "Build an evaluation with multiple independent sources contributing both classes, or a source-family protocol with class-balanced source coverage. Do not describe the current test as robust source-independent phishing evaluation."
+    },
+    {
+      "id": "AUDIT-004",
+      "severity": "HIGH",
+      "category": "feature_label_circularity",
+      "title": "PhishingPot labels are defined using features also supplied to the model",
+      "evidence": [
+        "Heuristic positive rules inspect credential and urgency phrases, URL presence/tokens, sender-link mismatch, external HTML forms, and IP URLs.",
+        "The model numeric feature set includes credential_phrase_count, urgency_phrase_count, sender_link_domain_mismatch_count, url_suspicious_token_count, html_form_external_action_count, and url_ip_host_count."
+      ],
+      "impact": "Even with split separation, evaluation against rule-derived labels is circular and does not establish agreement with human phishing judgments.",
+      "recommended_correction": "Use independently adjudicated targets for the primary test. Keep rule-label replication as a separate weak-label experiment."
+    },
+    {
+      "id": "AUDIT-005",
+      "severity": "HIGH",
+      "category": "source_modality_shift",
+      "title": "HTML and reply-to availability act as source/class proxies",
+      "evidence": [
+        "Real-phishing train has 4 HTML rows, all from legitimate Ling; Nazario positives have 0 and SpamAssasin negatives have 0.",
+        "Real-phishing test has 1,945 HTML PhishingPot positives and 6 CEAS negatives.",
+        "Reply-To is absent from train/validation and present on 392 PhishingPot test positives; it is absent on CEAS test negatives."
+      ],
+      "impact": "Multimodal features can exploit test source/modality availability patterns absent from the positive training class, producing unstable or misleading results.",
+      "recommended_correction": "Report source-stratified modality availability, include missingness baselines, and evaluate on source-balanced modality coverage. Do not interpret modality gains without this control."
+    },
+    {
+      "id": "AUDIT-006",
+      "severity": "MEDIUM",
+      "category": "within_test_duplicates",
+      "title": "The real-phishing test contains duplicate-content rows",
+      "evidence": [
+        "There are 215 extra rows across 117 exact normalized-content groups in real_phishing/test.",
+        "Samples 48 and 74, plus sample-4543.eml, share one exact normalized content group and a three-row SimHash component.",
+        "The separate exact-deduplicated test contains 19,072 rows, but existing model runners do not consume it."
+      ],
+      "impact": "Repeated examples receive extra weight in test metrics; reported row count overstates unique content count.",
+      "recommended_correction": "Use the preserved exact-deduplicated test for primary metrics and report original versus deduplicated results, or use group-level uncertainty estimates. Keep all source rows intact."
+    },
+    {
+      "id": "AUDIT-007",
+      "severity": "MEDIUM",
+      "category": "train_validation_similarity",
+      "title": "Weak similarity candidates remain between train and validation",
+      "evidence": [
+        "Real-phishing train/validation: 0 exact full-content groups, 32 shared 200-character fingerprints, and 5 SimHash candidate row pairs.",
+        "Generic-spam train/validation: 0 exact full-content groups, 33 shared fingerprints, and 22 SimHash candidate row pairs."
+      ],
+      "impact": "No confirmed duplicate leakage is established, but repeated templates or near-duplicate variants could make validation optimistic.",
+      "recommended_correction": "Manually inspect candidate groups or split by validated similarity/source clusters, documenting false positives and preserving raw records."
+    },
+    {
+      "id": "AUDIT-008",
+      "severity": "HIGH",
+      "category": "report_and_gate_drift",
+      "title": "Existing audit conclusions conflict and the training gate is not reliable",
+      "evidence": [
+        "The 2026-12-14 dataset audit report says READY_FOR_TRAINING_WITH_LIMITATIONS and treats raw label 1 as phishing.",
+        "The later label-validation report says the mapping is insufficient for phishing-specific claims.",
+        "The 2026-12-16 validated report calls the test sufficient based on minimum counts/source-family overlap while not testing class-source confounding or human label validity."
+      ],
+      "impact": "A user can receive contradictory approval, and an invalid mapping can still pass current training checks.",
+      "recommended_correction": "Retire or mark the older readiness report superseded. Make the gate evaluate source semantics, label evidence, class-source balance, duplicate checks, and active runner inputs."
+    },
+    {
+      "id": "AUDIT-009",
+      "severity": "MEDIUM",
+      "category": "ai_test_scope",
+      "title": "E-PhishLLM is isolated but does not establish unseen-generator generalization",
+      "evidence": [
+        "All 16,616 E-PhishLLM rows are test-only; train and validation are empty.",
+        "Independent checks found zero exact, fingerprint, or SimHash<=3 overlap with validated/legacy training and validation rows.",
+        "The data has one source/commit and no generator-heldout identifier; sender, reply-to, and HTML are absent."
+      ],
+      "impact": "It can be an isolated external stress set, but cannot support claims about unseen generators or multimodal generalization.",
+      "recommended_correction": "Keep results separate, document the generator/source coverage, identify variant families, and add whole-generator holdout data before unseen-LLM claims."
+    },
+    {
+      "id": "AUDIT-010",
+      "severity": "MEDIUM",
+      "category": "provenance_and_license",
+      "title": "Upstream rights differ and are not uniformly established",
+      "evidence": [
+        "Current validated sources include PhishingPot CC BY-NC 4.0, Ling with no clear reusable redistribution license, SpamAssassin messages copyrighted by original senders, and CEAS with no explicit dataset license found.",
+        "The combined Kaggle release's CC BY-SA 4.0 statement does not independently settle every upstream component's rights."
+      ],
+      "impact": "Redistribution and commercial use may be restricted even if the combined release metadata appears permissive.",
+      "recommended_correction": "Preserve attribution/provenance, consult institutional policy, and obtain rights clarification before redistributing data or using it commercially."
+    }
+  ],
+  "recommended_gate_before_training": [
+    "Correct and version the active source-label mapping; do not treat generic spam or fraud as phishing.",
+    "Point model runners at an explicitly selected validated split and verify source semantics as part of the gate.",
+    "Do not count AI-reviewed SPAM, UNCERTAIN, or LEGITIMATE rows as phishing. Do not count AI PHISHING rows as human-confirmed.",
+    "Use an independently human-adjudicated phishing test with multiple sources per class and control source/modality shifts.",
+    "Use the exact-deduplicated real test or report group-aware and original results together.",
+    "Keep generic spam-vs-ham and AI-generated stress tests separate from the primary phishing benchmark."
+  ],
+  "references": [
+    {
+      "title": "CEAS 2008 Spam-Filter Challenge rules",
+      "url": "https://web.archive.org/web/20090216191520id_/http://ceas.cc:80/2008/challenge/live_rules.html"
+    },
+    {
+      "title": "SpamAssassin public corpus README",
+      "url": "https://spamassassin.apache.org/old/publiccorpus/readme.html"
+    },
+    {
+      "title": "Nazario phishing corpus README",
+      "url": "https://monkey.org/~jose/phishing/README.txt"
+    },
+    {
+      "title": "Phishing Pot dataset card",
+      "url": "https://github.com/rf-peixoto/phishing_pot/blob/9bd4695f987b79e67d72c3b274aa91458b041b52/DATASET_CARD.md"
+    },
+    {
+      "title": "E-PhishGen repository and dataset labels",
+      "url": "https://github.com/pajola/e-phishGen/tree/ce620041d56b164d0152c8723ac6d77c5d1f0a94"
+    },
+    {
+      "title": "Ling-Spam public archive",
+      "url": "https://www2.aueb.gr/users/ion/data/lingspam_public.tar.gz"
+    }
+  ]
+}

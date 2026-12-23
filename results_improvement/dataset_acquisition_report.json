@@ -1,0 +1,655 @@
+{
+  "report_title": "Dataset Acquisition Report",
+  "prepared_date": "2026-12-16",
+  "scope": {
+    "objective": "Assess repository datasets and publicly accessible candidates for valid phishing detection, source-held-out evaluation, three-client federated learning, and multimodal experiments.",
+    "actions_not_taken": [
+      "No dataset archives downloaded",
+      "No datasets merged or modified",
+      "No labels changed",
+      "No models trained"
+    ],
+    "evidence_policy": "Unknown values are left null or explicitly marked unverified; counts and label claims are not inferred beyond cited records."
+  },
+  "executive_finding": {
+    "primary_benchmark_ready": false,
+    "summary": "No verified combination of repository data and reviewed public candidates currently meets the primary benchmark requirements. Existing phishing and legitimate classes are source-confounded, PhishingPot labels are heuristic weak labels, and E-PhishLLM is an external AI-generated test set.",
+    "minimum_source_family_requirement": {
+      "source_families": 4,
+      "each_family_requires": [
+        "Independently documented phishing and legitimate messages",
+        "Stable per-message source-family identifier",
+        "Defensible label provenance and class definitions",
+        "Research-use permissions",
+        "Duplicate/related-variant grouping"
+      ],
+      "allocation": "Three independent families for the three FL clients and one entire independent family held out for test.",
+      "stronger_multiple_held_out_recommendation": "At least five or six independent class-crossed families."
+    },
+    "best_conditional_candidate": "PhishPLENS",
+    "conditional_candidate_blockers": [
+      "Per-channel class counts unavailable",
+      "Label assignment and adjudication method unverified",
+      "Per-message independent source-family IDs unavailable",
+      "English-only sample count unavailable"
+    ]
+  },
+  "local_sources": [
+    {
+      "name": "Nazario",
+      "sample_count": 1565,
+      "class_counts": {
+        "phishing": 1565,
+        "legitimate": 0,
+        "spam": 0,
+        "other_or_unknown": 0
+      },
+      "label_provenance": "Source-documented phishing positives according to the project dataset audit.",
+      "license": "CC BY 4.0 according to the project dataset audit.",
+      "modalities": {
+        "email_text": "available",
+        "subject": "available in local source representation",
+        "sender_headers": "available in local source representation",
+        "urls": "some URL-related fields",
+        "html": "not established as useful balanced coverage",
+        "attachments": "not established"
+      },
+      "suitability": "Phishing-only positive source; cannot independently provide a class-crossed benchmark.",
+      "overlap_risk": "Source is present locally and is named by the nine-corpus merged candidate."
+    },
+    {
+      "name": "CEAS_08",
+      "sample_count": 39154,
+      "class_counts": {
+        "ham": 17312,
+        "spam": 21842,
+        "phishing": 0
+      },
+      "label_provenance": "Ham/spam source labels; generic spam is not phishing.",
+      "license": "Not confirmed in this report; consult the local provenance record before redistribution.",
+      "modalities": {
+        "email_text": "available",
+        "subject": "available",
+        "sender_related_fields": "available",
+        "urls": "URL-related fields represented",
+        "html": "no useful balanced phishing HTML coverage established",
+        "attachments": "not established"
+      },
+      "suitability": "Potential generic ham-versus-spam task only; not a phishing benchmark.",
+      "overlap_risk": "Named by the nine-corpus merged candidate."
+    },
+    {
+      "name": "Ling-Spam",
+      "sample_count": 2859,
+      "class_counts": {
+        "ham": 2401,
+        "spam": 458,
+        "phishing": 0
+      },
+      "label_provenance": "Generic ham/spam labels.",
+      "license": "Not confirmed in this report; consult the local provenance record before redistribution.",
+      "modalities": {
+        "email_text": "available",
+        "subject": "text-oriented",
+        "sender_headers": "limited or absent in the local representation",
+        "urls": "not established as a balanced modality",
+        "html": "not established as useful coverage",
+        "attachments": "not established"
+      },
+      "suitability": "Generic spam task only; not phishing.",
+      "overlap_risk": "Named by the nine-corpus merged candidate."
+    },
+    {
+      "name": "SpamAssassin",
+      "sample_count": 5809,
+      "class_counts": {
+        "ham": 4091,
+        "spam": 1718,
+        "phishing": 0
+      },
+      "label_provenance": "Generic ham/spam labels.",
+      "license": "Not confirmed in this report; consult the local provenance record before redistribution.",
+      "modalities": {
+        "email_text": "available",
+        "subject": "available",
+        "sender_headers": "some header information",
+        "urls": "not established as a balanced phishing modality",
+        "html": "not established as useful coverage",
+        "attachments": "not established"
+      },
+      "suitability": "Generic spam task only; not phishing.",
+      "overlap_risk": "Named by the nine-corpus merged candidate."
+    },
+    {
+      "name": "Enron",
+      "sample_count": 29767,
+      "class_counts": {
+        "raw_label_0": null,
+        "raw_label_1": null,
+        "phishing": null,
+        "legitimate": null
+      },
+      "label_provenance": "Raw label semantics are not sufficiently verified for phishing/legitimate mapping.",
+      "license": "Not confirmed in this report; consult the local provenance record before redistribution.",
+      "modalities": {
+        "email_text": "available",
+        "subject": "available",
+        "sender_headers": "some fields",
+        "urls": "not established as balanced",
+        "html": "not established",
+        "attachments": "not established"
+      },
+      "suitability": "Do not use as confirmed legitimate data until label provenance and row selection are verified.",
+      "overlap_risk": "Named by the nine-corpus merged candidate and AIGPED; exact row overlap must be checked."
+    },
+    {
+      "name": "Nigerian_Fraud",
+      "sample_count": 3332,
+      "class_counts": {
+        "fraud": null,
+        "phishing": 0,
+        "legitimate": 0
+      },
+      "label_provenance": "Fraud labels do not establish phishing labels.",
+      "license": "Not confirmed in this report; consult the local provenance record before redistribution.",
+      "modalities": {
+        "email_text": "available",
+        "subject": "available",
+        "sender_headers": "some fields",
+        "urls": "URL-related fields represented",
+        "html": "not established",
+        "attachments": "not established"
+      },
+      "suitability": "Do not treat fraud as phishing without evidence; not a confirmed phishing source.",
+      "overlap_risk": "Named by the nine-corpus merged candidate."
+    },
+    {
+      "name": "phishing_email.csv",
+      "sample_count": 82485,
+      "class_counts": {
+        "raw_label_0": null,
+        "raw_label_1": null,
+        "verified_phishing": null,
+        "verified_legitimate": null
+      },
+      "label_provenance": "Aggregated labels and per-row source provenance are not sufficiently verified for this benchmark.",
+      "license": "Upstream terms require review; local release provenance does not settle rights for all constituents.",
+      "modalities": {
+        "email_text": "combined text",
+        "subject": "not established consistently",
+        "sender_headers": "not established",
+        "urls": "not established consistently",
+        "html": "not established",
+        "attachments": "not established"
+      },
+      "suitability": "Not suitable for confirmed phishing benchmark pending source-level label/provenance validation.",
+      "overlap_risk": "Potential overlap with Enron and public corpora."
+    },
+    {
+      "name": "PhishingPot",
+      "sample_count": 12862,
+      "class_counts": {
+        "heuristic_phishing_candidates_in_current_real_phishing_test": 1975,
+        "human_verified_phishing": null,
+        "legitimate": null,
+        "spam": null,
+        "uncertain": null
+      },
+      "label_provenance": "Deterministic evidence rules produce weak candidate labels; not human-verified. AI worklist assessments remain separate from human review.",
+      "license": "CC BY-NC 4.0 according to project audit; non-commercial restriction must be considered.",
+      "modalities": {
+        "format": ".eml",
+        "email_text": "varies by message",
+        "subject": "varies",
+        "sender_headers": "varies",
+        "urls": "may be present; malicious URLs may be defanged/sanitized in derived data",
+        "html": "varies; extraction coverage is incomplete",
+        "attachments": "MIME parts may exist; extracted feature availability varies"
+      },
+      "suitability": "Weak-label exploration or reviewed subset only; not confirmed ground truth.",
+      "overlap_risk": "Exact/near-duplicate groups and review-sample duplicates must remain grouped; no external source overlap established."
+    },
+    {
+      "name": "E-PhishLLM",
+      "sample_count": 16616,
+      "class_counts": {
+        "ai_generated_phishing": 8218,
+        "legitimate": 8398
+      },
+      "label_provenance": "Dataset-provided AI-generated evaluation labels; not human-authored phishing labels or human verification.",
+      "license": "CC BY 4.0 per project audit; use the documented dataset license and cite its release.",
+      "modalities": {
+        "email_text": "available",
+        "subject": "available",
+        "sender_headers": "not established in current feature representation",
+        "urls": "text-oriented",
+        "html": "not established",
+        "attachments": "not established"
+      },
+      "suitability": "Separate external AI-generated test set only; do not merge into training/validation for the primary human-phishing benchmark.",
+      "overlap_risk": "Keep all generated variants grouped; does not establish generalization to unseen LLMs absent a whole-generator holdout."
+    }
+  ],
+  "public_candidates": [
+    {
+      "rank": 1,
+      "name": "PhishPLENS",
+      "source_urls": [
+        "https://zenodo.org/records/23579138",
+        "https://github.com/alerzaca/phishplens-code"
+      ],
+      "sample_count": 787,
+      "class_counts": {
+        "phishing": 386,
+        "spam": 142,
+        "legitimate": 259
+      },
+      "collection_channels": {
+        "institutional_messages_or_incident_reports": 495,
+        "private_student_mailbox": 181,
+        "authored_legitimate_messages": 111,
+        "channel_by_class_counts": null
+      },
+      "annotation_method": "Three classes are reported, but annotator identity, expert review/adjudication, and separation criteria for spam versus phishing were not established in the reviewed record or processing repository.",
+      "language": "Polish and English; exact English-only count unavailable.",
+      "format_and_modalities": {
+        "format": "sanitized .eml",
+        "email_text": "available",
+        "headers": "selected headers",
+        "html": "HTML structure available, sanitized",
+        "urls": "sanitized; original malicious URLs not preserved as-is",
+        "attachments": "metadata; payload availability not established"
+      },
+      "license": "CC BY 4.0 per Zenodo record; attribution required.",
+      "overlap_risks": "No source manifest or exact overlap evidence located. Potential overlap with repository sources cannot be excluded until message-level deduplication and author provenance clarification.",
+      "limitations": [
+        "No channel-by-class distribution",
+        "No verified label adjudication method",
+        "No verified per-message independent source-family identifiers",
+        "Language composition by class unavailable",
+        "Sanitization removes or transforms some original URL/attachment information"
+      ],
+      "suitability": "Conditionally suitable for a small multimodal study after author clarification, label audit, duplicate checking, and license/consent review; not presently sufficient for three FL clients or source-held-out evaluation.",
+      "verification_status": "Conditional; do not treat as confirmed human-verified ground truth."
+    },
+    {
+      "rank": 2,
+      "name": "SpearPhishMX",
+      "source_urls": [
+        "https://data.mendeley.com/datasets/h4bxjk84jb/2",
+        "https://doi.org/10.1007/978-3-032-42770-0_12"
+      ],
+      "sample_count": 3006,
+      "class_counts": {
+        "phishing": null,
+        "legitimate": null
+      },
+      "annotation_method": "Mixed spear-phishing/legitimate corpus described; exact annotator, adjudication method, and per-class counts were not verified in reviewed metadata.",
+      "language": "Spanish.",
+      "format_and_modalities": {
+        "format": "sanitized email content",
+        "email_text": "body and subject",
+        "headers": "full sender headers not established",
+        "html": "not established",
+        "urls": "defanged URLs and derived URL features",
+        "attachments": "not established"
+      },
+      "license": "CC BY 4.0 per Mendeley record.",
+      "overlap_risks": "No per-message overlap manifest located; deduplicate after authorized acquisition.",
+      "limitations": [
+        "Spanish-only",
+        "Exact class counts not verified",
+        "Detailed label adjudication not verified",
+        "No established raw HTML/full MIME coverage"
+      ],
+      "suitability": "Possible Spanish-language external test after label/count verification; not the English primary benchmark.",
+      "verification_status": "Candidate; further verification required."
+    },
+    {
+      "rank": 3,
+      "name": "English/Arabic parallel phishing corpus",
+      "source_urls": [
+        "https://doi.org/10.1145/3606031"
+      ],
+      "sample_count": 1258,
+      "class_counts": {
+        "phishing": null,
+        "legitimate": null,
+        "reported_class_ratio": "balanced",
+        "per_language_counts": null
+      },
+      "annotation_method": "Paper metadata describes translated text based on IWSPA-AP 2018; 10 university volunteers with English/Arabic expertise produced translations. Original label adjudication and source family lineage are unresolved.",
+      "language": "English and Arabic.",
+      "format_and_modalities": {
+        "format": "translated email text",
+        "email_text": "available",
+        "headers": "not established",
+        "html": "not established",
+        "urls": "preservation not established",
+        "attachments": "not established"
+      },
+      "license": "Dataset redistribution license and access terms not verified.",
+      "overlap_risks": "Original IWSPA-AP source lineage and exact overlap with local public corpora are unresolved; translations are related variants and must remain grouped.",
+      "limitations": [
+        "No per-message source-family manifest located",
+        "No verified redistribution license",
+        "No raw MIME or multimodal fields established",
+        "Exact per-language and per-class counts unavailable"
+      ],
+      "suitability": "Possible text-only language-shift study after rights, source lineage, and group IDs are verified; not an established independent source-held-out test.",
+      "verification_status": "Conditional; source lineage/rights unresolved."
+    },
+    {
+      "rank": 4,
+      "name": "Phishing Email Detection Dataset (nine-corpus merge)",
+      "source_urls": [
+        "https://zenodo.org/records/17314806",
+        "https://github.com/Manar-ibr/Phishing-Email-Detection-Dataset/tree/V1",
+        "https://doi.org/10.3390/app15063396"
+      ],
+      "sample_count": null,
+      "class_counts": {
+        "merged_phishing_spam_scam": null,
+        "legitimate": null
+      },
+      "annotation_method": "Repository README states spam, scam, and phishing are grouped under the phishing label.",
+      "language": "Not fully verified.",
+      "format_and_modalities": {
+        "format": "CSV",
+        "email_text": "body",
+        "headers": "not established",
+        "html": "not established",
+        "urls": "not established",
+        "attachments": "not established",
+        "row_level_source_ids": "not established"
+      },
+      "license": "CC BY 4.0 stated for the release; rights for upstream component corpora remain unresolved.",
+      "overlap_risks": "High expected overlap: named sources include Ling, Enron, SpamAssassin, CEAS, Nazario, and Nigerian_5.",
+      "limitations": [
+        "Collapses generic spam/scam and phishing",
+        "No verified row-level source IDs",
+        "No raw multimodal email representation",
+        "Counts were not established from reviewed metadata"
+      ],
+      "suitability": "Not suitable as-is for this benchmark.",
+      "verification_status": "Rejected for primary benchmark pending fundamental label/provenance correction."
+    },
+    {
+      "rank": 5,
+      "name": "AIGPED",
+      "source_urls": [
+        "https://zenodo.org/records/24487402"
+      ],
+      "sample_count": null,
+      "class_counts": {
+        "Enron_legitimate": null,
+        "traditional_phishing": null,
+        "LLM_rewritten_phishing": null
+      },
+      "annotation_method": "Three categories are described; record-level label validation, exact source lineage, and generator provenance are unresolved.",
+      "language": "Not fully verified.",
+      "format_and_modalities": {
+        "format": "CSV",
+        "email_text": "email_text field",
+        "headers": "not established",
+        "html": "not established",
+        "urls": "not established",
+        "attachments": "not established",
+        "source_field": "reported"
+      },
+      "license": "CC BY 4.0 per record; upstream source rights need separate review.",
+      "overlap_risks": "Enron and public phishing-source overlap expected; per-message family manifest not established.",
+      "limitations": [
+        "Counts unavailable",
+        "Per-message generator identity/holdout unavailable",
+        "Label validation details unavailable",
+        "Source-family independence not established"
+      ],
+      "suitability": "Potential AI-text analysis after provenance and generator verification; not a replacement for the primary mixed-class email benchmark.",
+      "verification_status": "Conditional; insufficient evidence for benchmark use."
+    },
+    {
+      "rank": 6,
+      "name": "CPM-CC Email Metadata Dataset",
+      "source_urls": [
+        "https://zenodo.org/records/20173509"
+      ],
+      "sample_count": 109,
+      "class_counts": {
+        "phishing": 62,
+        "legitimate": 47
+      },
+      "collection_composition": {
+        "personal_inbox_records": 23,
+        "high_evasion_phishing_records": 10,
+        "synthetic_or_pattern_validated_records": 76
+      },
+      "annotation_method": "Metadata describes labels and synthetic/pattern-validated records; universal expert adjudication and class-crossed source families not established.",
+      "language": "Not verified.",
+      "format_and_modalities": {
+        "format": "email metadata",
+        "email_text": "not established",
+        "headers": "derived SPF/DKIM/DMARC/relay metadata",
+        "html": "not established",
+        "urls": "not established",
+        "attachments": "not established"
+      },
+      "license": "CC BY 4.0 per record.",
+      "overlap_risks": "Source overlap not established; source families and variants need verification.",
+      "limitations": [
+        "Very small",
+        "Metadata-focused rather than raw email content",
+        "Synthetic/pattern-validated portion",
+        "Multimodal text/HTML features not established"
+      ],
+      "suitability": "Not suitable for the current text/HTML email detector; possible separate metadata study.",
+      "verification_status": "Not suitable for primary benchmark."
+    },
+    {
+      "rank": 7,
+      "name": "Tri-class multilingual email dataset",
+      "source_urls": [
+        "https://data.mendeley.com/datasets/6yv6nhk92n/1"
+      ],
+      "sample_count": null,
+      "class_counts": {
+        "phishing": null,
+        "spam": null,
+        "valid": null
+      },
+      "annotation_method": "Label and anchor-corpus provenance not verified.",
+      "language": "Multilingual; English anchor with Norwegian/Arabic translation variants described.",
+      "format_and_modalities": {
+        "format": "not fully verified",
+        "email_text": "described",
+        "headers": "not established",
+        "html": "not established",
+        "urls": "not established",
+        "attachments": "not established"
+      },
+      "license": "Metadata indicates CC BY 4.0 and an embargoed-access rights marker; practical access and terms unresolved.",
+      "overlap_risks": "Anchor corpus lineage unknown; translations must be grouped.",
+      "limitations": [
+        "Counts unavailable",
+        "Label method unavailable",
+        "Access/redistribution status unclear",
+        "No source-family IDs established"
+      ],
+      "suitability": "Not ready for use pending access, provenance, counts, and license verification.",
+      "verification_status": "Unverified."
+    },
+    {
+      "rank": 8,
+      "name": "Education-Targeted Phishing Email Dataset",
+      "source_urls": [
+        "https://www.kaggle.com/dsv/14996939"
+      ],
+      "sample_count": null,
+      "class_counts": {
+        "phishing": null,
+        "legitimate": null
+      },
+      "annotation_method": "Not reported in reviewed metadata.",
+      "language": null,
+      "format_and_modalities": {
+        "format": null,
+        "email_text": null,
+        "headers": null,
+        "html": null,
+        "urls": null,
+        "attachments": null
+      },
+      "license": null,
+      "overlap_risks": "Unknown.",
+      "limitations": [
+        "No counts",
+        "No annotation details",
+        "No format/modality details",
+        "No license found in reviewed record"
+      ],
+      "suitability": "Do not use until rights, provenance, labels, and fields are established.",
+      "verification_status": "Unverified; not approved for research use."
+    },
+    {
+      "rank": 9,
+      "name": "PhishSus-BD",
+      "source_urls": [
+        "https://data.mendeley.com/datasets/gts95z2xrc/1"
+      ],
+      "sample_count": 883,
+      "class_counts": {
+        "survey_respondents": 883,
+        "phishing_scenarios": 4,
+        "legitimate_scenarios": 2
+      },
+      "annotation_method": "Human susceptibility survey with six labeled scenarios; not a corpus of 883 original email messages.",
+      "language": "Not verified here.",
+      "format_and_modalities": {
+        "format": "survey/scenario data",
+        "email_text": "scenario text",
+        "headers": "not established",
+        "html": "not established",
+        "urls": "not established",
+        "attachments": "not established"
+      },
+      "license": "CC BY 4.0 per record.",
+      "overlap_risks": "Not applicable as an original email corpus; scenario-level overlap may still exist.",
+      "limitations": [
+        "Respondents are not email samples",
+        "Only six scenarios",
+        "No raw email MIME or modality coverage"
+      ],
+      "suitability": "Not suitable for model training or source-held-out email evaluation; possible separate human-susceptibility study.",
+      "verification_status": "Not suitable for primary benchmark."
+    }
+  ],
+  "experiment_feasibility": {
+    "centralized_phishing_detection": {
+      "status": "blocked",
+      "reason": "Positive/negative source confounding, weak PhishingPot candidate labels, and no verified acquired mixed-class independent source."
+    },
+    "source_held_out_evaluation": {
+      "status": "blocked",
+      "reason": "No candidate is verified to have per-message independent source-family IDs and both confirmed classes in a held-out family."
+    },
+    "three_client_federated_learning": {
+      "status": "blocked",
+      "reason": "No three independent mixed-class training client families plus a fourth independent mixed-class test family are verified."
+    },
+    "multimodal_ablation": {
+      "status": "blocked",
+      "reason": "HTML, sender, URL, and attachment coverage is sparse or source/class-confounded; no class-crossed modality-balanced candidate is confirmed."
+    },
+    "ai_generated_generalization": {
+      "status": "limited_external_evaluation_only",
+      "reason": "E-PhishLLM is separate AI-generated test data, but cannot establish human-written or unseen-generator generalization without a documented generator holdout."
+    },
+    "generic_spam_detection": {
+      "status": "separate_task_only",
+      "reason": "CEAS, Ling-Spam, and SpamAssassin have ham/spam semantics, not phishing/legitimate semantics; existing leakage gates still apply."
+    }
+  },
+  "recommended_acquisition": {
+    "minimum_combination": "Four independent source families, each containing independently documented phishing and legitimate messages: three client/development families plus one entirely source-held-out test family. This may be four datasets or one multi-source release with verifiable independent source-family IDs.",
+    "stronger_design": "At least five or six such families to permit multiple held-out test families.",
+    "immediate_actions": [
+      "Request PhishPLENS channel-by-class counts, label assignment/adjudication details, per-message family identifiers, English-only counts, sanitization details, consent/privacy scope, and research/redistribution terms.",
+      "Seek at least three additional independent mixed-class English email source families, or one multi-source dataset that provides four verifiable class-crossed families.",
+      "Require stable family IDs, source collection dates/methods, clearly defined phishing versus spam/fraud labels, and grouping of duplicates/campaign variants before acquisition approval.",
+      "Keep E-PhishLLM external and PhishingPot heuristic/AI assessments distinct from human-verified labels.",
+      "Acquire modality coverage with source/class missingness reports; avoid treating source-identifying feature availability as a phishing signal."
+    ],
+    "candidate_scoping": {
+      "PhishPLENS": "Conditional small multimodal candidate after author clarification; not sufficient alone.",
+      "SpearPhishMX": "Potential Spanish-language external evaluation after counts and annotation verification; not English primary data.",
+      "English_Arabic_parallel_corpus": "Potential text-only language-shift study after rights, source lineage, and translation grouping are verified.",
+      "nine_corpus_merge": "Do not use as-is; merged label collapses spam/scam/phishing and sources overlap local data."
+    }
+  },
+  "references": [
+    {
+      "title": "Project dataset audit",
+      "url": "./dataset_audit_report.md"
+    },
+    {
+      "title": "Project experimental readiness report",
+      "url": "./experimental_readiness_report.md"
+    },
+    {
+      "title": "Project data README",
+      "url": "../data/README.md"
+    },
+    {
+      "title": "PhishPLENS Zenodo",
+      "url": "https://zenodo.org/records/23579138"
+    },
+    {
+      "title": "PhishPLENS processing repository",
+      "url": "https://github.com/alerzaca/phishplens-code"
+    },
+    {
+      "title": "SpearPhishMX Mendeley",
+      "url": "https://data.mendeley.com/datasets/h4bxjk84jb/2"
+    },
+    {
+      "title": "SpearPhishMX paper",
+      "url": "https://doi.org/10.1007/978-3-032-42770-0_12"
+    },
+    {
+      "title": "English/Arabic parallel corpus paper",
+      "url": "https://doi.org/10.1145/3606031"
+    },
+    {
+      "title": "Nine-corpus merge Zenodo",
+      "url": "https://zenodo.org/records/17314806"
+    },
+    {
+      "title": "Nine-corpus merge repository",
+      "url": "https://github.com/Manar-ibr/Phishing-Email-Detection-Dataset/tree/V1"
+    },
+    {
+      "title": "Nine-corpus merge paper",
+      "url": "https://doi.org/10.3390/app15063396"
+    },
+    {
+      "title": "AIGPED Zenodo",
+      "url": "https://zenodo.org/records/24487402"
+    },
+    {
+      "title": "CPM-CC Zenodo",
+      "url": "https://zenodo.org/records/20173509"
+    },
+    {
+      "title": "Tri-class multilingual dataset Mendeley",
+      "url": "https://data.mendeley.com/datasets/6yv6nhk92n/1"
+    },
+    {
+      "title": "Education-targeted dataset DataCite/Kaggle",
+      "url": "https://www.kaggle.com/dsv/14996939"
+    },
+    {
+      "title": "PhishSus-BD Mendeley",
+      "url": "https://data.mendeley.com/datasets/gts95z2xrc/1"
+    }
+  ]
+}

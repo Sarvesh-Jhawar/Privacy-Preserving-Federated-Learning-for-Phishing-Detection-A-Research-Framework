@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="500" y="35" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold">Federated mean training loss</text>
+<text x="18" y="280" transform="rotate(-90 18 280)" text-anchor="middle" font-family="Arial" font-size="14">Weighted training loss</text>
+<circle cx="75.0" cy="199.4" r="4" fill="#2563eb"/>
+<circle cx="172.2" cy="304.4" r="4" fill="#2563eb"/>
+<circle cx="269.4" cy="339.7" r="4" fill="#2563eb"/>
+<circle cx="366.7" cy="366.3" r="4" fill="#2563eb"/>
+<circle cx="463.9" cy="387.8" r="4" fill="#2563eb"/>
+<circle cx="561.1" cy="404.7" r="4" fill="#2563eb"/>
+<circle cx="658.3" cy="418.1" r="4" fill="#2563eb"/>
+<circle cx="755.6" cy="426.5" r="4" fill="#2563eb"/>
+<circle cx="852.8" cy="434.6" r="4" fill="#2563eb"/>
+<circle cx="950.0" cy="440.0" r="4" fill="#2563eb"/>
+<polyline points="75.0,199.4 172.2,304.4 269.4,339.7 366.7,366.3 463.9,387.8 561.1,404.7 658.3,418.1 755.6,426.5 852.8,434.6 950.0,440.0" fill="none" stroke="#2563eb" stroke-width="3"/>
+<text x="820" y="90" font-family="Arial" font-size="13" fill="#2563eb">fedavg</text>
+<circle cx="75.0" cy="199.4" r="4" fill="#7c3aed"/>
+<circle cx="172.2" cy="279.7" r="4" fill="#7c3aed"/>
+<circle cx="269.4" cy="314.2" r="4" fill="#7c3aed"/>
+<circle cx="366.7" cy="336.1" r="4" fill="#7c3aed"/>
+<circle cx="463.9" cy="353.0" r="4" fill="#7c3aed"/>
+<circle cx="561.1" cy="370.2" r="4" fill="#7c3aed"/>
+<circle cx="658.3" cy="382.4" r="4" fill="#7c3aed"/>
+<circle cx="755.6" cy="393.1" r="4" fill="#7c3aed"/>
+<circle cx="852.8" cy="403.5" r="4" fill="#7c3aed"/>
+<circle cx="950.0" cy="409.1" r="4" fill="#7c3aed"/>
+<polyline points="75.0,199.4 172.2,279.7 269.4,314.2 366.7,336.1 463.9,353.0 561.1,370.2 658.3,382.4 755.6,393.1 852.8,403.5 950.0,409.1" fill="none" stroke="#7c3aed" stroke-width="3"/>
+<text x="820" y="114" font-family="Arial" font-size="13" fill="#7c3aed">equal</text>
+<circle cx="75.0" cy="80.0" r="4" fill="#059669"/>
+<circle cx="172.2" cy="234.6" r="4" fill="#059669"/>
+<circle cx="269.4" cy="268.9" r="4" fill="#059669"/>
+<circle cx="366.7" cy="288.5" r="4" fill="#059669"/>
+<circle cx="463.9" cy="307.3" r="4" fill="#059669"/>
+<circle cx="561.1" cy="323.0" r="4" fill="#059669"/>
+<circle cx="658.3" cy="334.6" r="4" fill="#059669"/>
+<circle cx="755.6" cy="346.9" r="4" fill="#059669"/>
+<circle cx="852.8" cy="356.7" r="4" fill="#059669"/>
+<circle cx="950.0" cy="365.0" r="4" fill="#059669"/>
+<polyline points="75.0,80.0 172.2,234.6 269.4,268.9 366.7,288.5 463.9,307.3 561.1,323.0 658.3,334.6 755.6,346.9 852.8,356.7 950.0,365.0" fill="none" stroke="#059669" stroke-width="3"/>
+<text x="820" y="138" font-family="Arial" font-size="13" fill="#059669">fedprox</text>
+<text x="75.0" y="505" text-anchor="middle" font-family="Arial" font-size="12">1</text>
+<text x="172.2" y="505" text-anchor="middle" font-family="Arial" font-size="12">2</text>
+<text x="269.4" y="505" text-anchor="middle" font-family="Arial" font-size="12">3</text>
+<text x="366.7" y="505" text-anchor="middle" font-family="Arial" font-size="12">4</text>
+<text x="463.9" y="505" text-anchor="middle" font-family="Arial" font-size="12">5</text>
+<text x="561.1" y="505" text-anchor="middle" font-family="Arial" font-size="12">6</text>
+<text x="658.3" y="505" text-anchor="middle" font-family="Arial" font-size="12">7</text>
+<text x="755.6" y="505" text-anchor="middle" font-family="Arial" font-size="12">8</text>
+<text x="852.8" y="505" text-anchor="middle" font-family="Arial" font-size="12">9</text>
+<text x="950.0" y="505" text-anchor="middle" font-family="Arial" font-size="12">10</text>
+</svg>

@@ -1,0 +1,139 @@
+{
+  "real_phishing": {
+    "partition_overlap": {
+      "train_validation": {
+        "source_overlap": [
+          "Ling.csv",
+          "Nazario.csv",
+          "SpamAssasin.csv"
+        ],
+        "exact_content_overlap": 0,
+        "fingerprint_200_overlap": 32,
+        "near_duplicate_overlap": 1
+      },
+      "train_test": {
+        "source_overlap": [],
+        "exact_content_overlap": 0,
+        "fingerprint_200_overlap": 0,
+        "near_duplicate_overlap": 0
+      },
+      "validation_test": {
+        "source_overlap": [],
+        "exact_content_overlap": 0,
+        "fingerprint_200_overlap": 0,
+        "near_duplicate_overlap": 0
+      }
+    },
+    "source_family_overlap": {
+      "train_validation": true,
+      "train_test": false,
+      "validation_test": false
+    },
+    "independent_evaluation_status": "sufficient_for_single_source_held_out_test",
+    "duplicate_statistics": {
+      "train": {
+        "row_count": 6443,
+        "exact_raw_row_duplicates": 0,
+        "exact_normalized_content_duplicates": 15,
+        "fingerprint_200_duplicates": 59,
+        "simhash_near_duplicate_pairs": 26,
+        "source_family_count": 3
+      },
+      "validation": {
+        "row_count": 1614,
+        "exact_raw_row_duplicates": 1,
+        "exact_normalized_content_duplicates": 6,
+        "fingerprint_200_duplicates": 7,
+        "simhash_near_duplicate_pairs": 6,
+        "source_family_count": 3
+      },
+      "test": {
+        "row_count": 19287,
+        "exact_raw_row_duplicates": 4,
+        "exact_normalized_content_duplicates": 215,
+        "fingerprint_200_duplicates": 1232,
+        "simhash_near_duplicate_pairs": 1189,
+        "source_family_count": 2
+      }
+    }
+  },
+  "generic_spam": {
+    "partition_overlap": {
+      "train_validation": {
+        "source_overlap": [
+          "Ling.csv",
+          "SpamAssasin.csv"
+        ],
+        "exact_content_overlap": 0,
+        "fingerprint_200_overlap": 33,
+        "near_duplicate_overlap": 1
+      },
+      "train_test": {
+        "source_overlap": [],
+        "exact_content_overlap": 0,
+        "fingerprint_200_overlap": 0,
+        "near_duplicate_overlap": 0
+      },
+      "validation_test": {
+        "source_overlap": [],
+        "exact_content_overlap": 0,
+        "fingerprint_200_overlap": 0,
+        "near_duplicate_overlap": 0
+      }
+    },
+    "source_family_overlap": {
+      "train_validation": true,
+      "train_test": false,
+      "validation_test": false
+    },
+    "duplicate_statistics": {
+      "train": {
+        "row_count": 6934,
+        "exact_raw_row_duplicates": 2,
+        "exact_normalized_content_duplicates": 10,
+        "fingerprint_200_duplicates": 82,
+        "simhash_near_duplicate_pairs": 75,
+        "source_family_count": 2
+      },
+      "validation": {
+        "row_count": 1734,
+        "exact_raw_row_duplicates": 0,
+        "exact_normalized_content_duplicates": 2,
+        "fingerprint_200_duplicates": 8,
+        "simhash_near_duplicate_pairs": 5,
+        "source_family_count": 2
+      },
+      "test": {
+        "row_count": 39154,
+        "exact_raw_row_duplicates": 5,
+        "exact_normalized_content_duplicates": 396,
+        "fingerprint_200_duplicates": 4867,
+        "simhash_near_duplicate_pairs": 1435512,
+        "source_family_count": 1
+      }
+    }
+  },
+  "ai_generated": {
+    "partition_overlap": {
+      "source_overlap": [],
+      "exact_content_overlap": 0,
+      "fingerprint_200_overlap": 0,
+      "near_duplicate_overlap": 0
+    },
+    "source_family_overlap": {
+      "train_validation": false,
+      "train_test": false,
+      "validation_test": false
+    },
+    "duplicate_statistics": {
+      "test": {
+        "row_count": 16616,
+        "exact_raw_row_duplicates": 0,
+        "exact_normalized_content_duplicates": 0,
+        "fingerprint_200_duplicates": 0,
+        "simhash_near_duplicate_pairs": 0,
+        "source_family_count": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "client_distributions": {
+    "finance": {
+      "sample_count": 28382,
+      "sample_fraction": 0.2356741316460321,
+      "legitimate_fraction": 0.5398844337960679,
+      "phishing_fraction": 0.46011556620393207
+    },
+    "education": {
+      "sample_count": 2832,
+      "sample_fraction": 0.023515930548289862,
+      "legitimate_fraction": 0.8432203389830508,
+      "phishing_fraction": 0.15677966101694915
+    },
+    "general_business": {
+      "sample_count": 89215,
+      "sample_fraction": 0.740809937805678,
+      "legitimate_fraction": 0.46840777896093705,
+      "phishing_fraction": 0.5315922210390629
+    }
+  },
+  "round5_global": {
+    "accuracy": 0.5804260101139092,
+    "macro_precision": 0.6334592428653227,
+    "macro_recall": 0.607894252852066,
+    "macro_f1": 0.5683763716145112,
+    "phishing_precision": 0.7513463324048282,
+    "phishing_recall": 0.37047889387418736,
+    "phishing_f1": 0.49625904575003066,
+    "false_positive_rate": 0.15469038817005545,
+    "confusion_matrix": [
+      [
+        14634,
+        2678
+      ],
+      [
+        13750,
+        8092
+      ]
+    ]
+  },
+  "finance_local": {
+    "accuracy": 0.6441742861521172,
+    "macro_precision": 0.6798038458340017,
+    "macro_recall": 0.6644508452867942,
+    "macro_f1": 0.6406966709552866,
+    "phishing_precision": 0.7938335809806835,
+    "phishing_recall": 0.4891951286512224,
+    "phishing_f1": 0.6053481389156422,
+    "false_positive_rate": 0.16029343807763402,
+    "confusion_matrix": [
+      [
+        14537,
+        2775
+      ],
+      [
+        11157,
+        10685
+      ]
+    ]
+  },
+  "round5_vs_finance_local": {
+    "accuracy_difference": -0.0637482760382081,
+    "phishing_f1_difference": -0.10908909316561155
+  },
+  "finding": "FedAvg is a compromise across heterogeneous clients and does not guarantee improvement over every local model."
+}

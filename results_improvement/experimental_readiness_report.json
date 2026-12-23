@@ -1,0 +1,668 @@
+{
+  "report_title": "Experimental Readiness Report",
+  "report_date": "2026-12-16",
+  "dataset_root": "D:\\final_year_project\\data\\validated",
+  "training_performed": false,
+  "metrics_generated": false,
+  "overall_status": "blocked",
+  "experiments": {
+    "centralized_real_phishing": {
+      "status": "blocked",
+      "dataset": "real_phishing",
+      "labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "label_policy": "source-specific validated_label; PhishingPot heuristics remain weak and are ineligible for primary ground-truth metrics",
+      "blockers": [
+        "train source 'Ling.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "train source 'Nazario.csv' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "train source 'SpamAssasin.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "validation source 'Ling.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "validation source 'Nazario.csv' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "validation source 'SpamAssasin.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "test source 'CEAS_08.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "test source 'PhishingPot' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "train/validation has 32 shared 200-character fingerprints.",
+        "train/validation has 5 SimHash signature pairs at Hamming distance <= 3.",
+        "train contains 15 repeated exact-content rows; use group-aware manifests/weights.",
+        "validation contains 6 repeated exact-content rows; use group-aware manifests/weights.",
+        "test contains 215 repeated exact-content rows; use group-aware manifests/weights.",
+        "PhishingPot heuristic candidates are weak labels, not human-verified phishing; this benchmark requires independently adjudicated positives."
+      ]
+    },
+    "centralized_generic_spam": {
+      "status": "blocked",
+      "dataset": "generic_spam",
+      "labels": [
+        "legitimate",
+        "generic_spam"
+      ],
+      "label_policy": "CEAS/Ling/SpamAssassin source semantics; generic spam is not phishing",
+      "blockers": [
+        "train/validation has 33 shared 200-character fingerprints.",
+        "train/validation has 17 SimHash signature pairs at Hamming distance <= 3.",
+        "train contains 10 repeated exact-content rows; use group-aware manifests/weights.",
+        "validation contains 2 repeated exact-content rows; use group-aware manifests/weights.",
+        "test contains 396 repeated exact-content rows; use group-aware manifests/weights."
+      ]
+    },
+    "federated_real_phishing": {
+      "status": "blocked",
+      "dataset": "real_phishing",
+      "labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "blockers": [
+        "train source 'Ling.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "train source 'Nazario.csv' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "train source 'SpamAssasin.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "validation source 'Ling.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "validation source 'Nazario.csv' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "validation source 'SpamAssasin.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "test source 'CEAS_08.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "test source 'PhishingPot' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "train/validation has 32 shared 200-character fingerprints.",
+        "train/validation has 5 SimHash signature pairs at Hamming distance <= 3.",
+        "train contains 15 repeated exact-content rows; use group-aware manifests/weights.",
+        "validation contains 6 repeated exact-content rows; use group-aware manifests/weights.",
+        "test contains 215 repeated exact-content rows; use group-aware manifests/weights.",
+        "PhishingPot heuristic candidates are weak labels, not human-verified phishing; this benchmark requires independently adjudicated positives.",
+        "No validated source-family client assignment exists at D:\\final_year_project\\data\\validated\\client_assignment.json."
+      ]
+    },
+    "federated_generic_spam": {
+      "status": "blocked",
+      "dataset": "generic_spam",
+      "labels": [
+        "legitimate",
+        "generic_spam"
+      ],
+      "blockers": [
+        "train/validation has 33 shared 200-character fingerprints.",
+        "train/validation has 17 SimHash signature pairs at Hamming distance <= 3.",
+        "train contains 10 repeated exact-content rows; use group-aware manifests/weights.",
+        "validation contains 2 repeated exact-content rows; use group-aware manifests/weights.",
+        "test contains 396 repeated exact-content rows; use group-aware manifests/weights.",
+        "The validated training data contain fewer than three independent source families for the three simulated clients.",
+        "No validated source-family client assignment exists at D:\\final_year_project\\data\\validated\\client_assignment.json."
+      ]
+    },
+    "e_phishllm_external_evaluation": {
+      "status": "blocked",
+      "dataset": "ai_generated",
+      "labels": [
+        "legitimate",
+        "phishing"
+      ],
+      "label_policy": "E-PhishLLM original type labels remain external, test-only, and not human-adjudicated",
+      "blockers": [
+        "No validated real-phishing model is currently available.",
+        "A dedicated external-test evaluator that binds evaluation to the validated training manifest is not implemented."
+      ],
+      "dataset_status": "external_test_only",
+      "isolated_test_partition": true
+    }
+  },
+  "datasets": {
+    "real_phishing": {
+      "task": "real_phishing",
+      "dataset_dir": "D:\\final_year_project\\data\\validated\\real_phishing",
+      "classes": [
+        "legitimate",
+        "phishing"
+      ],
+      "split_summaries": {
+        "train": {
+          "rows": 6443,
+          "class_counts": {
+            "legitimate": 5196,
+            "phishing": 1247
+          },
+          "verification_status_counts": {
+            "source_documented": 6443
+          },
+          "source_class_counts": {
+            "Ling.csv": {
+              "legitimate": 1927
+            },
+            "Nazario.csv": {
+              "phishing": 1247
+            },
+            "SpamAssasin.csv": {
+              "legitimate": 3269
+            }
+          },
+          "source_family_class_counts": {
+            "Ling.csv": {
+              "legitimate": 1927
+            },
+            "Nazario.csv": {
+              "phishing": 1247
+            },
+            "SpamAssasin.csv": {
+              "legitimate": 3269
+            }
+          },
+          "source_families": [
+            "Ling.csv",
+            "Nazario.csv",
+            "SpamAssasin.csv"
+          ]
+        },
+        "validation": {
+          "rows": 1614,
+          "class_counts": {
+            "legitimate": 1296,
+            "phishing": 318
+          },
+          "verification_status_counts": {
+            "source_documented": 1614
+          },
+          "source_class_counts": {
+            "Ling.csv": {
+              "legitimate": 474
+            },
+            "Nazario.csv": {
+              "phishing": 318
+            },
+            "SpamAssasin.csv": {
+              "legitimate": 822
+            }
+          },
+          "source_family_class_counts": {
+            "Ling.csv": {
+              "legitimate": 474
+            },
+            "Nazario.csv": {
+              "phishing": 318
+            },
+            "SpamAssasin.csv": {
+              "legitimate": 822
+            }
+          },
+          "source_families": [
+            "Ling.csv",
+            "Nazario.csv",
+            "SpamAssasin.csv"
+          ]
+        },
+        "test": {
+          "rows": 19287,
+          "class_counts": {
+            "legitimate": 17312,
+            "phishing": 1975
+          },
+          "verification_status_counts": {
+            "source_documented": 17312,
+            "verified_phishing": 1975
+          },
+          "source_class_counts": {
+            "CEAS_08.csv": {
+              "legitimate": 17312
+            },
+            "PhishingPot": {
+              "phishing": 1975
+            }
+          },
+          "source_family_class_counts": {
+            "CEAS_08.csv": {
+              "legitimate": 17312
+            },
+            "PhishingPot": {
+              "phishing": 1975
+            }
+          },
+          "source_families": [
+            "CEAS_08.csv",
+            "PhishingPot"
+          ]
+        }
+      },
+      "partition_sha256": {
+        "train": "90315a71885b8396b1f2322cd5346d443b8b85b9d8bf660a8e8709db908f556d",
+        "validation": "1661585f3ca2a66253bd51f0f9896b133c251fd941f6e1e017a009d4fc560d1a",
+        "test": "54922af900e9cb88fe73e574311bf7e7a13fb24549742ab7edff7cb7c3337858"
+      },
+      "manifest_sha256": "632f1b106d183c1c63da681b7b86f7e3347b0f530cdcf741e84aa204c5a59b72",
+      "blockers": [
+        "train source 'Ling.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "train source 'Nazario.csv' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "train source 'SpamAssasin.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "validation source 'Ling.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "validation source 'Nazario.csv' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "validation source 'SpamAssasin.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "test source 'CEAS_08.csv' is class-confounded: found ['legitimate'], expected ['legitimate', 'phishing'].",
+        "test source 'PhishingPot' is class-confounded: found ['phishing'], expected ['legitimate', 'phishing'].",
+        "train/validation has 32 shared 200-character fingerprints.",
+        "train/validation has 5 SimHash signature pairs at Hamming distance <= 3.",
+        "train contains 15 repeated exact-content rows; use group-aware manifests/weights.",
+        "validation contains 6 repeated exact-content rows; use group-aware manifests/weights.",
+        "test contains 215 repeated exact-content rows; use group-aware manifests/weights.",
+        "PhishingPot heuristic candidates are weak labels, not human-verified phishing; this benchmark requires independently adjudicated positives."
+      ],
+      "status": "blocked",
+      "class_coverage": {
+        "train": [
+          "legitimate",
+          "phishing"
+        ],
+        "validation": [
+          "legitimate",
+          "phishing"
+        ],
+        "test": [
+          "legitimate",
+          "phishing"
+        ]
+      },
+      "source_class_coverage": {
+        "train": {
+          "Ling.csv": [
+            "legitimate"
+          ],
+          "Nazario.csv": [
+            "phishing"
+          ],
+          "SpamAssasin.csv": [
+            "legitimate"
+          ]
+        },
+        "validation": {
+          "Ling.csv": [
+            "legitimate"
+          ],
+          "Nazario.csv": [
+            "phishing"
+          ],
+          "SpamAssasin.csv": [
+            "legitimate"
+          ]
+        },
+        "test": {
+          "CEAS_08.csv": [
+            "legitimate"
+          ],
+          "PhishingPot": [
+            "phishing"
+          ]
+        }
+      },
+      "cross_split_overlap": {
+        "train/validation": {
+          "exact_content_groups": 0,
+          "fingerprint_200_groups": 32,
+          "simhash_near_signature_pairs": 5,
+          "simhash_near_row_pairs": 5
+        },
+        "train/test": {
+          "exact_content_groups": 0,
+          "fingerprint_200_groups": 0,
+          "simhash_near_signature_pairs": 0,
+          "simhash_near_row_pairs": 0
+        },
+        "validation/test": {
+          "exact_content_groups": 0,
+          "fingerprint_200_groups": 0,
+          "simhash_near_signature_pairs": 0,
+          "simhash_near_row_pairs": 0
+        }
+      },
+      "within_split_duplicates": {
+        "train": {
+          "exact_duplicate_rows": 15,
+          "exact_duplicate_groups": 15,
+          "fingerprint_duplicate_rows": 59,
+          "fingerprint_duplicate_groups": 53
+        },
+        "validation": {
+          "exact_duplicate_rows": 6,
+          "exact_duplicate_groups": 6,
+          "fingerprint_duplicate_rows": 7,
+          "fingerprint_duplicate_groups": 7
+        },
+        "test": {
+          "exact_duplicate_rows": 215,
+          "exact_duplicate_groups": 117,
+          "fingerprint_duplicate_rows": 1232,
+          "fingerprint_duplicate_groups": 846
+        }
+      },
+      "test_source_family_overlap": {
+        "train": [],
+        "validation": []
+      },
+      "weak_label_rows_by_split": {
+        "train": 0,
+        "validation": 0,
+        "test": 1975
+      },
+      "training_allowed": false
+    },
+    "generic_spam": {
+      "task": "generic_spam",
+      "dataset_dir": "D:\\final_year_project\\data\\validated\\generic_spam",
+      "classes": [
+        "legitimate",
+        "generic_spam"
+      ],
+      "split_summaries": {
+        "train": {
+          "rows": 6934,
+          "class_counts": {
+            "generic_spam": 1737,
+            "legitimate": 5197
+          },
+          "verification_status_counts": {
+            "source_documented": 6934
+          },
+          "source_class_counts": {
+            "Ling.csv": {
+              "generic_spam": 370,
+              "legitimate": 1912
+            },
+            "SpamAssasin.csv": {
+              "generic_spam": 1367,
+              "legitimate": 3285
+            }
+          },
+          "source_family_class_counts": {
+            "Ling.csv": {
+              "generic_spam": 370,
+              "legitimate": 1912
+            },
+            "SpamAssasin.csv": {
+              "generic_spam": 1367,
+              "legitimate": 3285
+            }
+          },
+          "source_families": [
+            "Ling.csv",
+            "SpamAssasin.csv"
+          ]
+        },
+        "validation": {
+          "rows": 1734,
+          "class_counts": {
+            "generic_spam": 439,
+            "legitimate": 1295
+          },
+          "verification_status_counts": {
+            "source_documented": 1734
+          },
+          "source_class_counts": {
+            "Ling.csv": {
+              "generic_spam": 88,
+              "legitimate": 489
+            },
+            "SpamAssasin.csv": {
+              "generic_spam": 351,
+              "legitimate": 806
+            }
+          },
+          "source_family_class_counts": {
+            "Ling.csv": {
+              "generic_spam": 88,
+              "legitimate": 489
+            },
+            "SpamAssasin.csv": {
+              "generic_spam": 351,
+              "legitimate": 806
+            }
+          },
+          "source_families": [
+            "Ling.csv",
+            "SpamAssasin.csv"
+          ]
+        },
+        "test": {
+          "rows": 39154,
+          "class_counts": {
+            "generic_spam": 21842,
+            "legitimate": 17312
+          },
+          "verification_status_counts": {
+            "source_documented": 39154
+          },
+          "source_class_counts": {
+            "CEAS_08.csv": {
+              "generic_spam": 21842,
+              "legitimate": 17312
+            }
+          },
+          "source_family_class_counts": {
+            "CEAS_08.csv": {
+              "generic_spam": 21842,
+              "legitimate": 17312
+            }
+          },
+          "source_families": [
+            "CEAS_08.csv"
+          ]
+        }
+      },
+      "partition_sha256": {
+        "train": "3fb1758007fe23d927968065b2d9ff384509bc44bbeca82778a30d2e9485286f",
+        "validation": "66509fe8874d7cc4933856c590f3cc18b6b6a9e519a05eefe26b8e318305675b",
+        "test": "74148450e15caae669032f6b2b5ef6b01211b4ba2f35efb5d22e15cca90f3190"
+      },
+      "manifest_sha256": "2ba0fd32346824398e7e89fd0de68a653bd54f3e0fd6714f29da73593f8f3e5e",
+      "blockers": [
+        "train/validation has 33 shared 200-character fingerprints.",
+        "train/validation has 17 SimHash signature pairs at Hamming distance <= 3.",
+        "train contains 10 repeated exact-content rows; use group-aware manifests/weights.",
+        "validation contains 2 repeated exact-content rows; use group-aware manifests/weights.",
+        "test contains 396 repeated exact-content rows; use group-aware manifests/weights."
+      ],
+      "status": "blocked",
+      "class_coverage": {
+        "train": [
+          "generic_spam",
+          "legitimate"
+        ],
+        "validation": [
+          "generic_spam",
+          "legitimate"
+        ],
+        "test": [
+          "generic_spam",
+          "legitimate"
+        ]
+      },
+      "source_class_coverage": {
+        "train": {
+          "Ling.csv": [
+            "generic_spam",
+            "legitimate"
+          ],
+          "SpamAssasin.csv": [
+            "generic_spam",
+            "legitimate"
+          ]
+        },
+        "validation": {
+          "Ling.csv": [
+            "generic_spam",
+            "legitimate"
+          ],
+          "SpamAssasin.csv": [
+            "generic_spam",
+            "legitimate"
+          ]
+        },
+        "test": {
+          "CEAS_08.csv": [
+            "generic_spam",
+            "legitimate"
+          ]
+        }
+      },
+      "cross_split_overlap": {
+        "train/validation": {
+          "exact_content_groups": 0,
+          "fingerprint_200_groups": 33,
+          "simhash_near_signature_pairs": 17,
+          "simhash_near_row_pairs": 22
+        },
+        "train/test": {
+          "exact_content_groups": 0,
+          "fingerprint_200_groups": 0,
+          "simhash_near_signature_pairs": 0,
+          "simhash_near_row_pairs": 0
+        },
+        "validation/test": {
+          "exact_content_groups": 0,
+          "fingerprint_200_groups": 0,
+          "simhash_near_signature_pairs": 0,
+          "simhash_near_row_pairs": 0
+        }
+      },
+      "within_split_duplicates": {
+        "train": {
+          "exact_duplicate_rows": 10,
+          "exact_duplicate_groups": 10,
+          "fingerprint_duplicate_rows": 82,
+          "fingerprint_duplicate_groups": 71
+        },
+        "validation": {
+          "exact_duplicate_rows": 2,
+          "exact_duplicate_groups": 2,
+          "fingerprint_duplicate_rows": 8,
+          "fingerprint_duplicate_groups": 8
+        },
+        "test": {
+          "exact_duplicate_rows": 396,
+          "exact_duplicate_groups": 113,
+          "fingerprint_duplicate_rows": 4867,
+          "fingerprint_duplicate_groups": 1179
+        }
+      },
+      "test_source_family_overlap": {
+        "train": [],
+        "validation": []
+      },
+      "weak_label_rows_by_split": {
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "training_allowed": false
+    },
+    "ai_generated": {
+      "task": "ai_generated",
+      "dataset_dir": "D:\\final_year_project\\data\\validated\\ai_generated",
+      "classes": [
+        "legitimate",
+        "phishing"
+      ],
+      "split_summaries": {
+        "train": {
+          "rows": 0,
+          "class_counts": {},
+          "verification_status_counts": {},
+          "source_class_counts": {},
+          "source_family_class_counts": {},
+          "source_families": []
+        },
+        "validation": {
+          "rows": 0,
+          "class_counts": {},
+          "verification_status_counts": {},
+          "source_class_counts": {},
+          "source_family_class_counts": {},
+          "source_families": []
+        },
+        "test": {
+          "rows": 16616,
+          "class_counts": {
+            "legitimate": 8398,
+            "phishing": 8218
+          },
+          "verification_status_counts": {
+            "original_type_preserved": 16616
+          },
+          "source_class_counts": {
+            "E-PhishLLM": {
+              "legitimate": 8398,
+              "phishing": 8218
+            }
+          },
+          "source_family_class_counts": {
+            "E-PhishLLM": {
+              "legitimate": 8398,
+              "phishing": 8218
+            }
+          },
+          "source_families": [
+            "E-PhishLLM"
+          ]
+        }
+      },
+      "partition_sha256": {
+        "train": "48d44306c2c8a7abe0de4b332eab6cb619274b4a1966684db2496eba85a9c18d",
+        "validation": "48d44306c2c8a7abe0de4b332eab6cb619274b4a1966684db2496eba85a9c18d",
+        "test": "d94ccc2596f6fea1309d5c0600de9f4bd0e29232a920845c07991c391eb1f1fa"
+      },
+      "manifest_sha256": "b6628fcfa20badf61f6b13c6bf40077507a288d93505445d5eb2cc3c9fbb4e35",
+      "blockers": [],
+      "status": "external_test_only",
+      "training_allowed": false,
+      "external_test_isolated": true,
+      "class_coverage": {
+        "test": [
+          "legitimate",
+          "phishing"
+        ]
+      },
+      "source_class_coverage": {
+        "test": {
+          "E-PhishLLM": [
+            "legitimate",
+            "phishing"
+          ]
+        }
+      },
+      "test_within_split_duplicates": {
+        "exact_duplicate_rows": 0,
+        "exact_duplicate_groups": 0,
+        "fingerprint_duplicate_rows": 0,
+        "fingerprint_duplicate_groups": 0
+      },
+      "note": "Original E-PhishLLM type labels are preserved; they are not human-adjudicated labels and do not establish unseen-generator performance."
+    }
+  },
+  "active_pipeline_corrections": [
+    "Centralized and federated loaders read validated_label from data/validated, never data/processed or data/label_mapping.json.",
+    "Source-specific raw-label semantics are checked against the task policy; generic_spam is a distinct class and cannot become phishing.",
+    "PhishingPot heuristic candidates are recorded as weak labels and block primary phishing readiness; AI assessments are not used as labels.",
+    "E-PhishLLM is test-only and cannot be loaded as a training task.",
+    "The common loader checks class and per-source class coverage, test source-family holdout, exact/fingerprint/SimHash cross-split overlap, and repeated exact rows before model fitting.",
+    "Centralized and federated reports carry the same SHA-256 fingerprint over the task's train, validation, and test CSV manifests.",
+    "Federated assignment is source-family based; each of three clients must contain both classes. Experiment runners use sample-count-weighted aggregation only.",
+    "Legacy model artifacts and evaluation reports without validated-manifest provenance are rejected by serving/report endpoints."
+  ],
+  "required_data_and_pipeline_corrections": [
+    "Obtain independently adjudicated phishing positives and legitimate examples from multiple source families; do not promote PhishingPot heuristic or AI labels.",
+    "Regenerate train/validation/test assignment by exact and near-duplicate connected groups, then remove or group-weight repeated rows so each split's units are defensible.",
+    "Ensure every source family in each benchmark split contains both task classes and that the held-out test contains at least one independently sourced, class-crossed family.",
+    "For three-client FL, provide at least three independently justified training source families with both classes and a separately held-out source-family test; document the client assignment.",
+    "Resolve upstream academic-use/redistribution permissions for CEAS, Ling, and SpamAssassin before release or broader reuse.",
+    "Implement the separate evaluator for E-PhishLLM and compare its test manifest with the trained model's manifest before reporting external results."
+  ],
+  "commands_after_readiness_passes": {
+    "readiness_check": "python -m scripts.check_experimental_readiness --force",
+    "centralized_text": "python -m scripts.run_centralized_seed_sweep --task real_phishing --feature-mode text --seeds 42 43 44 45 46",
+    "centralized_text_url": "python -m scripts.run_centralized_seed_sweep --task real_phishing --feature-mode text_url --seeds 42 43 44 45 46",
+    "centralized_full": "python -m scripts.run_centralized_seed_sweep --task real_phishing --feature-mode full --seeds 42 43 44 45 46",
+    "centralized_generic_spam_only": "python -m scripts.run_centralized_seed_sweep --task generic_spam --feature-mode full --seeds 42 43 44 45 46",
+    "centralized_generic_spam_text": "python -m scripts.run_centralized_seed_sweep --task generic_spam --feature-mode text --seeds 42 43 44 45 46",
+    "centralized_generic_spam_text_url": "python -m scripts.run_centralized_seed_sweep --task generic_spam --feature-mode text_url --seeds 42 43 44 45 46",
+    "improved_centralized": "python -m scripts.run_improved_centralized --task real_phishing --seeds 42 43 44 45 46",
+    "federated_fedavg": "python -m scripts.run_federated_seed_sweep --task real_phishing --algorithm fedavg --client-assignment data/validated/client_assignment.json --rounds 10 --seeds 42 43 44 45 46",
+    "federated_fedprox": "python -m scripts.run_federated_seed_sweep --task real_phishing --algorithm fedprox --client-assignment data/validated/client_assignment.json --rounds 10 --proximal-mu 0.01 --seeds 42 43 44 45 46",
+    "federated_generic_spam_fedavg": "python -m scripts.run_federated_seed_sweep --task generic_spam --algorithm fedavg --client-assignment data/validated/client_assignment.json --rounds 10 --seeds 42 43 44 45 46",
+    "federated_generic_spam_fedprox": "python -m scripts.run_federated_seed_sweep --task generic_spam --algorithm fedprox --client-assignment data/validated/client_assignment.json --rounds 10 --proximal-mu 0.01 --seeds 42 43 44 45 46"
+  },
+  "interpretation": "Commands above are for use only after the readiness gate passes. No experiment command was run to generate model results in this task."
+}

@@ -1,0 +1,626 @@
+{
+  "seed": 44,
+  "validated_manifest_sha256": "c5d944d5f65b750c81bfdaf2cba9c696e154cb38c57c6fb4a369ee7c6047fd0e",
+  "results": {
+    "text_only": {
+      "logistic_regression": {
+        "feature_mode": "text_only",
+        "feature_count": 47,
+        "feature_names": [
+          "tfidf_account",
+          "tfidf_action",
+          "tfidf_access",
+          "tfidf_bank",
+          "tfidf_billing",
+          "tfidf_business",
+          "tfidf_click",
+          "tfidf_confirm",
+          "tfidf_credit",
+          "tfidf_customer",
+          "tfidf_document",
+          "tfidf_download",
+          "tfidf_email",
+          "tfidf_expire",
+          "tfidf_free",
+          "tfidf_help",
+          "tfidf_immediately",
+          "tfidf_information",
+          "tfidf_invoice",
+          "tfidf_limited",
+          "tfidf_login",
+          "tfidf_message",
+          "tfidf_money",
+          "tfidf_password",
+          "tfidf_payment",
+          "tfidf_prize",
+          "tfidf_provide",
+          "tfidf_refund",
+          "tfidf_remove",
+          "tfidf_request",
+          "tfidf_reward",
+          "tfidf_security",
+          "tfidf_service",
+          "tfidf_sign",
+          "tfidf_suspended",
+          "tfidf_support",
+          "tfidf_update",
+          "tfidf_urgent",
+          "tfidf_user",
+          "tfidf_validate",
+          "tfidf_verification",
+          "tfidf_verify",
+          "tfidf_visit",
+          "tfidf_website",
+          "tfidf_winner",
+          "tfidf_wire",
+          "tfidf_work"
+        ],
+        "validation_metrics": {
+          "accuracy": 0.808891454965358,
+          "macro_precision": 0.7548864016037421,
+          "macro_recall": 0.8028810960749386,
+          "macro_f1": 0.7698967069443357,
+          "generic_spam_precision": 0.589041095890411,
+          "generic_spam_recall": 0.7908045977011494,
+          "generic_spam_f1": 0.6751717369970559,
+          "false_positive_rate": 0.18504240555127216,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              1057,
+              240
+            ],
+            [
+              91,
+              344
+            ]
+          ],
+          "roc_auc": 0.8837990411116723,
+          "pr_auc": 0.7488214964866936
+        },
+        "test_metrics": {
+          "accuracy": 0.4793074978069044,
+          "macro_precision": 0.5201551703466689,
+          "macro_recall": 0.5127067253141027,
+          "macro_f1": 0.4437517815646132,
+          "generic_spam_precision": 0.586686271888785,
+          "generic_spam_recall": 0.20434863581339044,
+          "generic_spam_f1": 0.30311820159535896,
+          "false_positive_rate": 0.1789351851851852,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              14188,
+              3092
+            ],
+            [
+              17089,
+              4389
+            ]
+          ],
+          "roc_auc": 0.5440452566342648,
+          "pr_auc": 0.5899837222674049
+        },
+        "selected_by_validation": false
+      },
+      "random_forest": {
+        "feature_mode": "text_only",
+        "feature_count": 47,
+        "feature_names": [
+          "tfidf_account",
+          "tfidf_action",
+          "tfidf_access",
+          "tfidf_bank",
+          "tfidf_billing",
+          "tfidf_business",
+          "tfidf_click",
+          "tfidf_confirm",
+          "tfidf_credit",
+          "tfidf_customer",
+          "tfidf_document",
+          "tfidf_download",
+          "tfidf_email",
+          "tfidf_expire",
+          "tfidf_free",
+          "tfidf_help",
+          "tfidf_immediately",
+          "tfidf_information",
+          "tfidf_invoice",
+          "tfidf_limited",
+          "tfidf_login",
+          "tfidf_message",
+          "tfidf_money",
+          "tfidf_password",
+          "tfidf_payment",
+          "tfidf_prize",
+          "tfidf_provide",
+          "tfidf_refund",
+          "tfidf_remove",
+          "tfidf_request",
+          "tfidf_reward",
+          "tfidf_security",
+          "tfidf_service",
+          "tfidf_sign",
+          "tfidf_suspended",
+          "tfidf_support",
+          "tfidf_update",
+          "tfidf_urgent",
+          "tfidf_user",
+          "tfidf_validate",
+          "tfidf_verification",
+          "tfidf_verify",
+          "tfidf_visit",
+          "tfidf_website",
+          "tfidf_winner",
+          "tfidf_wire",
+          "tfidf_work"
+        ],
+        "validation_metrics": {
+          "accuracy": 0.8960739030023095,
+          "macro_precision": 0.8629145221624117,
+          "macro_recall": 0.859564512269694,
+          "macro_f1": 0.8612179487179488,
+          "generic_spam_precision": 0.7972027972027972,
+          "generic_spam_recall": 0.7862068965517242,
+          "generic_spam_f1": 0.7916666666666666,
+          "false_positive_rate": 0.06707787201233616,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              1210,
+              87
+            ],
+            [
+              93,
+              342
+            ]
+          ],
+          "roc_auc": 0.9322113808169161,
+          "pr_auc": 0.8733527752208389
+        },
+        "test_metrics": {
+          "accuracy": 0.49334330976830587,
+          "macro_precision": 0.5625547907167597,
+          "macro_recall": 0.5318747294820195,
+          "macro_f1": 0.4439171730451329,
+          "generic_spam_precision": 0.6607860262008733,
+          "generic_spam_recall": 0.17613371822329826,
+          "generic_spam_f1": 0.2781310884828879,
+          "false_positive_rate": 0.11238425925925925,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              15338,
+              1942
+            ],
+            [
+              17695,
+              3783
+            ]
+          ],
+          "roc_auc": 0.6026317223179274,
+          "pr_auc": 0.638884532692982
+        },
+        "selected_by_validation": false
+      }
+    },
+    "numeric_binary_only": {
+      "logistic_regression": {
+        "feature_mode": "numeric_only",
+        "feature_count": 24,
+        "feature_names": [
+          "text_char_count",
+          "text_word_count",
+          "text_sentence_count",
+          "urgency_phrase_count",
+          "credential_phrase_count",
+          "text_exclamation_count",
+          "text_uppercase_ratio",
+          "url_count",
+          "url_total_length",
+          "url_max_length",
+          "url_total_dots",
+          "url_special_char_count",
+          "url_https_count",
+          "url_ip_host_count",
+          "url_suspicious_token_count",
+          "url_unique_domain_count",
+          "url_mean_subdomain_count",
+          "html_present",
+          "html_form_count",
+          "html_hidden_element_count",
+          "html_external_link_count",
+          "html_form_external_action_count",
+          "sender_reply_to_mismatch",
+          "sender_link_domain_mismatch_count"
+        ],
+        "validation_metrics": {
+          "accuracy": 0.8770207852193995,
+          "macro_precision": 0.8335156969015236,
+          "macro_recall": 0.846842846888044,
+          "macro_f1": 0.839782784583855,
+          "generic_spam_precision": 0.7402597402597403,
+          "generic_spam_recall": 0.7862068965517242,
+          "generic_spam_f1": 0.7625418060200669,
+          "false_positive_rate": 0.09252120277563608,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              1177,
+              120
+            ],
+            [
+              93,
+              342
+            ]
+          ],
+          "roc_auc": 0.8907594005618625,
+          "pr_auc": 0.8389139303200398
+        },
+        "test_metrics": {
+          "accuracy": 0.5970638319830744,
+          "macro_precision": 0.6346309315853472,
+          "macro_recall": 0.6181688578623087,
+          "macro_f1": 0.5903632263522128,
+          "generic_spam_precision": 0.7378073521058184,
+          "generic_spam_recall": 0.4233168823912841,
+          "generic_spam_f1": 0.5379722493417355,
+          "false_positive_rate": 0.18697916666666667,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              14049,
+              3231
+            ],
+            [
+              12386,
+              9092
+            ]
+          ],
+          "roc_auc": 0.6812616236510745,
+          "pr_auc": 0.7140584405038767
+        },
+        "selected_by_validation": false
+      },
+      "random_forest": {
+        "feature_mode": "numeric_only",
+        "feature_count": 24,
+        "feature_names": [
+          "text_char_count",
+          "text_word_count",
+          "text_sentence_count",
+          "urgency_phrase_count",
+          "credential_phrase_count",
+          "text_exclamation_count",
+          "text_uppercase_ratio",
+          "url_count",
+          "url_total_length",
+          "url_max_length",
+          "url_total_dots",
+          "url_special_char_count",
+          "url_https_count",
+          "url_ip_host_count",
+          "url_suspicious_token_count",
+          "url_unique_domain_count",
+          "url_mean_subdomain_count",
+          "html_present",
+          "html_form_count",
+          "html_hidden_element_count",
+          "html_external_link_count",
+          "html_form_external_action_count",
+          "sender_reply_to_mismatch",
+          "sender_link_domain_mismatch_count"
+        ],
+        "validation_metrics": {
+          "accuracy": 0.9318706697459584,
+          "macro_precision": 0.9210891567177604,
+          "macro_recall": 0.8941607068478097,
+          "macro_f1": 0.9065162700917566,
+          "generic_spam_precision": 0.9012658227848102,
+          "generic_spam_recall": 0.8183908045977012,
+          "generic_spam_f1": 0.8578313253012049,
+          "false_positive_rate": 0.030069390902081727,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              1258,
+              39
+            ],
+            [
+              79,
+              356
+            ]
+          ],
+          "roc_auc": 0.9606146810943026,
+          "pr_auc": 0.9218862971930927
+        },
+        "test_metrics": {
+          "accuracy": 0.6367717632488776,
+          "macro_precision": 0.6643296850232863,
+          "macro_recall": 0.6535550831729625,
+          "macro_f1": 0.6341804969182495,
+          "generic_spam_precision": 0.7639463546868313,
+          "generic_spam_recall": 0.4986032219014806,
+          "generic_spam_f1": 0.6033919314852377,
+          "false_positive_rate": 0.19149305555555557,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              13971,
+              3309
+            ],
+            [
+              10769,
+              10709
+            ]
+          ],
+          "roc_auc": 0.751329679400627,
+          "pr_auc": 0.7365475894221756
+        },
+        "selected_by_validation": false
+      }
+    },
+    "full_combined": {
+      "logistic_regression": {
+        "feature_mode": "full",
+        "feature_count": 71,
+        "feature_names": [
+          "tfidf_account",
+          "tfidf_action",
+          "tfidf_access",
+          "tfidf_bank",
+          "tfidf_billing",
+          "tfidf_business",
+          "tfidf_click",
+          "tfidf_confirm",
+          "tfidf_credit",
+          "tfidf_customer",
+          "tfidf_document",
+          "tfidf_download",
+          "tfidf_email",
+          "tfidf_expire",
+          "tfidf_free",
+          "tfidf_help",
+          "tfidf_immediately",
+          "tfidf_information",
+          "tfidf_invoice",
+          "tfidf_limited",
+          "tfidf_login",
+          "tfidf_message",
+          "tfidf_money",
+          "tfidf_password",
+          "tfidf_payment",
+          "tfidf_prize",
+          "tfidf_provide",
+          "tfidf_refund",
+          "tfidf_remove",
+          "tfidf_request",
+          "tfidf_reward",
+          "tfidf_security",
+          "tfidf_service",
+          "tfidf_sign",
+          "tfidf_suspended",
+          "tfidf_support",
+          "tfidf_update",
+          "tfidf_urgent",
+          "tfidf_user",
+          "tfidf_validate",
+          "tfidf_verification",
+          "tfidf_verify",
+          "tfidf_visit",
+          "tfidf_website",
+          "tfidf_winner",
+          "tfidf_wire",
+          "tfidf_work",
+          "text_char_count",
+          "text_word_count",
+          "text_sentence_count",
+          "urgency_phrase_count",
+          "credential_phrase_count",
+          "text_exclamation_count",
+          "text_uppercase_ratio",
+          "url_count",
+          "url_total_length",
+          "url_max_length",
+          "url_total_dots",
+          "url_special_char_count",
+          "url_https_count",
+          "url_ip_host_count",
+          "url_suspicious_token_count",
+          "url_unique_domain_count",
+          "url_mean_subdomain_count",
+          "html_present",
+          "html_form_count",
+          "html_hidden_element_count",
+          "html_external_link_count",
+          "html_form_external_action_count",
+          "sender_reply_to_mismatch",
+          "sender_link_domain_mismatch_count"
+        ],
+        "validation_metrics": {
+          "accuracy": 0.9087759815242494,
+          "macro_precision": 0.8723208977096679,
+          "macro_recall": 0.8940189119010271,
+          "macro_f1": 0.8822549416128116,
+          "generic_spam_precision": 0.791578947368421,
+          "generic_spam_recall": 0.864367816091954,
+          "generic_spam_f1": 0.8263736263736263,
+          "false_positive_rate": 0.07632999228989977,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              1198,
+              99
+            ],
+            [
+              59,
+              376
+            ]
+          ],
+          "roc_auc": 0.953966270527034,
+          "pr_auc": 0.9195516139648123
+        },
+        "test_metrics": {
+          "accuracy": 0.5714433149285308,
+          "macro_precision": 0.6360210991425721,
+          "macro_recall": 0.6006851083408346,
+          "macro_f1": 0.5526598852399599,
+          "generic_spam_precision": 0.760655386592418,
+          "generic_spam_recall": 0.3307104944594469,
+          "generic_spam_f1": 0.46099428868120457,
+          "false_positive_rate": 0.1293402777777778,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              15045,
+              2235
+            ],
+            [
+              14375,
+              7103
+            ]
+          ],
+          "roc_auc": 0.6919899625973865,
+          "pr_auc": 0.711981364036627
+        },
+        "selected_by_validation": false
+      },
+      "random_forest": {
+        "feature_mode": "full",
+        "feature_count": 71,
+        "feature_names": [
+          "tfidf_account",
+          "tfidf_action",
+          "tfidf_access",
+          "tfidf_bank",
+          "tfidf_billing",
+          "tfidf_business",
+          "tfidf_click",
+          "tfidf_confirm",
+          "tfidf_credit",
+          "tfidf_customer",
+          "tfidf_document",
+          "tfidf_download",
+          "tfidf_email",
+          "tfidf_expire",
+          "tfidf_free",
+          "tfidf_help",
+          "tfidf_immediately",
+          "tfidf_information",
+          "tfidf_invoice",
+          "tfidf_limited",
+          "tfidf_login",
+          "tfidf_message",
+          "tfidf_money",
+          "tfidf_password",
+          "tfidf_payment",
+          "tfidf_prize",
+          "tfidf_provide",
+          "tfidf_refund",
+          "tfidf_remove",
+          "tfidf_request",
+          "tfidf_reward",
+          "tfidf_security",
+          "tfidf_service",
+          "tfidf_sign",
+          "tfidf_suspended",
+          "tfidf_support",
+          "tfidf_update",
+          "tfidf_urgent",
+          "tfidf_user",
+          "tfidf_validate",
+          "tfidf_verification",
+          "tfidf_verify",
+          "tfidf_visit",
+          "tfidf_website",
+          "tfidf_winner",
+          "tfidf_wire",
+          "tfidf_work",
+          "text_char_count",
+          "text_word_count",
+          "text_sentence_count",
+          "urgency_phrase_count",
+          "credential_phrase_count",
+          "text_exclamation_count",
+          "text_uppercase_ratio",
+          "url_count",
+          "url_total_length",
+          "url_max_length",
+          "url_total_dots",
+          "url_special_char_count",
+          "url_https_count",
+          "url_ip_host_count",
+          "url_suspicious_token_count",
+          "url_unique_domain_count",
+          "url_mean_subdomain_count",
+          "html_present",
+          "html_form_count",
+          "html_hidden_element_count",
+          "html_external_link_count",
+          "html_form_external_action_count",
+          "sender_reply_to_mismatch",
+          "sender_link_domain_mismatch_count"
+        ],
+        "validation_metrics": {
+          "accuracy": 0.9630484988452656,
+          "macro_precision": 0.9590150497945411,
+          "macro_recall": 0.9417151871250188,
+          "macro_f1": 0.9499518698517446,
+          "generic_spam_precision": 0.9513381995133819,
+          "generic_spam_recall": 0.8988505747126436,
+          "generic_spam_f1": 0.9243498817966903,
+          "false_positive_rate": 0.015420200462606014,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              1277,
+              20
+            ],
+            [
+              44,
+              391
+            ]
+          ],
+          "roc_auc": 0.9870115828747154,
+          "pr_auc": 0.9737129596186891
+        },
+        "test_metrics": {
+          "accuracy": 0.5944579183652408,
+          "macro_precision": 0.6601049517744297,
+          "macro_recall": 0.622604274981635,
+          "macro_f1": 0.5788644044550357,
+          "generic_spam_precision": 0.7932193036041539,
+          "generic_spam_recall": 0.3627432721854921,
+          "generic_spam_f1": 0.49782747603833866,
+          "false_positive_rate": 0.11753472222222222,
+          "negative_class": "legitimate",
+          "positive_class": "generic_spam",
+          "confusion_matrix": [
+            [
+              15249,
+              2031
+            ],
+            [
+              13687,
+              7791
+            ]
+          ],
+          "roc_auc": 0.8192884116132615,
+          "pr_auc": 0.8061898272451338
+        },
+        "selected_by_validation": true
+      }
+    }
+  }
+}

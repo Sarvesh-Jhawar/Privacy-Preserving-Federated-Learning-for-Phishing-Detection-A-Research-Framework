@@ -1,0 +1,1159 @@
+{
+  "label_validation": {
+    "labels_changed": false,
+    "current_mapping_sha256": "027b432db0faf8bb8bedcf0aced3af6be282fd6b1083153df452cac81e8522f2",
+    "sources": {
+      "CEAS_08.csv": {
+        "status": "pending_original_documentation",
+        "current_raw_1_mapping": "phishing",
+        "evidence": "Secondary Kaggle release description only.",
+        "action": "Do not claim phishing-specific semantics until original CEAS label documentation is verified."
+      },
+      "Enron.csv": {
+        "status": "original_corpus_not_phishing_labelled",
+        "current_raw_1_mapping": "phishing",
+        "evidence_url": "https://www.cs.cmu.edu/~enron/",
+        "action": "Keep label 0 as a legitimate candidate only after exact transformed-file provenance is documented; do not use label 1 as phishing without source-specific documentation."
+      },
+      "Ling.csv": {
+        "status": "pending_original_documentation",
+        "current_raw_1_mapping": "phishing",
+        "action": "Verify original Ling-Spam documentation before using raw label 1 as phishing."
+      },
+      "Nazario.csv": {
+        "status": "phishing_positive_candidate",
+        "current_raw_1_mapping": "phishing",
+        "evidence_url": "https://monkey.org/~jose/phishing/README.txt",
+        "action": "Use only as a historical human-phishing positive source; it is a personal-inbox corpus and not exhaustive."
+      },
+      "Nigerian_Fraud.csv": {
+        "status": "fraud_candidate_pending",
+        "current_raw_1_mapping": "phishing",
+        "action": "Verify original source documentation; raw examples appear fraud-like, but this is not proof of phishing semantics."
+      },
+      "SpamAssasin.csv": {
+        "status": "generic_spam_ham",
+        "current_raw_1_mapping": "phishing",
+        "evidence_url": "https://spamassassin.apache.org/old/publiccorpus/readme.html",
+        "action": "Use as generic spam/ham only. Do not use raw label 1 as phishing-specific."
+      },
+      "phishing_email.csv": {
+        "status": "derived_combined",
+        "current_raw_1_mapping": "phishing",
+        "evidence_url": "https://www.kaggle.com/api/v1/datasets/view/naserabdullahalam/phishing-email-dataset",
+        "action": "Do not use this derived file to establish source-specific label semantics."
+      }
+    },
+    "recommended_policy": [
+      "Keep generic spam/ham and phishing-specific tasks separate.",
+      "Use only source-specific original documentation to promote a raw label to phishing.",
+      "Do not use derived combined files to verify source semantics.",
+      "Require an additional verified phishing-positive source before a robust phishing-specific binary dataset can be trained."
+    ]
+  },
+  "split_validation": {
+    "source_families": {
+      "0": [
+        "CEAS_08.csv"
+      ],
+      "1": [
+        "Enron.csv",
+        "Ling.csv",
+        "Nigerian_Fraud.csv",
+        "SpamAssasin.csv",
+        "phishing_email.csv"
+      ],
+      "2": [
+        "Nazario.csv"
+      ]
+    },
+    "source_family_count": 3,
+    "train_sources": [
+      "Enron.csv",
+      "Ling.csv",
+      "Nazario.csv",
+      "Nigerian_Fraud.csv",
+      "SpamAssasin.csv",
+      "phishing_email.csv"
+    ],
+    "test_sources": [
+      "CEAS_08.csv"
+    ],
+    "source_overlap": [],
+    "content_group_overlap_count": 0,
+    "exact_row_overlap_count": 0,
+    "test_rows": 39154,
+    "test_label_counts": {
+      "1": 21842,
+      "0": 17312
+    },
+    "test_modality_availability": {
+      "sender": 39154,
+      "reply_to": 0,
+      "html_content": 7
+    },
+    "multiple_independent_source_evaluation_possible": false,
+    "reason": "Only two class-bearing source families exist in the current corpus."
+  },
+  "multimodal_analysis": {
+    "ablation_metrics": {
+      "text": {
+        "input_feature_count": 54,
+        "feature_names": [
+          "tfidf_account",
+          "tfidf_action",
+          "tfidf_access",
+          "tfidf_bank",
+          "tfidf_billing",
+          "tfidf_business",
+          "tfidf_click",
+          "tfidf_confirm",
+          "tfidf_credit",
+          "tfidf_customer",
+          "tfidf_document",
+          "tfidf_download",
+          "tfidf_email",
+          "tfidf_expire",
+          "tfidf_free",
+          "tfidf_help",
+          "tfidf_immediately",
+          "tfidf_information",
+          "tfidf_invoice",
+          "tfidf_limited",
+          "tfidf_login",
+          "tfidf_message",
+          "tfidf_money",
+          "tfidf_password",
+          "tfidf_payment",
+          "tfidf_prize",
+          "tfidf_provide",
+          "tfidf_refund",
+          "tfidf_remove",
+          "tfidf_request",
+          "tfidf_reward",
+          "tfidf_security",
+          "tfidf_service",
+          "tfidf_sign",
+          "tfidf_suspended",
+          "tfidf_support",
+          "tfidf_update",
+          "tfidf_urgent",
+          "tfidf_user",
+          "tfidf_validate",
+          "tfidf_verification",
+          "tfidf_verify",
+          "tfidf_visit",
+          "tfidf_website",
+          "tfidf_winner",
+          "tfidf_wire",
+          "tfidf_work",
+          "text_char_count",
+          "text_word_count",
+          "text_sentence_count",
+          "urgency_phrase_count",
+          "credential_phrase_count",
+          "text_exclamation_count",
+          "text_uppercase_ratio"
+        ],
+        "train_rows": 125817,
+        "test_rows": 39154,
+        "label_mapping_sha256": "027b432db0faf8bb8bedcf0aced3af6be282fd6b1083153df452cac81e8522f2",
+        "models": {
+          "logistic_regression": {
+            "accuracy": 0.7789753281912448,
+            "macro_precision": 0.777978883804546,
+            "macro_recall": 0.7816491498090554,
+            "macro_f1": 0.7779689708691748,
+            "phishing_precision": 0.8305594545819129,
+            "phishing_recall": 0.7585385953667246,
+            "phishing_f1": 0.7929169657812873,
+            "false_positive_rate": 0.19524029574861368,
+            "confusion_matrix": [
+              [
+                13932,
+                3380
+              ],
+              [
+                5274,
+                16568
+              ]
+            ],
+            "roc_auc": 0.8624467649512266,
+            "pr_auc": 0.8500832455839407
+          },
+          "random_forest": {
+            "accuracy": 0.7386729325228585,
+            "macro_precision": 0.7589266385193955,
+            "macro_recall": 0.7530196041398645,
+            "macro_f1": 0.7383170082472552,
+            "phishing_precision": 0.8658306024703807,
+            "phishing_recall": 0.629017489240912,
+            "phishing_f1": 0.7286661363033679,
+            "false_positive_rate": 0.12297828096118299,
+            "confusion_matrix": [
+              [
+                15183,
+                2129
+              ],
+              [
+                8103,
+                13739
+              ]
+            ],
+            "roc_auc": 0.8286356554936385,
+            "pr_auc": 0.8529534524251993
+          }
+        }
+      },
+      "text_url": {
+        "input_feature_count": 64,
+        "feature_names": [
+          "tfidf_account",
+          "tfidf_action",
+          "tfidf_access",
+          "tfidf_bank",
+          "tfidf_billing",
+          "tfidf_business",
+          "tfidf_click",
+          "tfidf_confirm",
+          "tfidf_credit",
+          "tfidf_customer",
+          "tfidf_document",
+          "tfidf_download",
+          "tfidf_email",
+          "tfidf_expire",
+          "tfidf_free",
+          "tfidf_help",
+          "tfidf_immediately",
+          "tfidf_information",
+          "tfidf_invoice",
+          "tfidf_limited",
+          "tfidf_login",
+          "tfidf_message",
+          "tfidf_money",
+          "tfidf_password",
+          "tfidf_payment",
+          "tfidf_prize",
+          "tfidf_provide",
+          "tfidf_refund",
+          "tfidf_remove",
+          "tfidf_request",
+          "tfidf_reward",
+          "tfidf_security",
+          "tfidf_service",
+          "tfidf_sign",
+          "tfidf_suspended",
+          "tfidf_support",
+          "tfidf_update",
+          "tfidf_urgent",
+          "tfidf_user",
+          "tfidf_validate",
+          "tfidf_verification",
+          "tfidf_verify",
+          "tfidf_visit",
+          "tfidf_website",
+          "tfidf_winner",
+          "tfidf_wire",
+          "tfidf_work",
+          "text_char_count",
+          "text_word_count",
+          "text_sentence_count",
+          "urgency_phrase_count",
+          "credential_phrase_count",
+          "text_exclamation_count",
+          "text_uppercase_ratio",
+          "url_count",
+          "url_total_length",
+          "url_max_length",
+          "url_total_dots",
+          "url_special_char_count",
+          "url_https_count",
+          "url_ip_host_count",
+          "url_suspicious_token_count",
+          "url_unique_domain_count",
+          "url_mean_subdomain_count"
+        ],
+        "train_rows": 125817,
+        "test_rows": 39154,
+        "label_mapping_sha256": "027b432db0faf8bb8bedcf0aced3af6be282fd6b1083153df452cac81e8522f2",
+        "models": {
+          "logistic_regression": {
+            "accuracy": 0.629514225877305,
+            "macro_precision": 0.6563514249059246,
+            "macro_recall": 0.6470281557889876,
+            "macro_f1": 0.6273322337701075,
+            "phishing_precision": 0.7562168203408773,
+            "phishing_recall": 0.4956505814485853,
+            "phishing_f1": 0.5988163062116267,
+            "false_positive_rate": 0.20159426987061,
+            "confusion_matrix": [
+              [
+                13822,
+                3490
+              ],
+              [
+                11016,
+                10826
+              ]
+            ],
+            "roc_auc": 0.7730571043873993,
+            "pr_auc": 0.7778859336690263
+          },
+          "random_forest": {
+            "accuracy": 0.7397456198600398,
+            "macro_precision": 0.7442857919673913,
+            "macro_recall": 0.7466432751955271,
+            "macro_f1": 0.7395590336297629,
+            "phishing_precision": 0.8173202614379085,
+            "phishing_recall": 0.6870249977108324,
+            "phishing_f1": 0.7465300233819213,
+            "false_positive_rate": 0.19373844731977818,
+            "confusion_matrix": [
+              [
+                13958,
+                3354
+              ],
+              [
+                6836,
+                15006
+              ]
+            ],
+            "roc_auc": 0.8241407229957343,
+            "pr_auc": 0.8297243686292612
+          }
+        }
+      },
+      "full": {
+        "input_feature_count": 71,
+        "feature_names": [
+          "tfidf_account",
+          "tfidf_action",
+          "tfidf_access",
+          "tfidf_bank",
+          "tfidf_billing",
+          "tfidf_business",
+          "tfidf_click",
+          "tfidf_confirm",
+          "tfidf_credit",
+          "tfidf_customer",
+          "tfidf_document",
+          "tfidf_download",
+          "tfidf_email",
+          "tfidf_expire",
+          "tfidf_free",
+          "tfidf_help",
+          "tfidf_immediately",
+          "tfidf_information",
+          "tfidf_invoice",
+          "tfidf_limited",
+          "tfidf_login",
+          "tfidf_message",
+          "tfidf_money",
+          "tfidf_password",
+          "tfidf_payment",
+          "tfidf_prize",
+          "tfidf_provide",
+          "tfidf_refund",
+          "tfidf_remove",
+          "tfidf_request",
+          "tfidf_reward",
+          "tfidf_security",
+          "tfidf_service",
+          "tfidf_sign",
+          "tfidf_suspended",
+          "tfidf_support",
+          "tfidf_update",
+          "tfidf_urgent",
+          "tfidf_user",
+          "tfidf_validate",
+          "tfidf_verification",
+          "tfidf_verify",
+          "tfidf_visit",
+          "tfidf_website",
+          "tfidf_winner",
+          "tfidf_wire",
+          "tfidf_work",
+          "text_char_count",
+          "text_word_count",
+          "text_sentence_count",
+          "urgency_phrase_count",
+          "credential_phrase_count",
+          "text_exclamation_count",
+          "text_uppercase_ratio",
+          "url_count",
+          "url_total_length",
+          "url_max_length",
+          "url_total_dots",
+          "url_special_char_count",
+          "url_https_count",
+          "url_ip_host_count",
+          "url_suspicious_token_count",
+          "url_unique_domain_count",
+          "url_mean_subdomain_count",
+          "html_present",
+          "html_form_count",
+          "html_hidden_element_count",
+          "html_external_link_count",
+          "html_form_external_action_count",
+          "sender_reply_to_mismatch",
+          "sender_link_domain_mismatch_count"
+        ],
+        "train_rows": 125817,
+        "test_rows": 39154,
+        "label_mapping_sha256": "027b432db0faf8bb8bedcf0aced3af6be282fd6b1083153df452cac81e8522f2",
+        "models": {
+          "logistic_regression": {
+            "accuracy": 0.630637993563876,
+            "macro_precision": 0.6574059881382897,
+            "macro_recall": 0.6481072698464065,
+            "macro_f1": 0.6284917349019747,
+            "phishing_precision": 0.7573939732142857,
+            "phishing_recall": 0.49711564875011444,
+            "phishing_f1": 0.6002542981922715,
+            "false_positive_rate": 0.2009011090573013,
+            "confusion_matrix": [
+              [
+                13834,
+                3478
+              ],
+              [
+                10984,
+                10858
+              ]
+            ],
+            "roc_auc": 0.7748178249911438,
+            "pr_auc": 0.7791915200889229
+          },
+          "random_forest": {
+            "accuracy": 0.7154824538999847,
+            "macro_precision": 0.7243506317756914,
+            "macro_recall": 0.7247404418152821,
+            "macro_f1": 0.715478278042451,
+            "phishing_precision": 0.8064368342686977,
+            "phishing_recall": 0.6447211793791777,
+            "phishing_f1": 0.71656828821494,
+            "false_positive_rate": 0.19524029574861368,
+            "confusion_matrix": [
+              [
+                13932,
+                3380
+              ],
+              [
+                7760,
+                14082
+              ]
+            ],
+            "roc_auc": 0.8111023488975859,
+            "pr_auc": 0.8194420381010717
+          }
+        }
+      }
+    },
+    "feature_importance": {
+      "text": {
+        "rf_top": [
+          [
+            "text_char_count",
+            0.1511029015890949
+          ],
+          [
+            "text_word_count",
+            0.1289979975515952
+          ],
+          [
+            "tfidf_money",
+            0.06962491076904662
+          ],
+          [
+            "tfidf_click",
+            0.05984268866481657
+          ],
+          [
+            "text_sentence_count",
+            0.056305613956479386
+          ],
+          [
+            "tfidf_email",
+            0.05605487807105126
+          ],
+          [
+            "text_exclamation_count",
+            0.05412781189052126
+          ],
+          [
+            "tfidf_message",
+            0.03757998706971531
+          ],
+          [
+            "tfidf_account",
+            0.03691658880320544
+          ],
+          [
+            "text_uppercase_ratio",
+            0.026823592231671866
+          ],
+          [
+            "tfidf_information",
+            0.024974840329946076
+          ],
+          [
+            "tfidf_work",
+            0.02235612906642088
+          ],
+          [
+            "tfidf_bank",
+            0.01949968518999718
+          ],
+          [
+            "tfidf_security",
+            0.018661545004204923
+          ],
+          [
+            "tfidf_free",
+            0.017775888164679655
+          ],
+          [
+            "tfidf_visit",
+            0.017473038496894064
+          ],
+          [
+            "tfidf_business",
+            0.015700853756078263
+          ],
+          [
+            "tfidf_update",
+            0.014678185557515298
+          ],
+          [
+            "urgency_phrase_count",
+            0.013236393081225716
+          ],
+          [
+            "tfidf_help",
+            0.011131605618537193
+          ]
+        ],
+        "lr_abs_top": [
+          [
+            "tfidf_money",
+            3.253470259348681
+          ],
+          [
+            "text_uppercase_ratio",
+            3.1909972971339218
+          ],
+          [
+            "tfidf_password",
+            2.705598713851062
+          ],
+          [
+            "tfidf_bank",
+            2.3929434184405705
+          ],
+          [
+            "tfidf_account",
+            2.2658583845427387
+          ],
+          [
+            "tfidf_click",
+            2.069890920928487
+          ],
+          [
+            "tfidf_suspended",
+            2.038235363744128
+          ],
+          [
+            "tfidf_security",
+            1.8678455275566979
+          ],
+          [
+            "tfidf_update",
+            1.785225008495438
+          ],
+          [
+            "tfidf_sign",
+            1.6089373779891054
+          ],
+          [
+            "tfidf_request",
+            1.590345125781656
+          ],
+          [
+            "tfidf_user",
+            1.5801308427788976
+          ],
+          [
+            "tfidf_reward",
+            1.5187586169620437
+          ],
+          [
+            "text_word_count",
+            1.4759064510745838
+          ],
+          [
+            "urgency_phrase_count",
+            1.4699384880861004
+          ],
+          [
+            "tfidf_document",
+            1.3060999276765082
+          ],
+          [
+            "tfidf_prize",
+            1.2302741588375148
+          ],
+          [
+            "tfidf_payment",
+            1.205478573303009
+          ],
+          [
+            "tfidf_website",
+            1.1696794924355858
+          ],
+          [
+            "tfidf_login",
+            1.1465658391864038
+          ]
+        ]
+      },
+      "text_url": {
+        "rf_top": [
+          [
+            "text_char_count",
+            0.1566947901140104
+          ],
+          [
+            "text_word_count",
+            0.1133880656791148
+          ],
+          [
+            "tfidf_money",
+            0.0739271652382151
+          ],
+          [
+            "tfidf_click",
+            0.0629498137591467
+          ],
+          [
+            "text_sentence_count",
+            0.054707295561498386
+          ],
+          [
+            "tfidf_email",
+            0.05461375618298818
+          ],
+          [
+            "text_exclamation_count",
+            0.05375264721314269
+          ],
+          [
+            "tfidf_message",
+            0.03760973120169144
+          ],
+          [
+            "tfidf_account",
+            0.03344623245381653
+          ],
+          [
+            "tfidf_information",
+            0.02364992164683188
+          ],
+          [
+            "tfidf_work",
+            0.021457771528325655
+          ],
+          [
+            "text_uppercase_ratio",
+            0.020665150513933202
+          ],
+          [
+            "tfidf_bank",
+            0.019354968230788548
+          ],
+          [
+            "tfidf_free",
+            0.016832611019540387
+          ],
+          [
+            "tfidf_visit",
+            0.0165174769634816
+          ],
+          [
+            "tfidf_security",
+            0.015731331998494413
+          ],
+          [
+            "tfidf_update",
+            0.01509972071788308
+          ],
+          [
+            "tfidf_business",
+            0.014619609469036685
+          ],
+          [
+            "tfidf_remove",
+            0.010932329072184084
+          ],
+          [
+            "tfidf_support",
+            0.010782207014839663
+          ]
+        ],
+        "lr_abs_top": [
+          [
+            "text_uppercase_ratio",
+            12.67809238522763
+          ],
+          [
+            "tfidf_money",
+            3.3215397690870807
+          ],
+          [
+            "tfidf_password",
+            3.2300899880203584
+          ],
+          [
+            "url_ip_host_count",
+            2.9329455125398756
+          ],
+          [
+            "tfidf_bank",
+            2.5559363251587386
+          ],
+          [
+            "tfidf_suspended",
+            2.534077503475916
+          ],
+          [
+            "tfidf_click",
+            2.2516760693847053
+          ],
+          [
+            "tfidf_account",
+            2.1951002531810326
+          ],
+          [
+            "tfidf_reward",
+            1.9848889112332033
+          ],
+          [
+            "tfidf_security",
+            1.9397733147548146
+          ],
+          [
+            "tfidf_update",
+            1.8912613696854095
+          ],
+          [
+            "tfidf_request",
+            1.6947755855831954
+          ],
+          [
+            "tfidf_sign",
+            1.530326225401928
+          ],
+          [
+            "tfidf_document",
+            1.4953747981104073
+          ],
+          [
+            "tfidf_user",
+            1.4761218593622722
+          ],
+          [
+            "urgency_phrase_count",
+            1.4702717263907747
+          ],
+          [
+            "text_word_count",
+            1.4518841577381263
+          ],
+          [
+            "tfidf_refund",
+            1.4468958982860238
+          ],
+          [
+            "url_total_length",
+            1.3107317798681124
+          ],
+          [
+            "text_exclamation_count",
+            1.2481962213587083
+          ]
+        ]
+      },
+      "full": {
+        "rf_top": [
+          [
+            "text_char_count",
+            0.1436347503237841
+          ],
+          [
+            "text_word_count",
+            0.12343987860314304
+          ],
+          [
+            "tfidf_money",
+            0.07522672166033452
+          ],
+          [
+            "tfidf_click",
+            0.062462847405630045
+          ],
+          [
+            "text_exclamation_count",
+            0.05448318171639279
+          ],
+          [
+            "text_sentence_count",
+            0.05412385941742701
+          ],
+          [
+            "tfidf_email",
+            0.05325490400709624
+          ],
+          [
+            "tfidf_message",
+            0.0332989282766162
+          ],
+          [
+            "tfidf_account",
+            0.03321400064851584
+          ],
+          [
+            "tfidf_work",
+            0.022963192299206726
+          ],
+          [
+            "tfidf_information",
+            0.02271121799634312
+          ],
+          [
+            "text_uppercase_ratio",
+            0.021061794055869346
+          ],
+          [
+            "tfidf_bank",
+            0.019878624017353685
+          ],
+          [
+            "tfidf_visit",
+            0.017303935222676762
+          ],
+          [
+            "tfidf_security",
+            0.01691149566656391
+          ],
+          [
+            "tfidf_free",
+            0.016661656673849813
+          ],
+          [
+            "tfidf_update",
+            0.015277738090571034
+          ],
+          [
+            "tfidf_business",
+            0.0142875786537926
+          ],
+          [
+            "tfidf_urgent",
+            0.011337090474451285
+          ],
+          [
+            "tfidf_remove",
+            0.011112270912901177
+          ]
+        ],
+        "lr_abs_top": [
+          [
+            "text_uppercase_ratio",
+            12.629523276463873
+          ],
+          [
+            "tfidf_password",
+            3.3497499808726716
+          ],
+          [
+            "tfidf_money",
+            3.3312275077793605
+          ],
+          [
+            "url_ip_host_count",
+            2.88702542570824
+          ],
+          [
+            "tfidf_suspended",
+            2.6261493972755128
+          ],
+          [
+            "tfidf_bank",
+            2.529296047551689
+          ],
+          [
+            "tfidf_click",
+            2.273972819923431
+          ],
+          [
+            "tfidf_account",
+            2.2094916638654287
+          ],
+          [
+            "tfidf_reward",
+            2.0472281437302047
+          ],
+          [
+            "tfidf_security",
+            1.9270397567585527
+          ],
+          [
+            "tfidf_update",
+            1.8699337016936244
+          ],
+          [
+            "tfidf_request",
+            1.670932625323609
+          ],
+          [
+            "tfidf_sign",
+            1.6369832639319863
+          ],
+          [
+            "tfidf_document",
+            1.5495005704158402
+          ],
+          [
+            "urgency_phrase_count",
+            1.481422022975133
+          ],
+          [
+            "tfidf_refund",
+            1.474476134190781
+          ],
+          [
+            "text_word_count",
+            1.4531731071337597
+          ],
+          [
+            "tfidf_user",
+            1.4485415096259564
+          ],
+          [
+            "url_total_length",
+            1.2931260661718054
+          ],
+          [
+            "text_exclamation_count",
+            1.2475125557293223
+          ]
+        ]
+      }
+    },
+    "test_zero_rates": {
+      "tfidf_account": 0.9710885222454921,
+      "tfidf_action": 0.9829136231291822,
+      "tfidf_access": 0.9645246973489299,
+      "tfidf_bank": 0.995147366807989,
+      "tfidf_billing": 0.9969607192113195,
+      "tfidf_business": 0.9698881340348368,
+      "tfidf_click": 0.8964601317873014,
+      "tfidf_confirm": 0.9954538489043265,
+      "tfidf_credit": 0.9937937375491649,
+      "tfidf_customer": 0.9751238698472697,
+      "tfidf_document": 0.9868468100321807,
+      "tfidf_download": 0.9677938397098637,
+      "tfidf_email": 0.7876845277621699,
+      "tfidf_expire": 0.9990550135362926,
+      "tfidf_free": 0.9258824130357052,
+      "tfidf_help": 0.8872401287224805,
+      "tfidf_immediately": 0.9868212698574859,
+      "tfidf_information": 0.9084129335444654,
+      "tfidf_invoice": 0.9992337947591562,
+      "tfidf_limited": 0.9691474689686878,
+      "tfidf_login": 0.9935894161516065,
+      "tfidf_message": 0.8875721509935128,
+      "tfidf_money": 0.9721612095826735,
+      "tfidf_password": 0.990652296061705,
+      "tfidf_payment": 0.9903202737906728,
+      "tfidf_prize": 0.9979567860244164,
+      "tfidf_provide": 0.9604382693977627,
+      "tfidf_refund": 0.9979057056750268,
+      "tfidf_remove": 0.9755325126423865,
+      "tfidf_request": 0.9776778873167492,
+      "tfidf_reward": 0.9990294733615978,
+      "tfidf_security": 0.9713950043418297,
+      "tfidf_service": 0.95392552485059,
+      "tfidf_sign": 0.9799254226898912,
+      "tfidf_suspended": 0.9938703580732492,
+      "tfidf_support": 0.9399039689431475,
+      "tfidf_update": 0.9335444654441436,
+      "tfidf_urgent": 0.9974204423558257,
+      "tfidf_user": 0.9454717270266129,
+      "tfidf_validate": 0.9985952903917863,
+      "tfidf_verification": 0.9949175052357359,
+      "tfidf_verify": 0.995147366807989,
+      "tfidf_visit": 0.9281554885835419,
+      "tfidf_website": 0.9776523471420544,
+      "tfidf_winner": 0.9967053174643714,
+      "tfidf_wire": 0.9984420493436175,
+      "tfidf_work": 0.8601675435459979,
+      "text_char_count": 0.0,
+      "text_word_count": 0.0,
+      "text_sentence_count": 0.011416458088573327,
+      "urgency_phrase_count": 0.9827093017316239,
+      "credential_phrase_count": 0.9901414925678091,
+      "text_exclamation_count": 0.6380191040506717,
+      "text_uppercase_ratio": 0.01008836900444399,
+      "url_count": 0.3302855391530878,
+      "url_total_length": 0.3302855391530878,
+      "url_max_length": 0.3302855391530878,
+      "url_total_dots": 0.33110282474332126,
+      "url_special_char_count": 0.6634315778719927,
+      "url_https_count": 0.970730959799765,
+      "url_ip_host_count": 0.9993104152832405,
+      "url_suspicious_token_count": 0.9641160545538131,
+      "url_unique_domain_count": 0.3302855391530878,
+      "url_mean_subdomain_count": 0.5438269397762681,
+      "html_present": 0.9998212187771365,
+      "html_form_count": 1.0,
+      "html_hidden_element_count": 1.0,
+      "html_external_link_count": 1.0,
+      "html_form_external_action_count": 1.0,
+      "sender_reply_to_mismatch": 1.0,
+      "sender_link_domain_mismatch_count": 1.0
+    },
+    "html_confounding": {
+      "train": {
+        "Enron.csv": {
+          "1": 2
+        },
+        "Ling.csv": {
+          "0": 6
+        },
+        "Nazario.csv": {},
+        "Nigerian_Fraud.csv": {
+          "1": 1
+        },
+        "SpamAssasin.csv": {
+          "1": 1
+        },
+        "phishing_email.csv": {}
+      },
+      "test": {
+        "CEAS_08.csv": {
+          "0": 6,
+          "1": 1
+        }
+      }
+    },
+    "url_presence": {
+      "train": {
+        "Enron.csv": {
+          "0": 0,
+          "1": 0
+        },
+        "Ling.csv": {
+          "0": 0,
+          "1": 0
+        },
+        "Nazario.csv": {
+          "0": 0,
+          "1": 192
+        },
+        "Nigerian_Fraud.csv": {
+          "0": 0,
+          "1": 1100
+        },
+        "SpamAssasin.csv": {
+          "0": 3549,
+          "1": 1023
+        },
+        "phishing_email.csv": {
+          "0": 0,
+          "1": 0
+        }
+      },
+      "test": {
+        "CEAS_08.csv": {
+          "0": 11337,
+          "1": 14889
+        }
+      }
+    },
+    "findings": [
+      "Text-only Logistic Regression is substantially stronger than the full configuration.",
+      "Full Random Forest has no URL/HTML/sender feature in its top 20 importances.",
+      "Reply-to is absent for every test row.",
+      "HTML is present in only 7 test rows.",
+      "URL presence is strongly source-dependent.",
+      "The current pipeline conflates missing and zero."
+    ]
+  },
+  "federated_analysis": {
+    "client_distributions": {
+      "finance": {
+        "sample_count": 28382,
+        "sample_fraction": 0.2356741316460321,
+        "legitimate_fraction": 0.5398844337960679,
+        "phishing_fraction": 0.46011556620393207
+      },
+      "education": {
+        "sample_count": 2832,
+        "sample_fraction": 0.023515930548289862,
+        "legitimate_fraction": 0.8432203389830508,
+        "phishing_fraction": 0.15677966101694915
+      },
+      "general_business": {
+        "sample_count": 89215,
+        "sample_fraction": 0.740809937805678,
+        "legitimate_fraction": 0.46840777896093705,
+        "phishing_fraction": 0.5315922210390629
+      }
+    },
+    "round5_global": {
+      "accuracy": 0.5804260101139092,
+      "macro_precision": 0.6334592428653227,
+      "macro_recall": 0.607894252852066,
+      "macro_f1": 0.5683763716145112,
+      "phishing_precision": 0.7513463324048282,
+      "phishing_recall": 0.37047889387418736,
+      "phishing_f1": 0.49625904575003066,
+      "false_positive_rate": 0.15469038817005545,
+      "confusion_matrix": [
+        [
+          14634,
+          2678
+        ],
+        [
+          13750,
+          8092
+        ]
+      ]
+    },
+    "finance_local": {
+      "accuracy": 0.6441742861521172,
+      "macro_precision": 0.6798038458340017,
+      "macro_recall": 0.6644508452867942,
+      "macro_f1": 0.6406966709552866,
+      "phishing_precision": 0.7938335809806835,
+      "phishing_recall": 0.4891951286512224,
+      "phishing_f1": 0.6053481389156422,
+      "false_positive_rate": 0.16029343807763402,
+      "confusion_matrix": [
+        [
+          14537,
+          2775
+        ],
+        [
+          11157,
+          10685
+        ]
+      ]
+    },
+    "round5_vs_finance_local": {
+      "accuracy_difference": -0.0637482760382081,
+      "phishing_f1_difference": -0.10908909316561155
+    },
+    "finding": "FedAvg is a compromise across heterogeneous clients and does not guarantee improvement over every local model."
+  }
+}

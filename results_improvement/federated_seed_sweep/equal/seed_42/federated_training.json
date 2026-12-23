@@ -1,0 +1,499 @@
+{
+  "simulation": true,
+  "privacy_note": "Three clients are simulated in one process. Raw email examples are not passed to the FedAvg aggregation function. FedAvg is not differential privacy or a complete privacy guarantee.",
+  "aggregation": "fedavg",
+  "aggregation_weighting": "equal",
+  "proximal_mu": 0.0,
+  "classes": [
+    "legitimate",
+    "phishing"
+  ],
+  "input_feature_count": 71,
+  "rounds": [
+    {
+      "round": 1,
+      "training_loss": 0.5403188065365414,
+      "client_training_loss": {
+        "finance": 0.5538848892560965,
+        "education": 0.4249989601683482,
+        "general_business": 0.5396636840253977
+      },
+      "evaluation_loss": 0.7222602775259233,
+      "evaluation_metrics": {
+        "accuracy": 0.5600704908821577,
+        "macro_precision": 0.624297687968884,
+        "macro_recall": 0.5915424341866413,
+        "macro_f1": 0.5410492233279185,
+        "phishing_precision": 0.7471362809121079,
+        "phishing_recall": 0.3195220217928761,
+        "phishing_f1": 0.44761568803514734,
+        "false_positive_rate": 0.13643715341959334,
+        "confusion_matrix": [
+          [
+            14950,
+            2362
+          ],
+          [
+            14863,
+            6979
+          ]
+        ],
+        "roc_auc": 0.6324490827334811,
+        "pr_auc": 0.6983390280984245
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 2,
+      "training_loss": 0.5096747752061178,
+      "client_training_loss": {
+        "finance": 0.5160452880757563,
+        "education": 0.2256719533059388,
+        "general_business": 0.5166633768465957
+      },
+      "evaluation_loss": 1.0045095368608572,
+      "evaluation_metrics": {
+        "accuracy": 0.5446442253665015,
+        "macro_precision": 0.6296295821397411,
+        "macro_recall": 0.5814117063167995,
+        "macro_f1": 0.5141513636543152,
+        "phishing_precision": 0.7674263627882181,
+        "phishing_recall": 0.26362054756890396,
+        "phishing_f1": 0.39243482705742033,
+        "false_positive_rate": 0.100797134935305,
+        "confusion_matrix": [
+          [
+            15567,
+            1745
+          ],
+          [
+            16084,
+            5758
+          ]
+        ],
+        "roc_auc": 0.616021898194748,
+        "pr_auc": 0.6978092617353227
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 3,
+      "training_loss": 0.497188137291779,
+      "client_training_loss": {
+        "finance": 0.50347592856111,
+        "education": 0.18070727506768233,
+        "general_business": 0.5052340231855468
+      },
+      "evaluation_loss": 1.0380103645221432,
+      "evaluation_metrics": {
+        "accuracy": 0.5626500485263319,
+        "macro_precision": 0.6494626235438943,
+        "macro_recall": 0.5982571611384466,
+        "macro_f1": 0.5362615560891267,
+        "phishing_precision": 0.7959106874059207,
+        "phishing_recall": 0.29049537588132957,
+        "phishing_f1": 0.4256389615616824,
+        "false_positive_rate": 0.09398105360443623,
+        "confusion_matrix": [
+          [
+            15685,
+            1627
+          ],
+          [
+            15497,
+            6345
+          ]
+        ],
+        "roc_auc": 0.6144923197896133,
+        "pr_auc": 0.7037603979686208
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 4,
+      "training_loss": 0.4895256451078824,
+      "client_training_loss": {
+        "finance": 0.498090818386805,
+        "education": 0.17073835158920558,
+        "general_business": 0.49692024094089826
+      },
+      "evaluation_loss": 1.1808380050569547,
+      "evaluation_metrics": {
+        "accuracy": 0.5665832354293303,
+        "macro_precision": 0.6721237986896971,
+        "macro_recall": 0.6045918005738068,
+        "macro_f1": 0.5355297845008691,
+        "phishing_precision": 0.83889816360601,
+        "phishing_recall": 0.27607361963190186,
+        "phishing_f1": 0.41543231140199793,
+        "false_positive_rate": 0.06689001848428835,
+        "confusion_matrix": [
+          [
+            16154,
+            1158
+          ],
+          [
+            15812,
+            6030
+          ]
+        ],
+        "roc_auc": 0.597199391665331,
+        "pr_auc": 0.6965855234698028
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 5,
+      "training_loss": 0.4815700726363524,
+      "client_training_loss": {
+        "finance": 0.4888650548545463,
+        "education": 0.16622191461297753,
+        "general_business": 0.489259584469625
+      },
+      "evaluation_loss": 1.1879153271377125,
+      "evaluation_metrics": {
+        "accuracy": 0.5655360882668438,
+        "macro_precision": 0.6705404303562372,
+        "macro_recall": 0.6035514114263063,
+        "macro_f1": 0.5343614605371297,
+        "phishing_precision": 0.8363737640997075,
+        "phishing_recall": 0.27497481915575495,
+        "phishing_f1": 0.41387864796885226,
+        "false_positive_rate": 0.06787199630314233,
+        "confusion_matrix": [
+          [
+            16137,
+            1175
+          ],
+          [
+            15836,
+            6006
+          ]
+        ],
+        "roc_auc": 0.5895895541429196,
+        "pr_auc": 0.6931556287544134
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 6,
+      "training_loss": 0.4759099770488515,
+      "client_training_loss": {
+        "finance": 0.4838477411218732,
+        "education": 0.15653006921885376,
+        "general_business": 0.4835229824745541
+      },
+      "evaluation_loss": 1.1706800989362518,
+      "evaluation_metrics": {
+        "accuracy": 0.5668130970015834,
+        "macro_precision": 0.6796450896624695,
+        "macro_recall": 0.6056963292583046,
+        "macro_f1": 0.5338284336250759,
+        "phishing_precision": 0.8538494997825141,
+        "phishing_recall": 0.269618166834539,
+        "phishing_f1": 0.40982636834962943,
+        "false_positive_rate": 0.05822550831792976,
+        "confusion_matrix": [
+          [
+            16304,
+            1008
+          ],
+          [
+            15953,
+            5889
+          ]
+        ],
+        "roc_auc": 0.5991203725173956,
+        "pr_auc": 0.7052548346559693
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 7,
+      "training_loss": 0.470954540395924,
+      "client_training_loss": {
+        "finance": 0.4781990434115234,
+        "education": 0.1554726095985895,
+        "general_business": 0.47866435761757176
+      },
+      "evaluation_loss": 1.2261999492389029,
+      "evaluation_metrics": {
+        "accuracy": 0.5549624559431987,
+        "macro_precision": 0.679725489564267,
+        "macro_recall": 0.5960270051331518,
+        "macro_f1": 0.5153254045359312,
+        "phishing_precision": 0.8611610793131643,
+        "phishing_recall": 0.24109513780789305,
+        "phishing_f1": 0.3767213935686948,
+        "false_positive_rate": 0.04904112754158965,
+        "confusion_matrix": [
+          [
+            16463,
+            849
+          ],
+          [
+            16576,
+            5266
+          ]
+        ],
+        "roc_auc": 0.5948677702076803,
+        "pr_auc": 0.7035153265858407
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 8,
+      "training_loss": 0.4675821901223481,
+      "client_training_loss": {
+        "finance": 0.4757021542718081,
+        "education": 0.15178305497866565,
+        "general_business": 0.4750235657681132
+      },
+      "evaluation_loss": 1.227227143139909,
+      "evaluation_metrics": {
+        "accuracy": 0.584180415794044,
+        "macro_precision": 0.6816479621938525,
+        "macro_recall": 0.6199388740400941,
+        "macro_f1": 0.559357912479783,
+        "phishing_precision": 0.846738994887143,
+        "phishing_recall": 0.3108689680432195,
+        "phishing_f1": 0.4547737852047822,
+        "false_positive_rate": 0.07099121996303143,
+        "confusion_matrix": [
+          [
+            16083,
+            1229
+          ],
+          [
+            15052,
+            6790
+          ]
+        ],
+        "roc_auc": 0.6180996219742154,
+        "pr_auc": 0.7200274718814701
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 9,
+      "training_loss": 0.46267318500192095,
+      "client_training_loss": {
+        "finance": 0.4689037217817333,
+        "education": 0.15204949977960291,
+        "general_business": 0.4705513577493846
+      },
+      "evaluation_loss": 1.3048241798411402,
+      "evaluation_metrics": {
+        "accuracy": 0.5798130459212341,
+        "macro_precision": 0.6877021035367703,
+        "macro_recall": 0.617222402137448,
+        "macro_f1": 0.5513373902781458,
+        "phishing_precision": 0.8618421052631579,
+        "phishing_recall": 0.29388334401611577,
+        "phishing_f1": 0.43830658927961763,
+        "false_positive_rate": 0.059438539741219966,
+        "confusion_matrix": [
+          [
+            16283,
+            1029
+          ],
+          [
+            15423,
+            6419
+          ]
+        ],
+        "roc_auc": 0.6124112849681995,
+        "pr_auc": 0.7149862995813444
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    },
+    {
+      "round": 10,
+      "training_loss": 0.46122242035563793,
+      "client_training_loss": {
+        "finance": 0.4672700949404374,
+        "education": 0.14608827151231846,
+        "general_business": 0.46930194520525403
+      },
+      "evaluation_loss": 1.3509253923609337,
+      "evaluation_metrics": {
+        "accuracy": 0.5746283904581907,
+        "macro_precision": 0.6902267966280934,
+        "macro_recall": 0.6132941946665863,
+        "macro_f1": 0.5429568268028702,
+        "phishing_precision": 0.8702355460385439,
+        "phishing_recall": 0.27909532094130574,
+        "phishing_f1": 0.422643602454328,
+        "false_positive_rate": 0.052506931608133085,
+        "confusion_matrix": [
+          [
+            16403,
+            909
+          ],
+          [
+            15746,
+            6096
+          ]
+        ],
+        "roc_auc": 0.6244855838820424,
+        "pr_auc": 0.7243146037099423
+      },
+      "client_sample_counts": {
+        "finance": 28382,
+        "education": 2832,
+        "general_business": 89215
+      }
+    }
+  ],
+  "local_only_comparison": {
+    "finance": {
+      "training_loss": 0.5552694231248643,
+      "evaluation_loss": 0.6583399544906012,
+      "evaluation_metrics": {
+        "accuracy": 0.6441742861521172,
+        "macro_precision": 0.6798038458340017,
+        "macro_recall": 0.6644508452867942,
+        "macro_f1": 0.6406966709552866,
+        "phishing_precision": 0.7938335809806835,
+        "phishing_recall": 0.4891951286512224,
+        "phishing_f1": 0.6053481389156422,
+        "false_positive_rate": 0.16029343807763402,
+        "confusion_matrix": [
+          [
+            14537,
+            2775
+          ],
+          [
+            11157,
+            10685
+          ]
+        ],
+        "roc_auc": 0.7309710597902666,
+        "pr_auc": 0.7784780331136185
+      },
+      "evaluation_source": "shared_source_disjoint_test_partition"
+    },
+    "education": {
+      "training_loss": 0.41692718375200605,
+      "evaluation_loss": 1.0876426059597997,
+      "evaluation_metrics": {
+        "accuracy": 0.4421259641415947,
+        "macro_precision": 0.3877338169310277,
+        "macro_recall": 0.4999651282754773,
+        "macro_f1": 0.3066182227380773,
+        "phishing_precision": 0.3333333333333333,
+        "phishing_recall": 4.578335317278638e-05,
+        "phishing_f1": 9.155413138017853e-05,
+        "false_positive_rate": 0.0001155268022181146,
+        "confusion_matrix": [
+          [
+            17310,
+            2
+          ],
+          [
+            21841,
+            1
+          ]
+        ],
+        "roc_auc": 0.6384726111668053,
+        "pr_auc": 0.687210793533721
+      },
+      "evaluation_source": "shared_source_disjoint_test_partition"
+    },
+    "general_business": {
+      "training_loss": 0.5404617294310882,
+      "evaluation_loss": 0.9113758931079838,
+      "evaluation_metrics": {
+        "accuracy": 0.5133830515400726,
+        "macro_precision": 0.5265721387407473,
+        "macro_recall": 0.5257663036340134,
+        "macro_f1": 0.512342076909699,
+        "phishing_precision": 0.5899503321937689,
+        "phishing_recall": 0.4187345481183042,
+        "phishing_f1": 0.4898112197081269,
+        "false_positive_rate": 0.36720194085027724,
+        "confusion_matrix": [
+          [
+            10955,
+            6357
+          ],
+          [
+            12696,
+            9146
+          ]
+        ],
+        "roc_auc": 0.5814891944833682,
+        "pr_auc": 0.6736018316104319
+      },
+      "evaluation_source": "shared_source_disjoint_test_partition"
+    }
+  },
+  "data": {
+    "client_sample_counts": {
+      "finance": 28382,
+      "education": 2832,
+      "general_business": 89215
+    },
+    "duplicate_rows_removed_by_client": {
+      "finance": 1385,
+      "education": 27,
+      "general_business": 3976
+    },
+    "test_sample_count": 39154,
+    "train_sources_by_client": {
+      "finance": [
+        "Enron.csv"
+      ],
+      "education": [
+        "Ling.csv"
+      ],
+      "general_business": [
+        "Nazario.csv",
+        "Nigerian_Fraud.csv",
+        "SpamAssasin.csv",
+        "phishing_email.csv"
+      ]
+    },
+    "test_sources": [
+      "CEAS_08.csv"
+    ],
+    "label_mapping_sha256": "027b432db0faf8bb8bedcf0aced3af6be282fd6b1083153df452cac81e8522f2",
+    "client_assignment_sha256": "33811b6a2293c73814edfefe54b4386bfb88b5a90d696caebe2e130324ee20f6"
+  }
+}

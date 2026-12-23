@@ -1,0 +1,114 @@
+{
+  "source_status": {
+    "CEAS_08.csv": {
+      "url": "https://web.archive.org/web/20090216191520id_/http://ceas.cc:80/2008/challenge/live_rules.html",
+      "version": "CEAS 2008 challenge",
+      "license": "No explicit dataset license found",
+      "label_status": "CEAS 2008 challenge rules define Ham/Spam classification."
+    },
+    "Ling.csv": {
+      "url": "https://www2.aueb.gr/users/ion/data/lingspam_public.tar.gz",
+      "version": "Ling-Spam readme last updated 2003-07-30",
+      "license": "No clear reusable redistribution license; attribution/use agreement",
+      "label_status": "Ling-Spam readme identifies spmsg files as spam and all other files as legitimate."
+    },
+    "Nazario.csv": {
+      "url": "https://monkey.org/~jose/phishing/README.txt",
+      "version": "Nazario phishing corpus",
+      "license": "CC BY 4.0",
+      "label_status": "Official Nazario README identifies the corpus as hand-classified phishing."
+    },
+    "SpamAssasin.csv": {
+      "url": "https://spamassassin.apache.org/old/publiccorpus/readme.html",
+      "version": "SpamAssassin public corpus",
+      "license": "Copyright remains with original senders; no clear reusable license",
+      "label_status": "SpamAssassin public-corpus README defines spam and ham."
+    }
+  },
+  "phishing_pot": {
+    "commit": "commit 9bd4695f987b79e67d72c3b274aa91458b041b52",
+    "url": "https://github.com/rf-peixoto/phishing_pot",
+    "license": "CC BY-NC 4.0",
+    "classification_counts": {
+      "uncertain": 7313,
+      "spam": 3347,
+      "phishing": 1975,
+      "malware": 143,
+      "fraud": 84
+    },
+    "evidence_counts": {
+      "phishing": 1975,
+      "spam": 3347,
+      "fraud": 84,
+      "malware": 143,
+      "uncertain": 7313
+    },
+    "verified_phishing_count": 1975,
+    "uncertain_count": 7313,
+    "html_parsing": {
+      "emails_with_warnings": 3,
+      "warning_count": 6,
+      "warning_counts_by_type": {
+        "html_parser_failed": 3,
+        "html_parser_fallback_used": 3
+      },
+      "fallback_used_email_count": 3,
+      "extraction_failed_email_count": 0,
+      "message_parse_error_count": 11,
+      "warning_samples": [
+        {
+          "source_file": "sample-7055.eml",
+          "source_sha256": "8c2d84ad48d9516793c2efbbf666fdc799ce6eccf005dcfe7fc92793c086b7b7",
+          "warnings": [
+            "html_parser_failed:html.parser:ParserRejectedMarkup",
+            "html_parser_fallback_used:lxml:primary=ParserRejectedMarkup"
+          ]
+        },
+        {
+          "source_file": "sample-7060.eml",
+          "source_sha256": "0ff39daa2dc0631c872bbb64df1b28933c17785618962f10168c773975871776",
+          "warnings": [
+            "html_parser_failed:html.parser:ParserRejectedMarkup",
+            "html_parser_fallback_used:lxml:primary=ParserRejectedMarkup"
+          ]
+        },
+        {
+          "source_file": "sample-7066.eml",
+          "source_sha256": "b3a9ac0c18f9b77026918fb07f9bdd2643817a257c5bd547259d368384e64b1c",
+          "warnings": [
+            "html_parser_failed:html.parser:ParserRejectedMarkup",
+            "html_parser_fallback_used:lxml:primary=ParserRejectedMarkup"
+          ]
+        }
+      ]
+    },
+    "per_sample_evidence_recorded": true
+  },
+  "e_phish_llm": {
+    "commit": "commit ce620041d56b164d0152c8723ac6d77c5d1f0a94",
+    "url": "https://github.com/pajola/e-phishGen",
+    "license": "CC BY 4.0 for dataset",
+    "original_type_preserved": true,
+    "type_counts": {
+      "0": 8398,
+      "1": 8218
+    },
+    "language_counts": {
+      "it": 2701,
+      "en": 11502,
+      "fr": 12,
+      "de": 2349,
+      "es": 35,
+      "zh-cn": 3,
+      "ja": 2,
+      "da": 4,
+      "no": 3,
+      "sv": 5
+    }
+  },
+  "excluded_sources": {
+    "Enron.csv": "Uncertain label semantics",
+    "Nigerian_Fraud.csv": "Fraud, not verified phishing",
+    "phishing_email.csv": "Derived combined source"
+  }
+}

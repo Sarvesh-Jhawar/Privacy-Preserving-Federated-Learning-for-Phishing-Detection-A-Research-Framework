@@ -1,0 +1,341 @@
+% Privacy-Preserving Multimodal Federated Learning for Robust
+% Detection of AI-Generated Phishing Attacks
+% IEEE conference format, six-page layout target.
+% Final-review revision. Tables/figures are generated from saved experiment
+% artifacts by make_tables.py and make_6page_assets.py; numbers were re-audited
+% by audit_numbers.py (see numeric_audit.json); search log: literature_search_log.json.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\linespread{0.90}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\begin{document}
+
+\title{Toward Privacy-Preserving Multimodal Federated Learning for AI-Generated Phishing Detection: A Review and Research Framework}
+
+\author{
+\IEEEauthorblockN{\textbf{Dr.\ Ramu Kuchipudi}}
+\IEEEauthorblockA{Dept.\ of Information\\Technology\\CBIT (Autonomous)\\Hyderabad, India\\
+{\scriptsize ramukuchipudi\_it@cbit.ac.in}}
+\and
+\IEEEauthorblockN{\textbf{Ayush Kumar Singh}}
+\IEEEauthorblockA{Dept.\ of Information\\Technology\\CBIT (Autonomous)\\Hyderabad, India\\
+{\scriptsize kumarsinghayush151@gmail.com}}
+\and
+\IEEEauthorblockN{\textbf{K.\ H.\ Harsh}}
+\IEEEauthorblockA{Dept.\ of Information\\Technology\\CBIT (Autonomous)\\Hyderabad, India\\
+{\scriptsize harsh06pb@gmail.com}}
+\and
+\IEEEauthorblockN{\textbf{Sarvesh Jhawar}}
+\IEEEauthorblockA{Dept.\ of Information\\Technology\\CBIT (Autonomous)\\Hyderabad, India\\
+{\scriptsize sarveshjhawar0308@gmail.com}}
+}
+
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) make fluent phishing messages inexpensive to produce, while organizations holding valuable email data may be unable to pool it. QFedPhish addresses AI-based phishing detection through a classical, quantum-inspired pipeline that combines federated learning (FL), differential privacy, secure multiparty computation, and Krum aggregation. This paper reviews QFedPhish and related work, proposes a multimodal research framework, and assesses whether available data support a defensible phishing benchmark. The proposed framework highlights a tension: secure aggregation conceals individual client updates, whereas Krum relies on them. We examine a bucketed design and state its conditions without claiming that it is proven. Our dataset assessment finds no available corpus that currently supports a defensible primary phishing benchmark. We therefore evaluate a leakage-controlled generic-spam benchmark of 47,414 emails, with CEAS\_08 as the sole test source, five seeds, and 71 fixed features. The validation-selected Random Forest achieves 94.91\% macro-F1 on validation and 58.45\% on test, while missing 62.84\% of test spam. In all five runs, 55.3\% of test spam messages are missed. These results concern generic spam versus legitimate email, \emph{not} phishing.
+\end{abstract}
+
+\begin{IEEEkeywords}
+phishing detection, AI-based phishing, federated learning, secure aggregation, byzantine robustness, data set validation, source leakage
+\end{IEEEkeywords}
+
+\section{Introduction}
+Phishing targets people, and awkward phrasing once helped filters identify such messages. Large language models (LLMs) can now produce fluent spear-phishing messages at low cost \cite{hazell2023spear,heiding2024devising}, making language quality a less reliable signal. Organizations may also be unable to pool the email data needed for training. Moreover, phishing is not solely a text problem: an attack can combine a convincing message with a deceptive URL, HTML, a spoofed identity, and visual components such as images or QR codes.
+
+\textbf{Federated learning} (FL) allows organizations to train on local email and share model updates rather than pool raw messages \cite{mcmahan2017fedavg}. QFedPhish \cite{qfedphish} applies FL to AI-based phishing detection and serves as our starting point. Moving from simulation toward a more credible evaluation raises three questions: \textbf{RQ1}: What gaps in the QFedPhish pipeline remain unresolved by the available evidence? \textbf{RQ2}: How can the privacy of individual updates be reconciled with Byzantine robustness? \textbf{RQ3}: Do the available corpora support a credible evaluation of phishing detection?
+
+\textbf{Positioning.} This work does not reproduce QFedPhish or claim to present a validated phishing detector. Table~\ref{tab:status} distinguishes reviewed, implemented-and-evaluated, and proposed components. The empirical findings concern generic-spam classification; the available data do not support the phishing evaluation posed in RQ3. The title reflects the research objective, while the evidence presented represents an initial stage toward it.
+
+\textbf{Contributions.} This paper provides (1) a targeted literature search, structured comparison (Section II), and review of QFedPhish and its limitations (Section III); (2) an analysis of the secure-aggregation--Krum conflict and a proposed bucketed composition with explicit conditions (Section V); (3) a dataset-validity assessment and leakage taxonomy covering seven corpora (Section VII); and (4) a leakage-controlled generic-spam benchmark with five seeds and feature ablation, including negative findings (Sections IV and VI).
+
+\section{Related Work and Review Method}
+\textbf{Method.} We searched Crossref (journal articles published from 2017 onward) and arXiv on 20 December 2026 using five queries: Q1, ``federated learning phishing email detection''; Q2, ``AI-generated phishing email detection large language model''; Q3, ``multimodal phishing email detection URL HTML header text''; Q4, ``phishing email dataset source bias leakage evaluation''; and Q5, ``Byzantine-robust secure aggregation federated learning differential privacy''. We screened the first 20 results for each query in each database by relevance, yielding 200 records and 153 unique titles. We included English-language works with accessible abstracts that proposed phishing-email detection methods, applied FL to email phishing detection, or studied Byzantine-robust secure aggregation. We excluded work on websites, URL-only or SMS phishing unless it was essential to our methodology. Six references met these criteria \cite{thapa2023fl,sun2021fedpb,yi2026phfl,yuan2026sahf,craven2026reassess,zhu2026bpflh}. We also cite foundational work on FL, privacy, and robustness referenced by QFedPhish. This single-reviewer scoping search is not a systematic review: relevance ranking provides no guarantee of recall, and QFedPhish was supplied as the base paper rather than identified through the searches. The accompanying search log records the queries and results.
+
+\textbf{Comparison.} Table~\ref{tab:lit} compares the closest works. Entries are drawn from the papers' abstracts or full text; ``n/s'' means that the sources considered do not specify the item. Existing detectors use URL features \cite{sahingoz2019url} or page text \cite{benavides2023nlp}; watermarking \cite{brissett2025watermark} and digital twins \cite{ayodele2025twins} have also been studied for AI-generated phishing. Email-phishing FL has been evaluated with RNN/BERT models \cite{thapa2023fl}, LSTMs \cite{sun2021fedpb}, and heterogeneous clients \cite{yi2026phfl}. Multimodal detection has been studied in a centralized setting \cite{yuan2026sahf}, while privacy-preserving Byzantine-robust FL remains an active research direction \cite{zhu2026bpflh}. Evaluation validity is also important: Craven et al. identified 419 emails (6.81\%) from the public corpus test set in the training data and reported a substantial performance decrease on E-PhishLLM \cite{craven2026reassess}. \textbf{Research gap:} the literature reviewed here does not address multimodal phishing-email representation, privacy, and Byzantine robustness in FL under source-disjoint, leakage-controlled evaluation.
+
+\begin{table*}[t]
+\centering
+\caption{Structured comparison. n/s: not stated in the sources we read. Last two rows are this paper.}
+\label{tab:lit}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.7cm}}
+\toprule
+\textbf{Work} & \textbf{Modality} & \textbf{Learning approach} & \textbf{Privacy mechanism} & \textbf{Evaluation reported} & \textbf{Limitation (for our aims)} \\
+\midrule
+\cite{sahingoz2019url} & URL & Classical ML on URL features & None (centralised) & n/s & URL only \\
+\cite{benavides2023nlp} & Page text & GloVe + recurrent networks & None (centralised) & n/s & No URL, header or layout view \\
+\cite{brissett2025watermark} & Email text & TF-IDF classifiers, watermarking & None (centralised) & n/s & Needs the watermark to survive \\
+\cite{ayodele2025twins} & Email text & BERT, per-user digital twins & n/s & n/s & Needs per-user profiles \\
+\cite{yuan2026sahf} & Body, URL OSINT, landing screenshot, HTML/JS & LLM feature extraction, hierarchical fusion & n/s (centralised) & Public multimodal feature set (abstract) & Not federated; privacy not addressed in abstract \\
+\cite{thapa2023fl} & Email text & RNN, BERT under FL & FL only; DP n/s & Balanced vs.\ asymmetric data, varying organisation counts & Performance varies with organisation count \\
+\cite{sun2021fedpb} & Email text & LSTM, shared word embedding, non-IID FL & FL only; DP n/s & Varying client numbers and distributions; 83\% accuracy & Text only \\
+\cite{yi2026phfl} & Email (modality n/s) & Heterogeneous FL; shared classifier & Data stays local; DP n/s & Diverse sources, imbalanced classes & Robustness n/s \\
+\cite{qfedphish} & Text, metadata & RFF, MPS, MobileViT; FedAvg/FedProx & DP, SMPC, Krum & Four simulated clients; one LLM generator & Single generator; secure-aggregation/Krum combination unclear \\
+\midrule
+This paper (implemented) & 71 fixed features & LR, Random Forest (central) & None & Source-held-out generic spam, 5 seeds & Not phishing; one test source \\
+This paper (proposed) & Five views & Attention fusion, FedProx & DP, bucketed SecAgg & Not evaluated & Not implemented \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{QFedPhish Methodology (Reviewed)}
+\label{sec:qfed}
+This section reviews the main ideas in the base paper \cite{qfedphish}; it does not reproduce its hyperparameters or experiments. ``Quantum-inspired'' refers to classical algorithms that draw on concepts from quantum physics; \emph{no quantum hardware is required}.
+
+\textbf{Data and encoding.} Benign email from Enron \cite{klimt2004enron}, phishing email from Nazario \cite{nazario}, and LLM-generated phishing are represented using digitally encoded text and metadata. \emph{Random Fourier features} (RFF) approximate a Gaussian kernel $k$ with a finite-dimensional mapping. The random frequencies and phase offsets are sampled as $\omega_i\sim\mathcal{N}(0,\sigma^{-2}\mathbf{I})$ and $b_i\sim\mathcal{U}[0,2\pi]$ \cite{rahimi2007rff}:
+\begin{equation}
+\begin{aligned}
+z(x) &= \sqrt{\tfrac{2}{D}}\left[\cos\left(\omega_i^{\top}x+b_i\right)\right]_{i=1}^{D},\\
+\mathbb{E}_{\omega,b}\!\left[z(x)^{\top}z(x')\right] &= k(x,x').
+\end{aligned}
+\label{eq:rff}
+\end{equation}
+A \emph{matrix product state} (MPS) represents a tensor as a chain of smaller cores \cite{oseledets2011tt}:
+\begin{equation}
+\mathcal{T}_{i_1\cdots i_N}=A^{(1)}[i_1]A^{(2)}[i_2]\cdots A^{(N)}[i_N],
+\label{eq:mps}
+\end{equation}
+where $A^{(n)}[i_n]\in\mathbb{R}^{\chi_{n-1}\times\chi_n}$ and $\chi_0=\chi_N=1$. With local dimension $d$ and bond dimension $\chi$, this representation stores $O(Nd\chi^2)$ parameters rather than $d^N$. Contracting the chain with a tensor-product feature map yields a tensor-network classifier \cite{stoudenmire2016tn}. QFedPhish uses an MPS-like contraction to combine the RFF encodings of text and metadata into a single vector.
+
+\textbf{Classifier and loss.} The concatenated representation feeds a MobileViT-based network \cite{mehta2022mobilevit} trained with the composite loss $\mathcal{L}=\mathcal{L}_{\text{CE}}+\lambda\mathcal{L}_{\text{ctr}}$. The contrastive term encourages embeddings from the same class to be closer; the base paper does not isolate its effect.
+
+\textbf{Federation, privacy, and robustness.} FedAvg aggregates client models using their sample counts, $w^{t+1}=\sum_k (n_k/n)\,w_k^{t+1}$. FedProx adds the proximal term $\tfrac{\mu}{2}\lVert w-w^t\rVert^2$ to each client's loss \cite{li2020fedprox}; clients may have non-IID data. For differential privacy (DP), gradients are clipped to norm $C$ and Gaussian noise with variance $\sigma^2 C^2$ is added to each gradient; an accountant estimates $(\varepsilon,\delta)$ \cite{abadi2016dpsgd,mironov2017rdp}. Secure multiparty computation (SMPC) lets the server learn only the sum of masked gradients \cite{bonawitz2017secagg}. Krum addresses up to $f$ Byzantine clients among $n$ by computing $s(i)=\sum_{j\in\mathcal{N}_i}\lVert\Delta_i-\Delta_j\rVert^2$ over the $n-f-2$ nearest gradients and selecting the gradient with the minimum score; it requires $n\ge 2f+3$ \cite{blanchard2017krum}.
+
+\textbf{Evidence gaps (RQ1).} QFedPhish uses text and metadata, not images, HTML, or other media. It evaluates attacks generated by one LLM; obfuscated variants are not evaluated. Its four clients are simulated on one computer. The paper also does not fully explain how it combines secure aggregation, which hides individual updates, with Krum, which relies on distances between those updates (Section~V).
+\section{Implementation Status and Methodology}
+\label{sec:impl}
+\textbf{Status.} Table~\ref{tab:status} summarizes the implementation based on the source code. The repository does not implement RFF, MPS, MobileViT, DP noise, secure aggregation, or Krum. Its federated-learning README also states that FedAvg/FedProx provides no privacy protection.
+
+\begin{table}[t]
+\centering
+\caption{Component status. ``Evaluated'': measured results are in this paper.}
+\label{tab:status}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.7cm}}
+\toprule
+\textbf{Component} & \textbf{Status} \\
+\midrule
+71 features (47 TF-IDF, 24 numeric/binary: 7 text, 10 URL, 5 HTML, 2 sender) & Implemented; \textbf{evaluated} (generic spam only) \\
+Logistic Regression and Random Forest & Implemented; \textbf{evaluated} \\
+PyTorch MLP (71--64--32--2); FedAvg/FedProx, 3 clients, prototype API/React & Implemented; \textbf{not validated} (previous experiments with legacy labeling and a simulated client split; discarded) \\
+RFF, MPS, MobileViT, Differential Privacy, Secure Aggregation, Krum & \textbf{Not implemented} \\
+Multi-view encoders, attention fusion, bucketing & \textbf{Proposed} (Section~V) \\
+AI-generated phishing detection & \textbf{Not evaluated} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Benchmark.} Each source supplies legitimate-versus-generic-spam labels; label 1 is never treated as phishing. Duplicate clusters were formed using identical normalized emails, shared 200-character fingerprints, and SimHash with a Hamming distance of 3. Each cluster remains within one split. Exact duplicates were reduced to one deterministic email; 408 removals were logged, with no label conflicts. Ling-Spam and SpamAssassin supply the training and validation data, while CEAS\_08 is the sole test source. The readiness gate found no exact, fingerprint, or SimHash overlap across splits (manifest SHA-256 prefix: \texttt{c5d944d5f65b}). The splits contain 6,924 training emails (5,191 legitimate and 1,733 spam; Ling-Spam and SpamAssassin), 1,732 validation emails (1,297 legitimate and 435 spam; the same sources), and 38,758 test emails (17,280 legitimate and 21,478 spam; CEAS\_08), for 47,414 emails in total.
+
+\textbf{Protocol.} Logistic Regression (\texttt{max\_iter}=1000, balanced weights) and Random Forest (100 trees, depth 30, minimum leaf size 2, and balanced-subsample weights) were trained on the training split using seeds 42--46. Features and numerical transformations were fixed; no preprocessing parameters were fitted on any split. Validation selected the model with the highest mean validation macro-F1. The test split was used only for the final evaluation at threshold 0.5. Spam is the positive class. Results are reported as means and standard deviations across seeds.
+
+\section{Proposed Extension: Bucketed Secure Aggregation (Not Implemented)}
+\label{sec:prop}
+\textbf{Conflict of visibility (RQ2).} Secure aggregation reveals only the sum $\sum_{k}\hat\Delta_k$, whereas Krum computes pairwise distances $\lVert\hat\Delta_i-\hat\Delta_j\rVert$ and therefore requires access to individual updates. Applying Krum after secure aggregation is impossible because those updates are no longer available. Applying it before secure aggregation exposes the updates that secure aggregation is intended to conceal.
+
+\textbf{Composition under the proposed scheme.} Following the bucketing approach for heterogeneous data \cite{karimireddy2022bucketing}, the server randomly partitions the $K'$ clients into $B=\lfloor K'/s\rfloor$ buckets of size $s\ge2$. It performs secure aggregation within each bucket \cite{bonawitz2017secagg}, then applies a robust function $\mathcal{R}$ (trimmed mean \cite{yin2018byzantine}, Krum, or geometric median) to the bucket averages $\tilde\Delta_b$:
+\begin{equation}
+w^{t+1}=w^t+\eta_g\,\mathcal{R}(\tilde\Delta_1,\dots,\tilde\Delta_B).
+\label{eq:agg}
+\end{equation}
+Each client clips its update to norm $C$ and adds Gaussian noise with variance $\sigma^2C^2/s$ per coordinate. The noise summed within a bucket then has variance $\sigma^2C^2$, corresponding to a Gaussian mechanism with noise scale $\sigma$ on the sum. Because $\mathcal{R}$ operates only as post-processing on bucket sums, the result remains $(\varepsilon,\delta)$-differentially private, provided that bucket assignments are data-independent and enough clients in each bucket remain connected and do not collude.
+
+\textbf{Conditions and costs.} (i) \emph{Malicious-client impact:} A single malicious client can spoil an entire bucket. Thus, $f$ malicious clients can spoil up to $f$ buckets. Krum on bucket means requires $B\ge2f+3$, or equivalently $s\le K'/(2f+3)$. For $K'=30$ and $f=3$, this gives $s\le3$; unbucketed Krum could tolerate $f=13$ but would reveal individual updates. (ii) \emph{Independent additive noise:} Independent noise in two honest bucket means gives an expected squared distance of $2d\sigma^2C^2/s^2$ across $d$ trainable parameters. This noise may obscure the distances Krum uses to rank clients, an issue that remains open for investigation. (iii) \emph{Potential advantage:} Averaging $s$ honest updates may reduce variance and the non-IID distance between bucket means \cite{karimireddy2022bucketing}.
+
+\textbf{Novelty and scope.} Bucketing, secure aggregation, DP, and privacy-preserving Byzantine-robust FL \cite{zhu2026bpflh} are established techniques; this paper does not propose a new aggregation method. Instead, it highlights the issue in QFedPhish-like pipelines, states conditions for a bucketed composition, and combines this proposal with multi-view encoders for text, URLs (including QR-code payloads), HTML, sender metadata, and rendered images \cite{sanh2019distilbert,mehta2022mobilevit}. Attention with modality dropout would allow clients with missing views to contribute: $z=\sum_{m\in\mathcal{A}(x)}\alpha_me_m$, where $\alpha=\operatorname{softmax}_{m\in\mathcal{A}(x)}(v^{\top}\tanh(W_ae_m))$. These components have not been implemented or tested, and none of the reported results relies on them. The 71 fixed features are used in the experiments in place of the proposed encoders, but do not implement those encoders.
+
+\section{Initial Results: Classification of Generic Spam}
+\label{sec:results}
+\textbf{All results concern generic spam versus legitimate email. They do not measure phishing detection, AI-generated phishing detection, FL, privacy, or robustness.} Values are percentages and are reported as the mean $\pm$ standard deviation across five seeds.
+
+\textbf{Baselines.} Table~\ref{tab:base} and Fig.~\ref{fig:res}(a) show that Random Forest outperforms Logistic Regression on all reported measures, particularly in ranking performance (ROC-AUC: 82.80\% versus 69.20\%). At threshold 0.5, however, both classifiers have low spam recall: 33.07\% for Logistic Regression and 37.16\% for Random Forest. Thus, most CEAS\_08 spam messages are classified as legitimate. Spam precision is higher (76.07\% and 79.63\%, respectively), while the false-positive rates range from 11.81\% to 12.93\%. Across seeds, the Random Forest confusion matrices contain 15,177--15,316 true negatives (TN), 1,964--2,103 false positives (FP), 13,132--13,687 false negatives (FN), and 7,791--8,346 true positives (TP).
+
+\emph{Error occurrences versus distinct emails.} The five Random Forest runs produce 67,487 false-negative occurrences in total; this is a count across runs, not a count of distinct emails. Across the saved models, 14,662 unique test-spam emails were missed in at least one run, and 11,882 (55.3\%) were missed in all five. The corresponding false-positive counts are 2,613 unique legitimate emails incorrectly flagged in at least one run and 1,567 flagged in all five. Because CEAS\_08 contains near-duplicate clusters, these emails are not all independent: the 11,882 false negatives belong to 8,080 unique duplicate clusters, and the 14,662 belong to 10,685.
+
+\begin{table}[t]
+\centering
+\caption{Baselines, 71 features, CEAS\_08 test (\%, mean $\pm$ SD, five seeds).}
+\label{tab:base}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{Logistic Regression} & \textbf{Random Forest} \\
+\midrule
+\input{generated/tab_baselines.tex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Feature ablation (CEAS\_08 test, \%, mean $\pm$ sample SD, seeds 42--46); Val.\ is mean validation macro-F1. $^\dagger$Selected by validation.}
+\label{tab:abl}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrcccccccc}
+\toprule
+\textbf{Features} & \textbf{Model} & $k$ & \textbf{Val.\ F1$_\text{mac}$} & \textbf{Acc.} & \textbf{F1$_\text{mac}$} & \textbf{Spam F1} & \textbf{Spam rec.} & \textbf{ROC-AUC} & \textbf{PR-AUC} \\
+\midrule
+\input{generated/tab6_ablation.tex}\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig6_results.pdf}
+\caption{(a) Baseline results on CEAS\_08 test set. (b) Feature importance analysis via random forest. (c) Comparison of validation and test set macro-F1 scores for six classifiers. Error bars: standard deviation (0 for LR). Mac: macro; Spam: spam class; ROC, PR: AUCs. All plots are made using saved artifacts.}
+\label{fig:res}
+\end{figure*}
+
+\textbf{Feature ablation.} Table~\ref{tab:abl} compares 47 lexical (text-only) features, 24 numeric/binary features, and their 71-feature union; runtime checks and tests verified that the configurations have no overlapping columns. For Random Forest, the numeric/binary configuration performs best at the fixed threshold on accuracy (63.69\%), macro-F1 (63.44\%), spam F1 (60.48\%), and spam recall (50.24\%). The full feature set performs best on ROC-AUC (82.80\%) and PR-AUC (81.34\%). Adding lexical features raises validation macro-F1 by 4.37 points, from 90.54\% to 94.91\%, but lowers test macro-F1 by 4.99 points and spam recall by 13.08 points; it raises ROC-AUC by 8.39 points. Logistic Regression shows the same direction of change for these comparisons. Text-only features have near-random ranking performance (ROC-AUC: 60.94\%).
+
+\textbf{Validation-to-test gap.} Validation selected the full-feature Random Forest, with a validation macro-F1 of 94.91\%. Its test macro-F1 is 58.45\%, a decline of 36.46 points. Across all configurations and models, validation-to-test macro-F1 gaps range from 25 to 42 points (Fig.~\ref{fig:res}c). On the test set, the numeric-only Random Forest achieves a higher macro-F1 (63.44\%) than the validation-selected full-feature model.
+
+\textbf{Thresholds (exploratory).} Thresholds were selected using validation data only by maximizing spam F1, then evaluated on the saved models. These thresholds did not transfer reliably to the test set. For Random Forest, test spam F1 was 55.29\% (SD 9.88), compared with 50.67\% (SD 1.00) at threshold 0.5. Seed-specific test spam F1 ranged from 72.20\% (seed 43; threshold 0.4311) to 46.51\% (seed 46; threshold 0.5263). Logistic Regression test spam F1 decreased to 40.68\%.
+
+\textbf{Dataset validity assessment (RQ3).}
+\label{sec:validity}
+Reliable evaluation requires labels, sources, and splits that do not enable shortcuts. We assess six criteria: (V1) whether label provenance is documented by the source; (V2) whether each source contains all relevant classes; (V3) whether test sources are distinct from training sources; (V4) whether duplicates and variants are grouped within splits; (V5) whether modalities are comparably available across classes; and (V6) whether reuse rights are documented. Table~\ref{tab:data} applies these criteria to the corpora we possess or reviewed.
+
+\begin{table*}[t]
+\centering
+\caption{Validity checks for the phishing research goal. $\checkmark$: supported by the evidence reviewed; $\times$: not met; ?: not determined. Counts are raw rows. For CEAS\_08, Ling-Spam, and SpamAssassin, V1--V2 refer to generic spam/ham labels, and V3--V4 refer to the generic-spam benchmark split; none establishes phishing validity.}
+\label{tab:data}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.95cm}rcccccc>{\raggedright\arraybackslash}p{8.7cm}}
+\toprule
+\textbf{Source} & \textbf{Rows} & \textbf{V1} & \textbf{V2} & \textbf{V3} & \textbf{V4} & \textbf{V5} & \textbf{V6} & \textbf{Role and evidence} \\
+\midrule
+Nazario \cite{nazario} & 1,565 & $\checkmark$ & $\times$ & ? & ? & ? & ? & Phishing positives only; no matched legitimate class; exploratory use \\
+CEAS\_08 & 39,154 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & ? & ? & Generic spam/ham, not phishing; sole test source in Section~VI \\
+Ling-Spam \cite{androutsopoulos2000ling} & 2,859 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & ? & ? & Generic spam/ham; training and validation source in Section~VI \\
+SpamAssassin \cite{spamassassin} & 5,809 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & ? & ? & Generic spam/ham; training and validation source in Section~VI \\
+PhishingPot \cite{phishingpot} & 12,862 & $\times$ & $\times$ & ? & ? & $\times$ & $\checkmark$ & 1,975 rule-based candidates; 100-item human review pending; CC BY-NC \\
+E-PhishLLM \cite{ephishgen} & 16,616 & $\checkmark$ & $\checkmark$ & ? & ? & ? & ? & Source-provided labels; one corpus with no held-out generator; external evaluation only \\
+PhishPLENS \cite{phishplens} & 787 (not acquired) & ? & $\checkmark$ & ? & ? & ? & $\checkmark$ & Reported counts: 386 phishing, 142 spam, and 259 legitimate; annotation procedure, per-channel counts, source-family and duplicate/variant identifiers, and consent basis remain unverified; conditional use \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Why it matters.} In an earlier phishing-labeled experiment, each source contained only one class: phishing from Nazario or PhishingPot and legitimate email from Ling-Spam, SpamAssassin, or CEAS\_08. Source and class were therefore confounded, and modality availability could reveal the source. HTML appeared in 1,945 of 1,975 PhishingPot phishing samples but only 6 of 17,312 CEAS\_08 legitimate samples. Reply-To appeared in 392 PhishingPot samples and in none of the CEAS\_08 legitimate samples. A classifier could consequently learn dataset identity rather than phishing characteristics; our readiness gate excludes this setup. Random row-level splits would introduce a further risk because near-duplicate messages could cross split boundaries. The original CEAS\_08 test partition contains more than a million SimHash near-duplicate pairs, consistent with the overlap reported by Craven et al. \cite{craven2026reassess}. Source-disjoint evaluation tests transfer across sources, a different question from within-source accuracy; the generic-spam experiment in Section~VI illustrates this distinction.
+
+\textbf{PhishPLENS.} PhishPLENS \cite{phishplens} is the most promising candidate reviewed here (787 emails: 386 phishing, 142 spam, and 259 legitimate; CC BY 4.0; sanitized \texttt{.eml} files). However, we could not verify its labeling or adjudication procedure, class counts by collection channel, source-family identifiers, fields retained after sanitization, or consent basis; we also found no associated paper. We therefore consider it conditionally suitable, pending clarification from the authors. E-PhishLLM labels are provided by the source and are not independently human-adjudicated.
+
+\textbf{Discussion and threats to validity.}
+\textbf{Validation-to-test gap.} The large gap is not explained by detected duplicate leakage: the readiness gate found no cross-split overlap, and each of the 37 duplicate elements identified across training and validation was retained in only one split. In-source validation optimism is a more plausible explanation because the validation and training sets share sources. The results are also consistent with a difference in lexical characteristics: spam missed across the Random Forest runs averaged about 1,043 characters and 401 URL characters, compared with 383 characters and 12 URL characters for spam detected in all runs. The word ``click'' appeared in 0.8\% of the missed messages and 39.4\% of the messages detected in all runs; these values were recomputed from saved models. The data also have a class-prevalence shift: spam accounts for 25\% of training data and 55.4\% of test data, although class weighting partly addresses this imbalance.
+
+\textbf{Low spam recall.} The recall shortfall is systematic rather than attributable only to seed variation: all five Random Forest runs miss 55.3\% of test spam, and false negatives outnumber false positives by more than six to one. The ROC-AUC of 82.80\% indicates useful ranking performance, but the score scale does not transfer reliably and validation-selected thresholds are unstable. One hypothesis is that lexical features alter score calibration without preserving fixed-threshold performance; testing this would require calibration with labeled examples.
+
+\textbf{Implication.} Model selection using in-source validation can be misleading: here, the validation-selected model's test macro-F1 was about 36 points lower than its validation macro-F1. QFedPhish-style systems should therefore be selected and evaluated using out-of-source data. Our findings are limited to a leakage-controlled generic-spam pipeline, weak cross-source transfer of simple fixed features, and differing feature behavior under ranking and fixed-threshold evaluation. They provide no evidence for claims about phishing, synthetic text, modality benefits, FL, privacy, or robustness.
+
+\textbf{Threats to validity.} \emph{Construct:} The task is generic spam classification, not phishing detection. \emph{External:} A single held-out source cannot establish generalization across multiple datasets. \emph{Internal:} Logistic Regression results are identical across seeds, so those runs are not independent replications; confidence intervals and statistical tests were not computed, and validation contains only 1,732 emails. \emph{Reproducibility:} Saved experiment artifacts do not contain example-level predictions or timing logs. Error analysis and threshold calculations were recomputed from saved models; we therefore make no timing claims. \emph{Rights:} Some upstream reuse conditions remain unresolved. \emph{Federated evaluation:} Earlier experiments used outdated labels and a synthetic client split and are not reported here. \emph{Review:} The literature search was conducted by one reviewer and was not systematic.
+
+\section{Future Work and Conclusion}
+The following work remains incomplete. (1) Identify at least four independent source families containing both phishing and legitimate email—three for clients and a fourth held-out test source—by clarifying PhishPLENS with its authors, verifying additional corpora, and conducting human review of a PhishingPot sample. (2) Repeat the centralized evaluation described in Section~IV on this benchmark and report confidence intervals. (3) Evaluate local-only training, FedAvg, and FedProx on the same manifests, and reimplement QFedPhish. (4) Add clipping, noise, a privacy accountant, and bucketed aggregation; then test Krum on noisy bucket means against label-flip, sign-flip, scaling, and backdoor clients. (5) Implement the multi-view encoders and hold out entire generators before making claims about unseen-LLM generalization. None of the hypotheses—that images, QR codes, or HTML help with low-text emails; that multimodal models generalize better to unseen generators; or that bucketing outperforms unbucketed Krum under non-IID data—has been verified.
+
+This paper reviewed QFedPhish, described the conflict between secure aggregation and Krum, and outlined a bucketed composition as a proposed approach. The dataset assessment found that the available data do not support a defensible phishing-detection evaluation. Experimental findings are limited to generic-spam classification, where spam recall is low and validation-to-test macro-F1 differs by 36.46 points.
+
+\textbf{Ethics and use of AI tools.} This work is defensive; no phishing content was produced or distributed. Generative AI tools were used to assist with text and analytical scripts. Tables and figures were generated by applying scripts to saved artifacts, and the authors are responsible for the paper's content.
+
+{\footnotesize
+\setlength{\itemsep}{0pt}
+\renewcommand{\baselinestretch}{0.93}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+
+\bibitem{qfedphish} A. Malik and S. M. Qaisar, ``QFedPhish: A quantum-inspired federated learning framework to detect AI-based phishing attacks,'' \emph{IEEE Trans. Consumer Electronics}, vol. 72, no. 1, pp. 211--222, Feb. 2026.
+
+\bibitem{hazell2023spear} J. Hazell, ``Spear phishing with large language models,'' arXiv:2305.06972, 2023.
+
+\bibitem{heiding2024devising} F. Heiding \emph{et al.}, ``Devising and detecting phishing emails using large language models,'' \emph{IEEE Access}, vol. 12, pp. 42131--42146, 2024.
+
+\bibitem{sahingoz2019url} O. K. Sahingoz \emph{et al.}, ``Machine learning based phishing detection from URLs,'' \emph{Expert Syst. Appl.}, vol. 117, pp. 345--357, 2019.
+
+\bibitem{benavides2023nlp} E. Benavides-Astudillo \emph{et al.}, ``A phishing-attack-detection model using natural language processing and deep learning,'' \emph{Appl. Sci.}, vol. 13, no. 9, Art. 5275, 2023.
+
+\bibitem{brissett2025watermark} A. Brissett and J. Wall, ``Machine learning and watermarking for accurate detection of AI generated phishing emails,'' \emph{Electronics}, vol. 14, no. 13, Art. 2611, 2025.
+
+\bibitem{ayodele2025twins} T. Ayodele, J. Andritsch, and D. Olabanji, ``Detection and prevention of generative AI email phishing attacks using digital twins,'' in \emph{Lecture Notes in Networks and Systems}. Springer, 2025, pp. 658--676.
+
+\bibitem{thapa2023fl} C. Thapa \emph{et al.}, ``Evaluation of federated learning in phishing email detection,'' \emph{Sensors}, vol. 23, no. 9, Art. 4346, 2023.
+
+\bibitem{sun2021fedpb} Y. Sun, N. Chong, and H. Ochiai, ``Federated Phish Bowl: LSTM-based decentralized phishing email detection,'' arXiv:2110.06025, 2021.
+
+\bibitem{yi2026phfl} X. Yi, L. Li, J. Zhang, and Z. Jia, ``Heterogeneous federated learning for imbalanced phishing email detection,'' \emph{Cybersecurity}, vol. 9, no. 1, Art. 10, 2026.
+
+\bibitem{yuan2026sahf} X. Yuan, J. Wang, T. Yan, and F. Qi, ``LLM-based multimodal feature extraction and hierarchical fusion for phishing email detection,'' \emph{Electronics}, vol. 15, no. 2, 2026.
+
+\bibitem{craven2026reassess} B. Craven, M. Chano, and T. Hayajneh, ``Reassessing machine learning for phishing email detection: Data leakage, cross-dataset performance, and false positives,'' \emph{Future Internet}, vol. 18, no. 12, Art. 653, 2026.
+
+\bibitem{zhu2026bpflh} G. Zhu \emph{et al.}, ``BPFLH: Byzantine-robust privacy-preserving federated learning for heterogeneous data,'' \emph{IEEE Trans. Dependable Secure Comput.}, vol. 23, no. 3, pp. 6103--6118, 2026.
+
+\bibitem{mcmahan2017fedavg} B. McMahan \emph{et al.}, ``Communication-efficient learning of deep networks from decentralized data,'' in \emph{Proc. AISTATS}, 2017, pp. 1273--1282.
+
+\bibitem{li2020fedprox} T. Li \emph{et al.}, ``Federated optimization in heterogeneous networks,'' in \emph{Proc. MLSys}, vol. 2, 2020, pp. 429--450.
+
+\bibitem{bonawitz2017secagg} K. Bonawitz \emph{et al.}, ``Practical secure aggregation for privacy-preserving machine learning,'' in \emph{Proc. ACM CCS}, 2017, pp. 1175--1191.
+
+\bibitem{abadi2016dpsgd} M. Abadi \emph{et al.}, ``Deep learning with differential privacy,'' in \emph{Proc. ACM CCS}, 2016, pp. 308--318.
+
+\bibitem{mironov2017rdp} I. Mironov, ``R\'enyi differential privacy,'' in \emph{Proc. IEEE CSF}, 2017, pp. 263--275.
+
+\bibitem{blanchard2017krum} P. Blanchard \emph{et al.}, ``Machine learning with adversaries: Byzantine tolerant gradient descent,'' in \emph{Proc. NeurIPS}, vol. 30, 2017.
+
+\bibitem{yin2018byzantine} D. Yin, Y. Chen, K. Ramchandran, and P. Bartlett, ``Byzantine-robust distributed learning: Towards optimal statistical rates,'' in \emph{Proc. ICML}, 2018, pp. 5650--5659.
+
+\bibitem{karimireddy2022bucketing} S. P. Karimireddy, L. He, and M. Jaggi, ``Byzantine-robust learning on heterogeneous datasets via bucketing,'' in \emph{Proc. ICLR}, 2022.
+
+\bibitem{sanh2019distilbert} V. Sanh \emph{et al.}, ``DistilBERT, a distilled version of BERT: Smaller, faster, cheaper and lighter,'' arXiv:1910.01108, 2019.
+
+\bibitem{mehta2022mobilevit} S. Mehta and M. Rastegari, ``MobileViT: Light-weight, general-purpose, and mobile-friendly vision transformer,'' in \emph{Proc. ICLR}, 2022.
+
+\bibitem{rahimi2007rff} A. Rahimi and B. Recht, ``Random features for large-scale kernel machines,'' in \emph{Proc. NeurIPS}, vol. 20, 2007, pp. 1177--1184.
+
+\bibitem{oseledets2011tt} I. V. Oseledets, ``Tensor-train decomposition,'' \emph{SIAM J. Sci. Comput.}, vol. 33, no. 5, pp. 2295--2317, 2011.
+
+\bibitem{stoudenmire2016tn} E. M. Stoudenmire and D. J. Schwab, ``Supervised learning with quantum-inspired tensor networks,'' in \emph{Proc. NeurIPS}, vol. 29, 2016.
+
+\bibitem{klimt2004enron} B. Klimt and Y. Yang, ``The Enron corpus: A new dataset for email classification research,'' in \emph{Proc. ECML}, 2004, pp. 217--226.
+
+\bibitem{nazario} J. Nazario, ``The online phishing corpus.'' [Online]. Available: \url{https://monkey.org/~jose/phishing/}
+
+\bibitem{androutsopoulos2000ling} I. Androutsopoulos \emph{et al.}, ``An evaluation of Naive Bayesian anti-spam filtering,'' arXiv:cs/0006013, 2000.
+
+\bibitem{spamassassin} Apache SpamAssassin, ``SpamAssassin public corpus.'' [Online]. Available: \url{https://spamassassin.apache.org/old/publiccorpus/}
+
+\bibitem{phishingpot} ``phishing\_pot,'' GitHub repository rf-peixoto/phishing\_pot. [Online]. Available: \url{https://github.com/rf-peixoto/phishing_pot}
+
+\bibitem{ephishgen} ``e-phishGen (E-PhishLLM dataset),'' GitHub repository pajola/e-phishGen, commit ce62004. [Online]. Available: \url{https://github.com/pajola/e-phishGen}
+
+\bibitem{phishplens} A. Rz\k{a}ca, W. Matuszy\'nski, \L. Faber, and K. Faber, ``PhishPLENS---Polish-English university phishing email dataset with explainability annotations,'' Zenodo, v1.0, 2026, doi:10.5281/zenodo.23579138.
+
+\end{thebibliography}
+}
+
+\end{document}

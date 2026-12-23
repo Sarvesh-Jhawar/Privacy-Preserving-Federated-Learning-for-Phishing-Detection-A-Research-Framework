@@ -1,0 +1,8 @@
+source,status,current_raw_1_mapping,evidence_url,action
+CEAS_08.csv,pending_original_documentation,phishing,,Do not claim phishing-specific semantics until original CEAS label documentation is verified.
+Enron.csv,original_corpus_not_phishing_labelled,phishing,https://www.cs.cmu.edu/~enron/,Keep label 0 as a legitimate candidate only after exact transformed-file provenance is documented; do not use label 1 as phishing without source-specific documentation.
+Ling.csv,pending_original_documentation,phishing,,Verify original Ling-Spam documentation before using raw label 1 as phishing.
+Nazario.csv,phishing_positive_candidate,phishing,https://monkey.org/~jose/phishing/README.txt,Use only as a historical human-phishing positive source; it is a personal-inbox corpus and not exhaustive.
+Nigerian_Fraud.csv,fraud_candidate_pending,phishing,,"Verify original source documentation; raw examples appear fraud-like, but this is not proof of phishing semantics."
+SpamAssasin.csv,generic_spam_ham,phishing,https://spamassassin.apache.org/old/publiccorpus/readme.html,Use as generic spam/ham only. Do not use raw label 1 as phishing-specific.
+phishing_email.csv,derived_combined,phishing,https://www.kaggle.com/api/v1/datasets/view/naserabdullahalam/phishing-email-dataset,Do not use this derived file to establish source-specific label semantics.

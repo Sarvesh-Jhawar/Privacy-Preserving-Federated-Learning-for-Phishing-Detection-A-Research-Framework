@@ -1,0 +1,248 @@
+{
+  "test_rows": 38758,
+  "test_spam": 21478,
+  "val_rows": 1732,
+  "confusion_matches_saved": {
+    "logistic_regression_42": true,
+    "random_forest_42": true,
+    "logistic_regression_43": true,
+    "random_forest_43": true,
+    "logistic_regression_44": true,
+    "random_forest_44": true,
+    "logistic_regression_45": true,
+    "random_forest_45": true,
+    "logistic_regression_46": true,
+    "random_forest_46": true
+  },
+  "rf_errors": {
+    "per_seed_fn": [
+      13132,
+      13521,
+      13687,
+      13590,
+      13557
+    ],
+    "per_seed_fp": [
+      2039,
+      2103,
+      2031,
+      1964,
+      2070
+    ],
+    "sum_of_per_seed_fn_occurrences": 67487,
+    "fn_in_all_five_runs_unique_records": 11882,
+    "fn_in_at_least_one_run_unique_records": 14662,
+    "fp_in_all_five_runs_unique_records": 1567,
+    "fp_in_at_least_one_run_unique_records": 2613,
+    "unique_benchmark_record_ids_in_fn_all": 11882,
+    "distinct_duplicate_components_in_fn_all": 8080,
+    "distinct_duplicate_components_in_fn_any": 10685,
+    "fn_all_share_of_test_spam": 0.5532172455535898
+  },
+  "error_feature_stats": {
+    "fn_any_union": {
+      "n": 14662,
+      "mean_text_chars": 1043.0306915836857,
+      "mean_url_chars": 400.56042831810123,
+      "mean_words": 168.67787477833855
+    },
+    "spam_caught_in_all_runs": {
+      "n": 6816,
+      "mean_text_chars": 382.8917253521127,
+      "mean_url_chars": 12.026848591549296,
+      "mean_words": 67.94542253521126
+    },
+    "click_share_fn_any": 0.00791160823898513,
+    "click_share_spam_caught_all": 0.3937793427230047
+  },
+  "thresholds": {
+    "logistic_regression_42": {
+      "threshold": 0.6128285369092328,
+      "val_spam_f1": 0.8421052631578947,
+      "test_acc": 0.5562980545951803,
+      "test_spam_precision": 0.7849061626514042,
+      "test_spam_recall": 0.27456001489896636,
+      "test_spam_f1": 0.40681590838536097,
+      "confusion": [
+        [
+          15664,
+          1616
+        ],
+        [
+          15581,
+          5897
+        ]
+      ]
+    },
+    "random_forest_42": {
+      "threshold": 0.4908780151381213,
+      "val_spam_f1": 0.9344262295081968,
+      "test_acc": 0.6173177150523763,
+      "test_spam_precision": 0.8036921952111131,
+      "test_spam_recall": 0.4094422199459912,
+      "test_spam_f1": 0.5425046267735965,
+      "confusion": [
+        [
+          15132,
+          2148
+        ],
+        [
+          12684,
+          8794
+        ]
+      ]
+    },
+    "logistic_regression_43": {
+      "threshold": 0.6128285369092328,
+      "val_spam_f1": 0.8421052631578947,
+      "test_acc": 0.5562980545951803,
+      "test_spam_precision": 0.7849061626514042,
+      "test_spam_recall": 0.27456001489896636,
+      "test_spam_f1": 0.40681590838536097,
+      "confusion": [
+        [
+          15664,
+          1616
+        ],
+        [
+          15581,
+          5897
+        ]
+      ]
+    },
+    "random_forest_43": {
+      "threshold": 0.4311019640956403,
+      "val_spam_f1": 0.9223744292237444,
+      "test_acc": 0.724934207131431,
+      "test_spam_precision": 0.8205416938303799,
+      "test_spam_recall": 0.6446130924667102,
+      "test_spam_f1": 0.7220150713149592,
+      "confusion": [
+        [
+          14252,
+          3028
+        ],
+        [
+          7633,
+          13845
+        ]
+      ]
+    },
+    "logistic_regression_44": {
+      "threshold": 0.6128285369092328,
+      "val_spam_f1": 0.8421052631578947,
+      "test_acc": 0.5562980545951803,
+      "test_spam_precision": 0.7849061626514042,
+      "test_spam_recall": 0.27456001489896636,
+      "test_spam_f1": 0.40681590838536097,
+      "confusion": [
+        [
+          15664,
+          1616
+        ],
+        [
+          15581,
+          5897
+        ]
+      ]
+    },
+    "random_forest_44": {
+      "threshold": 0.47676721262676236,
+      "val_spam_f1": 0.9284876905041032,
+      "test_acc": 0.6054749987099437,
+      "test_spam_precision": 0.7875267218142951,
+      "test_spam_recall": 0.3944966942918335,
+      "test_spam_f1": 0.5256692620281044,
+      "confusion": [
+        [
+          14994,
+          2286
+        ],
+        [
+          13005,
+          8473
+        ]
+      ]
+    },
+    "logistic_regression_45": {
+      "threshold": 0.6128285369092328,
+      "val_spam_f1": 0.8421052631578947,
+      "test_acc": 0.5562980545951803,
+      "test_spam_precision": 0.7849061626514042,
+      "test_spam_recall": 0.27456001489896636,
+      "test_spam_f1": 0.40681590838536097,
+      "confusion": [
+        [
+          15664,
+          1616
+        ],
+        [
+          15581,
+          5897
+        ]
+      ]
+    },
+    "random_forest_45": {
+      "threshold": 0.497056135120779,
+      "val_spam_f1": 0.9297423887587821,
+      "test_acc": 0.60124361422158,
+      "test_spam_precision": 0.8008190989911098,
+      "test_spam_recall": 0.3732656671943384,
+      "test_spam_f1": 0.509193686684239,
+      "confusion": [
+        [
+          15286,
+          1994
+        ],
+        [
+          13461,
+          8017
+        ]
+      ]
+    },
+    "logistic_regression_46": {
+      "threshold": 0.6128285369092328,
+      "val_spam_f1": 0.8421052631578947,
+      "test_acc": 0.5562980545951803,
+      "test_spam_precision": 0.7849061626514042,
+      "test_spam_recall": 0.27456001489896636,
+      "test_spam_f1": 0.40681590838536097,
+      "confusion": [
+        [
+          15664,
+          1616
+        ],
+        [
+          15581,
+          5897
+        ]
+      ]
+    },
+    "random_forest_46": {
+      "threshold": 0.5262756842637875,
+      "val_spam_f1": 0.9276393831553973,
+      "test_acc": 0.5809639300273491,
+      "test_spam_precision": 0.7947765394573906,
+      "test_spam_recall": 0.32870844585156905,
+      "test_spam_f1": 0.46507032047692765,
+      "confusion": [
+        [
+          15457,
+          1823
+        ],
+        [
+          14418,
+          7060
+        ]
+      ]
+    }
+  },
+  "rf_threshold_summary": {
+    "threshold_mean": 0.48441580224901803,
+    "threshold_sd": 0.034837674271819816,
+    "test_spam_f1_mean": 0.5528905934555653,
+    "test_spam_f1_sd": 0.09883544177980853,
+    "test_acc_mean": 0.6259868930285359,
+    "test_acc_sd": 0.05684575724498133
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "sample_path": "D:\\final_year_project\\results_improvement\\dataset_validation_review\\phishing_pot_manual_review_sample.csv",
+  "sample_sha256": "1645487f3aaa59c824f1a9bc5ee4e6c1a368fdd63d7c6239bfe8c7c38e0024eb",
+  "sample_size": 100,
+  "completed_count": 0,
+  "pending_count": 100,
+  "skipped_count": 0,
+  "comparable_count": 0,
+  "agreement_count": 0,
+  "agreement_percentage": null,
+  "disagreement_count": 0,
+  "disagreement_categories": {},
+  "unmapped_heuristic_label_counts": {},
+  "reviewer_label_counts": {},
+  "heuristic_label_counts": {},
+  "uncertain_decision_count": 0,
+  "uncertain_decision_percentage": null,
+  "uncertain_percentage_denominator": "completed reviews",
+  "ai_assessment_count": 100,
+  "ai_assessment_label_counts": {
+    "LEGITIMATE": 1,
+    "PHISHING": 40,
+    "SPAM": 46,
+    "UNCERTAIN": 13
+  },
+  "ai_assessment_confidence_counts": {
+    "High": 76,
+    "Low": 8,
+    "Medium": 16
+  },
+  "ai_assessment_status_counts": {
+    "AI_REVIEWED_NOT_HUMAN_VERIFIED": 100
+  },
+  "ai_assessments_are_human_verified": false,
+  "duplicate_group_count": 1,
+  "duplicate_records_flagged": 2,
+  "duplicate_groups": {
+    "PHISHINGPOT-DUP-48-74": {
+      "sample_indices": [
+        "48",
+        "74"
+      ],
+      "source_files": [
+        "sample-4524.eml",
+        "sample-4523.eml"
+      ],
+      "source_sha256": [
+        "02316eb5a17315e7b5a803d048fc23dc5d3759ee593796529d7017fa2424ca4c",
+        "ddeaa18b853570b5d63c0af9e0047ffdb3dd8d816cd3fcd9a1359de2b651c7ab"
+      ],
+      "note": "Normalized subject, body, and sender match. HTML content differs. Source SHA-256 values differ."
+    }
+  },
+  "duplicate_flags_are_exhaustive": false,
+  "status": "awaiting_reviews"
+}

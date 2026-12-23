@@ -1,0 +1,44 @@
+{
+  "source_families": {
+    "0": [
+      "CEAS_08.csv"
+    ],
+    "1": [
+      "Enron.csv",
+      "Ling.csv",
+      "Nigerian_Fraud.csv",
+      "SpamAssasin.csv",
+      "phishing_email.csv"
+    ],
+    "2": [
+      "Nazario.csv"
+    ]
+  },
+  "source_family_count": 3,
+  "train_sources": [
+    "Enron.csv",
+    "Ling.csv",
+    "Nazario.csv",
+    "Nigerian_Fraud.csv",
+    "SpamAssasin.csv",
+    "phishing_email.csv"
+  ],
+  "test_sources": [
+    "CEAS_08.csv"
+  ],
+  "source_overlap": [],
+  "content_group_overlap_count": 0,
+  "exact_row_overlap_count": 0,
+  "test_rows": 39154,
+  "test_label_counts": {
+    "1": 21842,
+    "0": 17312
+  },
+  "test_modality_availability": {
+    "sender": 39154,
+    "reply_to": 0,
+    "html_content": 7
+  },
+  "multiple_independent_source_evaluation_possible": false,
+  "reason": "Only two class-bearing source families exist in the current corpus."
+}

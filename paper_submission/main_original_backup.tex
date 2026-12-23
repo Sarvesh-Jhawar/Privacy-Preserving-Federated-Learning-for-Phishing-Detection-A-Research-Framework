@@ -1,0 +1,304 @@
+% Privacy-Preserving Multimodal Federated Learning for Robust
+% Detection of AI-Generated Phishing Attacks
+% IEEE conference format, 6 pages. Design and evaluation-protocol paper:
+% no experimental results are reported.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,fit,backgrounds}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125em X}}
+
+\begin{document}
+
+\title{Privacy-Preserving Multimodal Federated Learning for Robust Detection of AI-Generated Phishing Attacks}
+
+\author{
+\IEEEauthorblockN{\textbf{Dr.\ Ramu Kuchipudi}}
+\IEEEauthorblockA{Dept.\ of Information\\Technology\\CBIT (Autonomous)\\Hyderabad, India\\
+{\scriptsize ramukuchipudi\_it@cbit.ac.in}}
+\and
+\IEEEauthorblockN{\textbf{Ayush Kumar Singh}}
+\IEEEauthorblockA{Dept.\ of Information\\Technology\\CBIT (Autonomous)\\Hyderabad, India\\
+{\scriptsize kumarsinghayush151@gmail.com}}
+\and
+\IEEEauthorblockN{\textbf{K.\ H.\ Harsh}}
+\IEEEauthorblockA{Dept.\ of Information\\Technology\\CBIT (Autonomous)\\Hyderabad, India\\
+{\scriptsize harsh06pb@gmail.com}}
+\and
+\IEEEauthorblockN{\textbf{Sarvesh Jhawar}}
+\IEEEauthorblockA{Dept.\ of Information\\Technology\\CBIT (Autonomous)\\Hyderabad, India\\
+{\scriptsize sarveshjhawar0803@gmail.com}}
+}
+
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) let attackers write fluent, personalised phishing emails cheaply, which weakens detectors that rely on poor grammar. Most detectors are also trained on pooled mailboxes, yet organisations are reluctant to share private email. The recent QFedPhish framework applies federated learning (FL) to AI-generated phishing using quantum-inspired text and metadata features, but it ignores images, QR codes and HTML, uses phishing from one generator, and does not explain how secure aggregation and Byzantine-robust aggregation work together. We propose a multimodal federated framework that analyses the email body, URLs, HTML structure, sender metadata, and rendered images and QR codes. Clients train small heads on frozen pretrained encoders, clip and perturb their updates for differential privacy, and join bucketed secure aggregation followed by a robust aggregation rule. We also define an evaluation protocol for unseen-LLM generalisation, edited and obfuscated phishing, malicious clients and missing modalities. This is a design and protocol paper: the framework has not yet been evaluated, and no performance results are claimed.
+\end{abstract}
+
+\begin{IEEEkeywords}
+phishing detection, AI-generated phishing, federated learning, multimodal learning, differential privacy, secure aggregation, Byzantine robustness
+\end{IEEEkeywords}
+
+\section{Introduction}
+Phishing remains a common entry point for attacks because it targets people instead of software. Awkward phrasing once gave filters and users a reliable signal, but LLM-written spear phishing can be as persuasive as human-written messages at much lower cost \cite{hazell2023spear,heiding2024devising}, so detectors that depend on writing quality lose that signal. Two further issues shape the problem. First, the most valuable training examples, such as targeted attacks on a bank or a university, sit inside organisations that cannot freely share email. Second, phishing is not only text: an attack combines a persuasive body, a lookalike link, HTML that may hide a form, a spoofed sender domain and, increasingly, an image or QR code that a text-only model cannot read.
+
+FL \cite{mcmahan2017fedavg} lets each organisation train on its own mail and share only model updates. QFedPhish \cite{qfedphish} applies it to AI-generated phishing with quantum-inspired text and metadata encoding, differential privacy (DP), secure aggregation and Krum, and we use it as our base paper. Section~IV lists the gaps we address.
+
+\textbf{Contributions.}
+\begin{enumerate}
+\item A multimodal federated detector that fuses five email views (text, URLs, HTML, sender metadata, images/QR codes) with attention-gated fusion and modality dropout, so clients lacking some views can still participate.
+\item A privacy and robustness pipeline in which client-side clipping and noise, bucketed secure aggregation and a robust server rule are designed to work together.
+\item An evaluation protocol for unseen generators, edited and obfuscated phishing, malicious clients, non-IID data and partial participation.
+\item A clear scope statement: the framework is proposed but not evaluated, and no measured results are reported.
+\end{enumerate}
+
+\section{Problem Definition and Threat Model}
+Let $K$ organisations (clients) each hold a private mailbox $\mathcal{D}_k=\{(x_i^{(k)},y_i^{(k)})\}_{i=1}^{n_k}$ with labels $y\in\{0,1\}$. Each email $x=(x^{\text{txt}},x^{\text{url}},x^{\text{html}},x^{\text{meta}},x^{\text{img}})$ bundles five views, any of which may be missing. The goal is a global model $f_w$ that classifies unseen mail, including mail from generators absent in training, such that (i) no raw email leaves a client, (ii) the server learns little about any single client, and (iii) a minority of misbehaving clients cannot steer the model.
+
+We consider a \emph{content adversary} who edits, paraphrases or obfuscates LLM phishing (homoglyphs, zero-width characters, text in images, QR codes instead of links); an \emph{honest-but-curious server} that tries to infer client data from updates; and \emph{malicious clients}, a fraction $f$ of participants, that flip labels, send sign-flipped or scaled updates, or train a backdoor. Server--majority collusion, device side channels, attacks on pretrained encoders and a server that breaks the secure-aggregation protocol are out of scope.
+
+\section{Literature Survey}
+Early detectors used one artefact at a time: Sahingoz et al.\ classify URL features \cite{sahingoz2019url}, and Benavides-Astudillo et al.\ classify page text with GloVe and recurrent networks \cite{benavides2023nlp}. Both are centralised and ignore other evidence. For AI-generated phishing, PhishHaven targets generated URLs \cite{sameen2020phishhaven}, Brissett and Wall add watermarking to text features \cite{brissett2025watermark}, which helps only while the watermark survives paraphrasing, and Ayodele et al.\ build per-user digital twins \cite{ayodele2025twins}; none trains across organisations.
+
+FedAvg weights client models by data size \cite{mcmahan2017fedavg}, and FedProx adds a proximal term for heterogeneous data \cite{li2020fedprox}. Neither addresses security: gradients can leak data \cite{zhu2019deep}, backdoored updates can implant behaviour \cite{bagdasaryan2020backdoor}, and no single defence covers all attacks \cite{barroso2023threats,lyu2020threats}. Secure aggregation exposes only the sum of updates \cite{bonawitz2017secagg}, clipped and noised updates give DP \cite{abadi2016dpsgd} with R\'enyi accounting \cite{mironov2017rdp}, and Krum \cite{blanchard2017krum} or trimmed mean \cite{yin2018byzantine} limit bad clients. Bucketing helps such rules under heterogeneity \cite{karimireddy2022bucketing}. For multimodal FL, Nie et al.\ handle imbalanced modalities with tensor fusion \cite{nie2025multimodal}; we adopt their assumption that clients may lack some inputs. Table~\ref{tab:lit} summarises the closest works.
+
+\begin{table}[t]
+\centering
+\caption{Closest related approaches.}
+\label{tab:lit}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{1.6cm}p{2.5cm}p{3.6cm}}
+\toprule
+\textbf{Paper} & \textbf{Method} & \textbf{Limitation} \\
+\midrule
+\cite{sahingoz2019url} & URL features, classifiers & URL only; centralised \\
+\cite{benavides2023nlp} & Page text, GloVe, RNNs & No URL, header or layout view \\
+\cite{brissett2025watermark} & TF-IDF, watermarking & Depends on the watermark surviving \\
+\cite{ayodele2025twins} & BERT, per-user twins & Needs per-user profiles \\
+\cite{qfedphish} & Quantum-inspired FL, DP, Krum & Text and metadata only; one generator \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations of the Base Paper}
+QFedPhish \cite{qfedphish} combines Enron, Nazario and LLM-written phishing, encodes text and metadata with random Fourier features and matrix-product states, trains a MobileViT-based classifier, and aggregates with FedAvg/FedProx, DP, secure aggregation and Krum. The limitations below concern its evidence and do not imply the approach is wrong.
+
+\emph{Modalities.} Only text and metadata are used; images and attachments are listed as future work.
+\emph{Generators and attacks.} Synthetic phishing comes from one LLM, and edited, paraphrased or obfuscated phishing is not evaluated.
+\emph{Scale.} Four simulated clients on one machine; deployment and latency are left open.
+\emph{Privacy with robustness.} The server aggregates securely and then checks the sum for anomalies, but Krum compares individual updates, which secure aggregation hides. The combination is not explained.
+\emph{Consistency.} Headline accuracy differs between sections, and a model of about 5.5 million parameters is roughly 22~MB in 32-bit floats while the reported communication is smaller with no compression described. We therefore plan to re-implement the baseline.
+
+\section{Proposed Framework}
+Fig.~\ref{fig:arch} shows the architecture. Each client runs five view-specific encoders, an attention-gated fusion layer and a classifier, then clips and perturbs its update. The server applies bucketed secure aggregation and a robust rule, and broadcasts the new model. A detection layer outputs a risk score and a coarse explanation.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=4mm and 6mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=6mm, inner sep=3pt},
+  enc/.style={box, fill=green!10, minimum width=14mm},
+  fus/.style={box, fill=orange!15, minimum width=30mm},
+  prv/.style={box, fill=red!10, minimum width=30mm},
+  srv/.style={box, fill=blue!10, minimum width=60mm, minimum height=10mm},
+  arr/.style={-{Latex[length=2mm]}, thick}
+]
+\node[srv] (server) {\textbf{Federated server}\\Bucketed secure aggregation $\rightarrow$ robust aggregation $\rightarrow$ global model};
+
+\node[enc, below left=14mm and 28mm of server] (t1) {Text};
+\node[enc, right=2mm of t1] (u1) {URL};
+\node[enc, right=2mm of u1] (h1) {HTML};
+\node[enc, right=2mm of h1] (m1) {Meta};
+\node[enc, right=2mm of m1] (i1) {Image/QR};
+\node[fus, below=5mm of h1] (f1) {Attention-gated fusion + classifier};
+\node[prv, below=4mm of f1] (p1) {Clip $\rightarrow$ Gaussian noise $\rightarrow$ mask};
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners, fit=(t1)(i1)(f1)(p1), inner sep=4pt, label={[font=\scriptsize]above:Client 1 (private mailbox)}] (c1) {};
+\end{scope}
+
+\node[enc, below right=14mm and 28mm of server] (tK) {Text};
+\node[enc, right=2mm of tK] (uK) {URL};
+\node[enc, right=2mm of uK] (hK) {HTML};
+\node[enc, right=2mm of hK] (mK) {Meta};
+\node[enc, right=2mm of mK] (iK) {Image/QR};
+\node[fus, below=5mm of hK] (fK) {Attention-gated fusion + classifier};
+\node[prv, below=4mm of fK] (pK) {Clip $\rightarrow$ Gaussian noise $\rightarrow$ mask};
+\begin{scope}[on background layer]
+\node[draw, dashed, rounded corners, fit=(tK)(iK)(fK)(pK), inner sep=4pt, label={[font=\scriptsize]above:Client $K$ (private mailbox)}] (cK) {};
+\end{scope}
+
+\node at ($(c1.east)!0.5!(cK.west)$) {\Large $\cdots$};
+
+\foreach \a in {t1,u1,h1,m1,i1} \draw[arr] (\a) -- (f1);
+\foreach \a in {tK,uK,hK,mK,iK} \draw[arr] (\a) -- (fK);
+\draw[arr] (f1) -- (p1);
+\draw[arr] (fK) -- (pK);
+
+\draw[arr] (c1.north) |- node[above, font=\scriptsize, pos=0.25, xshift=-11mm] {masked update} ([yshift=-1mm]server.west);
+\draw[arr] (server.east) -| node[above, font=\scriptsize, pos=0.25, xshift=12mm] {global model} (cK.north);
+
+\node[box, fill=gray!10, below=6mm of $(c1.south)!0.5!(cK.south)$, minimum width=90mm] (det) {\textbf{Detection layer:} benign / phishing $\cdot$ risk score $\cdot$ modality-weight explanation $\cdot$ user alert};
+\draw[arr] (c1.south) |- (det.west);
+\draw[arr] (cK.south) |- (det.east);
+\end{tikzpicture}}
+\caption{Proposed framework. Pretrained encoders stay frozen; only small heads, the fusion layer and the classifier are trained and shared.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{View-specific encoders}
+\textbf{Text:} a frozen pretrained transformer (we plan DistilBERT \cite{sanh2019distilbert}) with a trainable linear head to $d$ dimensions. \textbf{URL:} a small character-level CNN over every URL, including URLs decoded from QR codes, max-pooled over the email, plus lexical features such as IP-address hosts and subdomain count. \textbf{HTML:} a tag-frequency vector and signals such as password or hidden fields, cross-domain form targets, iframes and anchor/\texttt{href} mismatches, encoded by an MLP. \textbf{Metadata:} SPF/DKIM/DMARC results, From/Reply-To mismatches, display-name spoofing and, where available, domain age, encoded by an MLP. \textbf{Image/QR:} the email is rendered to an image and passed through a frozen lightweight vision backbone (e.g.\ MobileViT \cite{mehta2022mobilevit}) with a trainable head; QR payloads go to the URL encoder. Each encoder outputs $e_m\in\mathbb{R}^d$ for $m\in\mathcal{M}=\{\text{txt},\text{url},\text{html},\text{meta},\text{img}\}$.
+
+\subsection{Attention-gated fusion with modality dropout}
+Let $\mathcal{A}(x)\subseteq\mathcal{M}$ be the views available for $x$. The fusion layer computes
+\begin{equation}
+s_m = v^\top \tanh(W_a e_m),\qquad \alpha_m=\frac{\exp(s_m)}{\sum_{m'\in\mathcal{A}(x)}\exp(s_{m'})},
+\label{eq:attn}
+\end{equation}
+then $z=\sum_{m\in\mathcal{A}(x)}\alpha_m e_m$ and $f_w(x)=\sigma(w_c^\top \mathrm{MLP}(z))$. In training, each available view is hidden with probability $p_{\text{drop}}$. Because the softmax runs only over available views, a client without images or HTML fuses fewer views, and modality dropout trains the model for that case. The weights $\alpha_m$ give a coarse explanation, not a causal proof.
+
+\subsection{Local objective and client-side privacy}
+Client $k$ minimises binary cross-entropy plus a FedProx term \cite{li2020fedprox}:
+\begin{equation}
+\mathcal{L}_k(w)=\frac{1}{n_k}\sum_{i=1}^{n_k}\ell_{\text{BCE}}\big(f_w(x_i),y_i\big)+\frac{\mu}{2}\lVert w-w^t\rVert_2^2 .
+\label{eq:local}
+\end{equation}
+After $E$ epochs the update $\Delta_k=w_k-w^t$ is clipped to norm $C$,
+\begin{equation}
+\bar\Delta_k=\Delta_k\cdot\min\!\Big(1,\frac{C}{\lVert\Delta_k\rVert_2}\Big),
+\label{eq:clip}
+\end{equation}
+which bounds each client's influence, a requirement for both DP and robust aggregation. Since secure aggregation reveals only sums, noise is distributed: when $m$ clients contribute to a sum, each adds Gaussian noise of variance $\sigma^2C^2/m$ per coordinate, so the sum carries variance $\sigma^2C^2$:
+\begin{equation}
+\hat\Delta_k=\bar\Delta_k+\mathcal{N}\!\Big(0,\tfrac{\sigma^2C^2}{m}\mathbf{I}\Big).
+\label{eq:noise}
+\end{equation}
+The budget $(\varepsilon,\delta)$ is tracked with a R\'enyi DP accountant \cite{mironov2017rdp}. This gives client-level protection, provided enough honest clients contribute to each sum.
+
+The supervised contrastive term of the base paper is kept only as an ablation, since its separate effect is not reported there.
+
+\subsection{Bucketed secure aggregation and robust aggregation}
+\label{sec:agg}
+Secure aggregation hides individual updates, while robust rules need to compare them. Following \cite{karimireddy2022bucketing}, the server randomly splits the $K'$ participating clients into $B$ buckets of size $s$. Inside each bucket, clients run secure aggregation \cite{bonawitz2017secagg}, so the server learns only the bucket mean $\tilde\Delta_b=\frac{1}{s}\sum_{k\in b}\hat\Delta_k$. It then applies a robust rule $\mathcal{R}$ (trimmed mean, Krum or geometric median) over the bucket means:
+\begin{equation}
+w^{t+1}=w^t+\eta_g\,\mathcal{R}\big(\tilde\Delta_1,\dots,\tilde\Delta_B\big).
+\label{eq:agg}
+\end{equation}
+Averaging within a bucket dilutes a single bad update and makes bucket means more alike under non-IID data, while each honest bucket still hides its members. A bucket containing a malicious client is lost, and larger $s$ trades robustness for privacy, so $s$ is swept in the evaluation. Algorithm~\ref{alg:round} gives one round.
+
+\begin{algorithm}[t]
+\caption{One federated round}
+\label{alg:round}
+\begin{algorithmic}[1]
+\Require $w^t$, $C$, $\sigma$, $\mu$, bucket size $s$, robust rule $\mathcal{R}$
+\State Server samples clients $S_t$ and sends $w^t$
+\ForAll{client $k\in S_t$ \textbf{in parallel}}
+  \State $w_k\gets w^t$
+  \For{epoch $=1,\dots,E$; each mini-batch}
+    \State hide each view with prob.\ $p_{\text{drop}}$; $w_k\gets w_k-\eta\nabla\mathcal{L}_k(w_k)$
+  \EndFor
+  \State $\Delta_k\gets w_k-w^t$; clip (Eq.~\ref{eq:clip}); add noise (Eq.~\ref{eq:noise})
+\EndFor
+\State Server buckets $S_t$; secure-aggregates within each bucket
+\State $w^{t+1}\gets w^t+\eta_g\,\mathcal{R}(\tilde\Delta_1,\dots,\tilde\Delta_B)$; broadcast
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Detection layer}
+The deployed model outputs a phishing probability and the modality weights through a FastAPI service. A web interface shows the risk score, the dominant views and a suggested action (deliver, warn or quarantine), and thresholds are set per organisation because a bank and a university tolerate false positives differently.
+
+\subsection{Design rationale and cost}
+Five encoders are used because each view exposes different evidence: text shows style and intent, URLs and HTML show where a victim is sent, metadata shows who claims to send, and images and QR codes cover pixel-only content. Backbones are frozen so that only small heads, the fusion layer and the classifier are communicated, and backbone outputs can be cached; the price is that only these parts adapt to new attacks. With $P$ trainable parameters a client uploads $4P$ bytes per round in 32-bit floats, less if updates are quantised, and secure-aggregation overhead grows with $s$.
+
+\section{Planned Evaluation}
+No experiments have been completed; this section defines the protocol.
+
+\textbf{Data.} Benign mail comes from Enron \cite{klimt2004enron} and real phishing from Nazario \cite{nazario}. AI-generated phishing will come from several LLM families, including one open-weight family for reproducibility, using scenarios such as invoice fraud and credential harvesting; edited, paraphrased and obfuscated variants will be derived from it. These corpora lack images, QR codes and most header data, so we will render HTML emails as images, embed QR codes encoding Nazario URLs in templates, and compute header features only where headers exist.
+
+\textbf{Setup and metrics.} Clients are simulated with Flower \cite{beutel2020flower} and PyTorch, with Opacus-style DP accounting \cite{yousefpour2021opacus} and Dirichlet non-IID partitions \cite{hsu2019measuring}; some clients lose modalities and only a sampled fraction joins each round. Baselines are local-only, centralised (upper bound), FedAvg, FedProx, a re-implemented QFedPhish, and the proposed model with components removed in turn. Metrics are accuracy, precision, recall, F1, AUC, false-positive rate at a fixed detection rate, $(\varepsilon,\delta)$, backdoor success rate, communication per round, rounds to target and time per round, over several seeds with mean and standard deviation.
+
+\textbf{Experiments.} E1: overall comparison. E2: modality ablation. E3: leave-one-generator-out, the main generalisation test. E4: edited, paraphrased, obfuscated, QR-only and image-only phishing. E5: noise sweep relating $(\varepsilon,\delta)$ to F1, with a gradient-inversion attempt \cite{zhu2019deep} on protected and unprotected updates. E6: malicious fraction $f$ up to $0.3$ with label-flip, sign-flip, scaling and backdoor clients against FedAvg, Krum, trimmed mean and bucketed rules with $s\in\{1,2,4\}$. E7: cost, heterogeneity, client count, participation and missing modalities.
+
+\textbf{Hypotheses.} The image/QR and HTML views should matter most for low-text messages, and the multimodal model should generalise to an unseen generator better than a text-and-metadata model, since URL, HTML and metadata evidence does not depend on which LLM wrote the text. The framework will count as successful if it beats the re-implemented baseline under E3 and E4, keeps a clear robustness margin over FedAvg under E6, and has communication cost comparable to the baselines. If bucketing costs more utility than it gains in robustness, we will report that.
+
+\section{Discussion and Limitations}
+The framework is a proposal; its design choices are argued from the literature and have not been validated empirically. Rendered screenshots and generated QR messages approximate real quishing and may let a model learn template artefacts. The DP guarantee is conditional: with small buckets and colluding clients the effective noise falls, so $\varepsilon$ must be reported with its assumptions. Bucketing also makes honest clients bear the loss of a contaminated bucket, and for some attack fractions the trade may not pay off. Simulation does not capture network delay or device failure, frozen encoders limit adaptation to unseen attack styles, and attackers adapt, so generalisation tests must be repeated as new generators appear. In deployment, mail never leaves the organisation, but updates can still carry information, and DP with secure aggregation reduces this risk without removing it. The work is defensive: generated phishing will use fictitious brands and non-resolving domains, stay inside the lab, and any released dataset will be labelled synthetic.
+
+\section{Conclusion}
+We proposed a multimodal federated framework for AI-generated phishing that extends QFedPhish with URL, HTML, metadata and image/QR views, attention-gated fusion with modality dropout, and a consistent pipeline of client-side DP, bucketed secure aggregation and robust aggregation, together with a protocol targeting the base paper's gaps. The contribution is the architecture and protocol; implementation and experiments come next, and all outcomes will be reported. Future work includes quantised on-device deployment, partial encoder fine-tuning, attachments and voice, and multilingual phishing.
+
+\begin{thebibliography}{99}
+
+\bibitem{qfedphish} A. Malik and S. M. Qaisar, ``QFedPhish: A quantum-inspired federated learning approach for detecting AI-generated phishing attacks,'' \emph{IEEE Trans. Consum. Electron.}, vol. 72, no. 1, pp. 211--222, Feb. 2026.
+
+\bibitem{hazell2023spear} J. Hazell, ``Spear phishing with large language models,'' arXiv:2305.06972, 2023.
+
+\bibitem{heiding2024devising} F. Heiding, B. Schneier, A. Vishwanath, J. Bernstein, and P. S. Park, ``Devising and detecting phishing emails using large language models,'' \emph{IEEE Access}, vol. 12, pp. 42131--42146, 2024.
+
+\bibitem{sahingoz2019url} O. K. Sahingoz, E. Buber, O. Demir, and B. Diri, ``Machine learning based phishing detection from URLs,'' \emph{Expert Syst. Appl.}, vol. 117, pp. 345--357, Mar. 2019.
+
+\bibitem{benavides2023nlp} E. Benavides-Astudillo, W. Fuertes, S. Sanchez-Gordon, D. Nu\~nez-Agurto, and G. Rodr\'iguez-Gal\'an, ``A phishing-attack-detection model using natural language processing and deep learning,'' \emph{Appl. Sci.}, vol. 13, no. 9, Art. no. 5275, Apr. 2023.
+
+\bibitem{sameen2020phishhaven} M. Sameen, K. Han, and S. O. Hwang, ``PhishHaven---An efficient real-time AI phishing URLs detection system,'' \emph{IEEE Access}, vol. 8, pp. 83425--83443, 2020.
+
+\bibitem{brissett2025watermark} A. Brissett and J. Wall, ``Machine learning and watermarking for accurate detection of AI generated phishing emails,'' \emph{Electronics}, vol. 14, no. 13, Art. no. 2611, Jun. 2025.
+
+\bibitem{ayodele2025twins} T. Ayodele, J. Andritsch, and D. Olabanji, ``Detection and prevention of generative AI email phishing attacks using digital twins,'' in \emph{Proc. Intell. Syst. Conf.}, 2025, pp. 658--676.
+
+\bibitem{mcmahan2017fedavg} B. McMahan, E. Moore, D. Ramage, S. Hampson, and B. A. y Arcas, ``Communication-efficient learning of deep networks from decentralized data,'' in \emph{Proc. Int. Conf. Artif. Intell. Statist. (AISTATS)}, 2017, pp. 1273--1282.
+
+\bibitem{li2020fedprox} T. Li, A. K. Sahu, M. Zaheer, M. Sanjabi, A. Talwalkar, and V. Smith, ``Federated optimization in heterogeneous networks,'' in \emph{Proc. Mach. Learn. Syst. (MLSys)}, vol. 2, 2020, pp. 429--450.
+
+\bibitem{zhu2019deep} L. Zhu, Z. Liu, and S. Han, ``Deep leakage from gradients,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 32, 2019.
+
+\bibitem{bagdasaryan2020backdoor} E. Bagdasaryan, A. Veit, Y. Hua, D. Estrin, and V. Shmatikov, ``How to backdoor federated learning,'' in \emph{Proc. AISTATS}, 2020, pp. 2938--2948.
+
+\bibitem{barroso2023threats} N. Rodr\'iguez-Barroso, D. Jim\'enez-L\'opez, M. V. Luz\'on, F. Herrera, and E. Mart\'inez-C\'amara, ``Survey on federated learning threats: Concepts, taxonomy on attacks and defences, experimental study and challenges,'' \emph{Inf. Fusion}, vol. 90, 2023.
+
+\bibitem{lyu2020threats} L. Lyu, H. Yu, and Q. Yang, ``Threats to federated learning: A survey,'' arXiv:2003.02133, 2020.
+
+\bibitem{bonawitz2017secagg} K. Bonawitz \emph{et al.}, ``Practical secure aggregation for privacy-preserving machine learning,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2017, pp. 1175--1191.
+
+\bibitem{abadi2016dpsgd} M. Abadi \emph{et al.}, ``Deep learning with differential privacy,'' in \emph{Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)}, 2016, pp. 308--318.
+
+\bibitem{mironov2017rdp} I. Mironov, ``R\'enyi differential privacy,'' in \emph{Proc. IEEE Comput. Secur. Found. Symp. (CSF)}, 2017, pp. 263--275.
+
+\bibitem{blanchard2017krum} P. Blanchard, E. M. El Mhamdi, R. Guerraoui, and J. Stainer, ``Machine learning with adversaries: Byzantine tolerant gradient descent,'' in \emph{Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 30, 2017.
+
+\bibitem{yin2018byzantine} D. Yin, Y. Chen, K. Ramchandran, and P. Bartlett, ``Byzantine-robust distributed learning: Towards optimal statistical rates,'' in \emph{Proc. Int. Conf. Mach. Learn. (ICML)}, 2018, pp. 5650--5659.
+
+\bibitem{karimireddy2022bucketing} S. P. Karimireddy, L. He, and M. Jaggi, ``Byzantine-robust learning on heterogeneous datasets via bucketing,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2022.
+
+\bibitem{nie2025multimodal} X. Nie, L. Yi, L. T. Yang, X. Deng, F. Fan, and H. Zhang, ``Tensor dynamic fusion-based modality-imbalanced multimodal federated learning in mobile edge computing for consumer applications,'' \emph{IEEE Trans. Consum. Electron.}, vol. 71, no. 2, pp. 6570--6582, May 2025.
+
+\bibitem{sanh2019distilbert} V. Sanh, L. Debut, J. Chaumond, and T. Wolf, ``DistilBERT, a distilled version of BERT: Smaller, faster, cheaper and lighter,'' arXiv:1910.01108, 2019.
+
+\bibitem{mehta2022mobilevit} S. Mehta and M. Rastegari, ``MobileViT: Light-weight, general-purpose, and mobile-friendly vision transformer,'' in \emph{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2022.
+
+\bibitem{klimt2004enron} B. Klimt and Y. Yang, ``The Enron corpus: A new dataset for email classification research,'' in \emph{Proc. Eur. Conf. Mach. Learn. (ECML)}, 2004, pp. 217--226.
+
+\bibitem{nazario} J. Nazario, ``The online phishing corpus.'' [Online]. Available: https://monkey.org/\textasciitilde jose/phishing/
+
+\bibitem{hsu2019measuring} T.-M. H. Hsu, H. Qi, and M. Brown, ``Measuring the effects of non-identical data distribution for federated visual classification,'' arXiv:1909.06335, 2019.
+
+\bibitem{beutel2020flower} D. J. Beutel \emph{et al.}, ``Flower: A friendly federated learning research framework,'' arXiv:2007.14390, 2020.
+
+\bibitem{yousefpour2021opacus} A. Yousefpour \emph{et al.}, ``Opacus: User-friendly differential privacy library in PyTorch,'' arXiv:2109.12298, 2021.
+
+\end{thebibliography}
+
+\end{document}

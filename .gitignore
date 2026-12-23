@@ -1,0 +1,33 @@
+# Python-generated files and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Downloaded and prepared datasets
+/data/*.csv
+!/data/dataset-features-categories.csv
+/data/raw/
+/data/processed/
+/data/validated/**/*.csv
+
+# Trained model checkpoints
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+
+# Large intermediate dataset-review exports
+/results_improvement/dataset_validation_review/*.csv
+/results_improvement/dataset_validation_review.zip
+
+# Local run logs and bundled experiment archives
+/validation_run_output*.txt
+/results.zip
+/results_improvement.zip
+/scripts.zip
+*.log
